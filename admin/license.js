@@ -59,22 +59,24 @@
     return bytesToBigLE(h);
   }
 
-  // payload: { u: user, t: "start"|"pro", e: "YYYY-MM-DD", i: "YYYY-MM-DD" }
-  async function issueKey(privateJwk, payload) {
+  // payload: { u: user, t: "start"|"pro", e: "YYYY-MM-DD", i: "YYYY-MM-DD",
+  //            k: key id, d: "DEVICE-CODE[,DEVICE-CODE]" }
+  // prefix "AZB1" = licence key, "AZR1" = signed revoked-keys list
+  async function issueKey(privateJwk, payload, prefix = "AZB1") {
     const n = bytesToBigBE(b64urlToBytes(privateJwk.n));
     const d = bytesToBigBE(b64urlToBytes(privateJwk.d));
     const json = JSON.stringify(payload);
     const bytes = new TextEncoder().encode(json);
     const h = await sha256LE(bytes);
     const s = modPow(h, d, n);
-    return "AZB1." + bytesToB64url(bytes) + "." + s.toString(16);
+    return prefix + "." + bytesToB64url(bytes) + "." + s.toString(16);
   }
 
-  async function verifyKey(publicKeyText, key) {
+  async function verifyKey(publicKeyText, key, prefix = "AZB1") {
     const [eh, nh] = publicKeyText.trim().split(",");
     const e = BigInt("0x" + eh), n = BigInt("0x" + nh);
     const parts = key.trim().split(".");
-    if (parts.length !== 3 || parts[0] !== "AZB1") return { valid: false, error: "format" };
+    if (parts.length !== 3 || parts[0] !== prefix) return { valid: false, error: "format" };
     const bytes = b64urlToBytes(parts[1]);
     const h = await sha256LE(bytes);
     const ok = modPow(BigInt("0x" + parts[2]), e, n) === h;
@@ -82,6 +84,23 @@
     return { valid: ok, payload };
   }
 
-  root.AZLicense = { generateKeyPair, publicTextFromJwk, issueKey, verifyKey };
+  function newKeyId() {
+    const b = new Uint8Array(6);
+    (root.crypto || require("crypto").webcrypto).getRandomValues(b);
+    return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
+  }
+  // device code as shown in the plug-in: 10 chars, A-Z (no I/O) + 2-9, "XXXXX-XXXXX"
+  function normDevice(s) {
+    const c = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (!/^[A-HJ-NP-Z2-9]{10}$/.test(c)) return null;
+    return c.slice(0, 5) + "-" + c.slice(5);
+  }
+  function decodePayload(text) {
+    const parts = String(text || "").trim().split(".");
+    if (parts.length !== 3) return null;
+    try { return JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1]))); } catch (e) { return null; }
+  }
+
+  root.AZLicense = { generateKeyPair, publicTextFromJwk, issueKey, verifyKey, newKeyId, normDevice, decodePayload };
   if (typeof module !== "undefined") module.exports = root.AZLicense;
 })(typeof window !== "undefined" ? window : globalThis);

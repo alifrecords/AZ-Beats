@@ -1,4 +1,5 @@
 #include "AccountView.h"
+#include "Security.h"
 
 AccountView::AccountView (AZBetasProcessor& p, std::function<void (const juce::String&)> notifyFn,
                           std::function<void()> tierChanged)
@@ -34,14 +35,18 @@ AccountView::AccountView (AZBetasProcessor& p, std::function<void (const juce::S
     buyBtn.setColour (juce::TextButton::textColourOffId, Theme::tealTxt);
     buyBtn.onClick = [] { juce::URL ("https://t.me/Azimxodjayev_music_bot").launchInDefaultBrowser(); };
 
-    urlEdit.setFont (Theme::font (12.0f));
-    urlEdit.setIndents (10, 9);
-    urlEdit.setText (proc.catalog->getUrl(), false);
-    saveUrlBtn.onClick = [this]
+    copyIdBtn.setColour (juce::TextButton::buttonColourId, Theme::accentDim);
+    copyIdBtn.setColour (juce::TextButton::textColourOffId, Theme::accentTxt);
+    copyIdBtn.onClick = [this]
     {
-        proc.catalog->setUrl (urlEdit.getText());
+        juce::SystemClipboard::copyTextToClipboard (azsec::deviceCode());
+        notify ("Qurilma ID nusxalandi: " + azsec::deviceCode() + " - to'lovda adminga yuboring");
+    };
+    checkBtn.onClick = [this]
+    {
+        proc.license->refreshOnline (true);
         proc.catalog->refresh();
-        notify ("Kutubxona manzili saqlandi, yangilanmoqda...");
+        notify ("Onlayn tekshirilmoqda...");
     };
     clearCacheBtn.onClick = [this]
     {
@@ -52,10 +57,14 @@ AccountView::AccountView (AZBetasProcessor& p, std::function<void (const juce::S
         notify (juce::String (n) + " ta keshdagi fayl o'chirildi");
     };
 
-    for (auto* b : { &activateBtn, &logoutBtn, &buyBtn, &saveUrlBtn, &clearCacheBtn })
+    for (auto* b : { &activateBtn, &logoutBtn, &buyBtn, &copyIdBtn, &checkBtn, &clearCacheBtn })
         addAndMakeVisible (b);
-    addAndMakeVisible (urlEdit);
     refresh();
+}
+
+void AccountView::visibilityChanged()
+{
+    if (isVisible()) startTimer (1000); else stopTimer();
 }
 
 void AccountView::refresh()
@@ -126,8 +135,24 @@ void AccountView::paint (juce::Graphics& g)
     // key area title
     g.setColour (Theme::muted);
     g.setFont (Theme::font (11.0f, true));
-    g.drawText ("LITSENZIYA KALITI (to'lovdan keyin admin yuboradi, 30 kun amal qiladi)", keyArea.withHeight (16), juce::Justification::left);
-    g.drawText ("KUTUBXONA MANZILI (catalog.json)", libArea.withHeight (16), juce::Justification::left);
+    g.drawText ("LITSENZIYA KALITI (to'lovdan keyin admin yuboradi, faqat shu kompyuterda ishlaydi)", keyArea.withHeight (16), juce::Justification::left);
+    g.drawText ("QURILMA ID (obuna olishda adminga yuboring)", libArea.withHeight (16), juce::Justification::left);
+
+    auto idr = libArea.withTrimmedTop (20).withWidth (230);
+    Theme::card (g, idr.toFloat(), Theme::panel2, Theme::accent.withAlpha (0.5f));
+    g.setColour (Theme::accentTxt);
+    g.setFont (juce::Font (juce::FontOptions (juce::Font::getDefaultMonospacedFontName(), 18.0f, juce::Font::bold)));
+    g.drawText (azsec::deviceCode(), idr, juce::Justification::centred);
+
+    auto st = proc.license->getOnlineStatus();
+    if (st.isEmpty())
+    {
+        auto last = proc.license->getLastOnline();
+        st = last.isNotEmpty() ? "Oxirgi onlayn tekshiruv: " + last : "Onlayn tekshiruv hali bo'lmagan";
+    }
+    g.setColour (Theme::muted);
+    g.setFont (Theme::font (12.0f));
+    g.drawText (st, libArea.withTrimmedTop (20).withTrimmedLeft (586).withTrimmedRight (160), juce::Justification::centredLeft, true);
 
     g.setColour (Theme::muted);
     g.setFont (Theme::font (11.0f));
@@ -155,9 +180,9 @@ void AccountView::resized()
     r.removeFromTop (16);
     libArea = r.removeFromTop (58);
     auto lr = libArea.withTrimmedTop (20);
+    lr.removeFromLeft (250);
+    copyIdBtn.setBounds (lr.removeFromLeft (140));
+    lr.removeFromLeft (8);
+    checkBtn.setBounds (lr.removeFromLeft (170));
     clearCacheBtn.setBounds (lr.removeFromRight (150));
-    lr.removeFromRight (8);
-    saveUrlBtn.setBounds (lr.removeFromRight (170));
-    lr.removeFromRight (8);
-    urlEdit.setBounds (lr);
 }

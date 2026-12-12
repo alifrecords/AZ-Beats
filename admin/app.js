@@ -162,8 +162,9 @@
   let actx = null, playing = null;
   const player = $("player");
   let libPlaying = null;
-  function stopAll() {
+  function stopAll(fromBrowser) {
     stop();
+    if (!fromBrowser && window.AZBrowser) window.AZBrowser.stop();
     if (libPlaying) { player.pause(); libPlaying.btn.classList.remove("on"); libPlaying.btn.innerHTML = "&#9654;"; libPlaying = null; }
   }
 
@@ -187,7 +188,10 @@
     return m ? m[1] + (m[2] ? "m" : "") : "";
   }
 
-  async function addFiles(list) {
+  window.AZUpload = { addFiles: (list, ctx) => addFiles(list, ctx), stopOthers: () => stopAll(true) };
+
+  async function addFiles(list, ctx) {
+    const folder = (ctx && ctx.folder) || "";
     for (const f of list) {
       if (!/\.(wav|aiff?|flac|mp3|ogg)$/i.test(f.name)) { log(`${f.name}: audio emas, o'tkazildi`, "err"); continue; }
       if (f.size > 50e6) { log(`${f.name}: 50 MB dan katta`, "err"); continue; }
@@ -199,7 +203,8 @@
         const d = await AZAudio.decode(f);
         it.orig = d; it.channels = d.channels; it.sr = d.sampleRate;
         it.sel = [0, it.channels[0].length];
-        it.bpm = bpmFromName(base); it.key = keyFromName(base);
+        // BPM / key missing in the file name: take them from the folder name ("... 122-BPM")
+        it.bpm = bpmFromName(base) || bpmFromName(folder); it.key = keyFromName(base) || keyFromName(folder);
         it.an = AZAudio.analyse(it.channels, it.sr);
       } catch (e) { it.error = "Faylni o'qib bo'lmadi: " + e.message; }
       renderItem(it);
@@ -852,11 +857,54 @@
     $("issue").disabled = !has;
     $("kpState").innerHTML = has ? '<span class="ok">Maxfiy kalit shu brauzerda bor.</span>' : '<span class="err">Kalitlar juftligi yo\'q.</span>';
     const issued = store.get("issued", []);
-    $("issuedBody").innerHTML = issued.slice().reverse().map((k, i) =>
-      `<tr><td class="mono">${esc(k.i)}</td><td>${esc(k.u)}</td><td>${esc(k.t.toUpperCase())}</td><td class="mono">${esc(k.e)} gacha</td><td><button class="btn sm" data-copy="${issued.length - 1 - i}">Nusxa</button></td></tr>`).join("")
-      || `<tr><td colspan="5" class="sub">Hali kalit berilmagan</td></tr>`;
+    $("issuedBody").innerHTML = issued.slice().reverse().map((k, i) => {
+      const idx = issued.length - 1 - i;
+      const st = k.revoked ? '<span class="err">bekor qilingan</span>' : (k.e < new Date().toISOString().slice(0, 10) ? '<span class="sub">tugagan</span>' : '<span class="ok">faol</span>');
+      return `<tr><td class="mono">${esc(k.i)}</td><td>${esc(k.u)}</td><td class="mono">${esc((k.d || "—").replace(",", ", "))}</td><td>${esc(k.t.toUpperCase())}</td><td class="mono">${esc(k.e)} gacha</td><td>${st}</td>` +
+        `<td style="white-space:nowrap"><button class="btn sm" data-copy="${idx}">Nusxa</button> ` +
+        (k.k && !k.revoked ? `<button class="btn sm danger" data-revoke="${idx}">Bekor qilish</button>` : "") + `</td></tr>`;
+    }).join("") || `<tr><td colspan="7" class="sub">Hali kalit berilmagan</td></tr>`;
     $("issuedBody").querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => navigator.clipboard.writeText(issued[+b.dataset.copy].key));
+    $("issuedBody").querySelectorAll("[data-revoke]").forEach((b) => b.onclick = () => revokeKey(+b.dataset.revoke));
   }
+
+  // ---- signed list of revoked key ids: config/revoked.txt (read by the plug-in)
+  const REVOKED_PATH = "config/revoked.txt";
+  async function readRevoked() {
+    const f = await gh("GET", REVOKED_PATH);
+    if (!f) return { ids: [], sha: null };
+    const p = AZLicense.decodePayload(textFromB64(f.content));
+    return { ids: (p && Array.isArray(p.r)) ? p.r : [], sha: f.sha };
+  }
+  async function publishRevoked(ids, sha, message) {
+    const text = await AZLicense.issueKey(kp(), { i: new Date().toISOString().slice(0, 10), r: ids }, "AZR1");
+    await putText(REVOKED_PATH, text + "\n", message, sha);
+    $("revState").innerHTML = `<span class="ok">Ro'yxat imzolandi: ${ids.length} ta bekor qilingan kalit.</span>`;
+  }
+  async function ensureRevokedList() {
+    const cur = await readRevoked();
+    if (!cur.sha) await publishRevoked([], null, "Bekor qilingan kalitlar ro'yxati");
+  }
+  async function revokeKey(idx) {
+    const issued = store.get("issued", []);
+    const k = issued[idx];
+    if (!k || !k.k) return;
+    if (!confirm(`${k.u} (${k.t.toUpperCase()}, ${k.e} gacha) kalitini bekor qilasizmi? Bu qaytarib bo'lmaydi.`)) return;
+    try {
+      const cur = await readRevoked();
+      if (!cur.ids.includes(k.k)) cur.ids.push(k.k);
+      await publishRevoked(cur.ids, cur.sha, "Kalit bekor qilindi");
+      k.revoked = new Date().toISOString().slice(0, 10);
+      store.set("issued", issued);
+      renderKeys();
+      alert("Bekor qilindi. Plagin keyingi onlayn tekshiruvda Bepul tarifga o'tadi.");
+    } catch (e) { alert("Xato: " + e.message); }
+  }
+  $("republishRev").onclick = async () => {
+    if (!kp()) return alert("Avval kalitlar juftligi kerak");
+    try { const cur = await readRevoked(); await publishRevoked(cur.ids, cur.sha, "Bekor qilinganlar ro'yxati qayta imzolandi"); }
+    catch (e) { alert("Xato: " + e.message); }
+  };
   function downloadBackup() {
     const j = kp(); if (!j) return alert("Kalit yo'q");
     const a = document.createElement("a");
@@ -870,6 +918,9 @@
       store.set("privateJwk", pair.privateJwk);
       downloadBackup();
       await putText("config/license_public_key.txt", pair.publicKeyText + "\n", "Litsenziya ochiq kaliti");
+      // fresh (empty) revoked list signed with the new key
+      const cur = await readRevoked();
+      await publishRevoked([], cur.sha, "Bekor qilingan kalitlar ro'yxati");
       alert("Tayyor! Ochiq kalit repoga yozildi — GitHub plaginni 10-15 daqiqada qayta yig'adi. Zaxira fayli yuklab olindi.");
       renderKeys();
     } catch (e) { alert("Xato: " + e.message); }
@@ -885,7 +936,14 @@
   $("issue").onclick = async () => {
     const u = $("kUser").value.trim();
     if (!u) return alert("Foydalanuvchini kiriting");
-    const payload = { u, t: $("kTier").value, e: addDays(parseInt($("kDays").value, 10)), i: new Date().toISOString().slice(0, 10) };
+    const d1 = AZLicense.normDevice($("kDev").value);
+    if (!d1) return alert("Qurilma ID noto'g'ri. Plagin → Akkaunt bo'limidagi 10 belgili ID'ni kiriting (masalan ABCDE-FGH23).");
+    const d2raw = $("kDev2").value.trim();
+    const d2 = d2raw ? AZLicense.normDevice(d2raw) : null;
+    if (d2raw && !d2) return alert("2-qurilma ID noto'g'ri");
+    const payload = { u, t: $("kTier").value, e: addDays(parseInt($("kDays").value, 10)), i: new Date().toISOString().slice(0, 10),
+                      k: AZLicense.newKeyId(), d: [d1, d2].filter(Boolean).join(",") };
+    try { await ensureRevokedList(); } catch (e) { return alert("GitHub bilan bog'lanib bo'lmadi (token?): " + e.message); }
     const key = await AZLicense.issueKey(kp(), payload);
     lastKey = { ...payload, key };
     const issued = store.get("issued", []); issued.push(lastKey); store.set("issued", issued);
@@ -896,13 +954,14 @@
   $("copyMsg").onclick = () => {
     if (!lastKey) return;
     navigator.clipboard.writeText(`Assalomu alaykum! AZ BEATS ${lastKey.t.toUpperCase()} obunangiz faollashtirildi (${lastKey.e} gacha).\n\n` +
-      `Plaginda "Akkaunt" bo'limiga quyidagi kalitni qo'ying va "Faollashtirish"ni bosing:\n\n${lastKey.key}\n\nAzimxodjayev Music`);
+      `Plaginda "Akkaunt" bo'limiga quyidagi kalitni qo'ying va "Faollashtirish"ni bosing:\n\n${lastKey.key}\n\n` +
+      `Kalit faqat shu kompyuterda ishlaydi (ID: ${lastKey.d}). Obuna 14 kunda bir marta internet orqali tekshiriladi.\n\nAzimxodjayev Music`);
   };
   $("exportCsv").onclick = () => {
-    const rows = [["sana", "foydalanuvchi", "tarif", "muddat", "kalit"], ...store.get("issued", []).map((k) => [k.i, k.u, k.t, k.e, k.key])];
+    const rows = [["sana", "foydalanuvchi", "qurilma", "tarif", "muddat", "holat", "kalit"], ...store.get("issued", []).map((k) => [k.i, k.u, k.d || "", k.t, k.e, k.revoked ? "bekor " + k.revoked : "", k.key])];
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([rows.map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n")], { type: "text/csv" }));
-    a.download = "az-betas-kalitlar.csv"; a.click();
+    a.download = "az-beats-kalitlar.csv"; a.click();
   };
 
   // ------------------------------------------------------- diagnostics ----

@@ -1,4 +1,5 @@
 #include "Catalog.h"
+#include "Security.h"
 #include <set>
 #include <juce_data_structures/juce_data_structures.h>
 
@@ -27,15 +28,9 @@ LibraryCatalog::~LibraryCatalog()
 
 juce::String LibraryCatalog::getUrl() const
 {
-    auto f = settingsDir().getChildFile ("catalog_url.txt");
-    auto u = f.existsAsFile() ? f.loadFileAsString().trim() : juce::String();
-    return u.isNotEmpty() ? u : juce::String (defaultUrl);
-}
-
-void LibraryCatalog::setUrl (const juce::String& url)
-{
-    settingsDir().createDirectory();
-    settingsDir().getChildFile ("catalog_url.txt").replaceWithText (url.trim());
+    // fixed address (no user-editable override: a custom catalog could mark
+    // every loop as free). Tests may set an in-memory override.
+    return urlOverride.isNotEmpty() ? urlOverride : juce::String (defaultUrl);
 }
 
 juce::String LibraryCatalog::getStatus() const
@@ -164,7 +159,12 @@ bool LibraryCatalog::parse (const juce::String& jsonText)
 void LibraryCatalog::loadFromCache()
 {
     auto f = settingsDir().getChildFile ("catalog_cache.json");
-    if (f.existsAsFile() && parse (f.loadFileAsString()))
+    auto sig = settingsDir().getChildFile ("catalog_cache.sig");
+    if (! f.existsAsFile() || ! sig.existsAsFile())
+        return;
+    auto text = f.loadFileAsString();
+    // an edited cache (e.g. every loop marked free) is ignored
+    if (azsec::checkSeal ("catalog|" + text, sig.loadFileAsString()) && parse (text))
     {
         const juce::ScopedLock sl (lock);
         status = "Oflayn kesh: " + juce::String (items.size()) + " ta";
@@ -209,6 +209,7 @@ void LibraryCatalog::refresh()
         {
             settingsDir().createDirectory();
             settingsDir().getChildFile ("catalog_cache.json").replaceWithText (text);
+            settingsDir().getChildFile ("catalog_cache.sig").replaceWithText (azsec::seal ("catalog|" + text));
         }
 
         {

@@ -8,6 +8,7 @@
 #include <juce_events/juce_events.h>
 #include "License.h"
 #include "Catalog.h"
+#include "Security.h"
 #include "LoopRender.h"
 #include "Modernize.h"
 
@@ -72,16 +73,90 @@ int main (int argc, char** argv)
     }
     if (cmd == "verify" && args.size() >= 2)
     {
+        if (args.size() >= 3)   // optional signed revoked list
+        {
+            LicenseManager setup;
+            setup.settings().setValue ("revokedList", args[2]);
+            setup.settings().saveIfNeeded();
+        }
         LicenseManager lm;
         auto info = lm.verify (args[1]);
         std::cout << "valid=" << info.valid << " tier=" << tierName (info.tier) << " user=" << info.user
                   << " expires=" << info.expires << " error=" << info.error << "\n";
         return info.valid ? 0 : 3;
     }
+    if (cmd == "selftest" && args.size() >= 2)   // <valid key for this device>
+    {
+        int fails = 0;
+        auto check = [&] (bool ok, const char* what) { std::cout << (ok ? "OK   " : "FAIL ") << what << "\n"; if (! ok) ++fails; };
+        LicenseManager lm;
+        lm.setFreeLimit (3);
+        auto a = lm.activate (args[1]);
+        check (a.valid, "activate");
+        check (lm.current().valid, "valid right after activation (grace)");
+
+        // 20 days without online check -> Free
+        auto old = juce::Time::getCurrentTime() - juce::RelativeTime::days (20);
+        auto oldYmd = old.formatted ("%Y-%m-%d");
+        for (auto* p : { &lm.settings(), &lm.mirrorSettings() })
+        {
+            p->setValue ("act_" + a.keyId, oldYmd); p->setValue ("act_" + a.keyId + "_s", azsec::seal ("act_" + a.keyId + "=" + oldYmd));
+            p->setValue ("lastOnline", oldYmd);     p->setValue ("lastOnline_s", azsec::seal ("lastOnline=" + oldYmd));
+        }
+        lm.writeSealedDate ("maxSeen", LicenseManager::today()); // bump epoch via a write + new instance
+        {
+            LicenseManager l2;
+            check (! l2.current().valid, "needs online check after 20 days");
+            std::cout << "     msg: " << l2.current().error << "\n";
+        }
+        // fresh online date -> valid again
+        lm.writeSealedDate ("lastOnline", LicenseManager::today());
+        { LicenseManager l3; check (l3.current().valid, "valid after online check"); }
+
+        // clock rollback: maxSeen in the future stays the effective day
+        auto fut = (juce::Time::getCurrentTime() + juce::RelativeTime::days (400)).formatted ("%Y-%m-%d");
+        lm.writeSealedDate ("maxSeen", fut);
+        { LicenseManager l4; check (l4.effectiveToday() == fut, "clock rollback guard (effective day)");
+          check (! l4.current().valid, "subscription not extended by clock rollback"); }
+        for (auto* p : { &lm.settings(), &lm.mirrorSettings() }) { p->removeValue ("maxSeen"); p->removeValue ("maxSeen_s"); }
+        lm.deactivate();
+
+        // free counter
+        {
+            LicenseManager f;
+            f.setFreeLimit (3);
+            f.registerLoopUse ("a", false); f.registerLoopUse ("b", false); f.registerLoopUse ("c", false);
+            check (! f.canUseLoop ("d", false), "free limit reached at 3");
+            check (f.canUseLoop ("a", false), "already used loop still usable");
+            check (f.canUseLoop ("x", true), "free-marked loop unlimited");
+            // user deletes the list in the settings file only -> mirror still counts
+            f.settings().removeValue ("usedLoops"); f.settings().removeValue ("usedLoops_s");
+            check (! f.canUseLoop ("d", false), "deleting one copy does not reset");
+            // user edits the mirror list
+            f.mirrorSettings().setValue ("usedLoops", "a");
+            check (f.isCounterLocked() && ! f.canUseLoop ("d", false), "edited list locks the allowance");
+        }
+        std::cout << (fails == 0 ? "ALL OK" : "FAILURES") << "\n";
+        return fails == 0 ? 0 : 4;
+    }
+    if (cmd == "device")
+    {
+        std::cout << azsec::deviceCode() << "\n";
+        return 0;
+    }
+    if (cmd == "online")
+    {
+        LicenseManager lm;
+        lm.refreshOnline (true);
+        for (int i = 0; i < 200 && lm.getOnlineStatus().isEmpty(); ++i)
+            juce::Thread::sleep (100);
+        std::cout << lm.getOnlineStatus() << " last=" << lm.getLastOnline() << " today=" << lm.effectiveToday() << "\n";
+        return 0;
+    }
     if (cmd == "catalog")
     {
         LibraryCatalog cat;
-        if (args.size() > 1) cat.setUrl (args[1]);
+        if (args.size() > 1) cat.setUrlForTests (args[1]);
         cat.refresh();
         for (int i = 0; i < 300 && cat.isLoading(); ++i)
             juce::Thread::sleep (100);

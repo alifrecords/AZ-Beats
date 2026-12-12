@@ -19,7 +19,7 @@ int main (int argc, char** argv)
     AZBetasProcessor proc;
     if (argc > 2)
     {
-        proc.catalog->setUrl (argv[2]);
+        proc.catalog->setUrlForTests (argv[2]);
         for (int i = 0; i < 100 && proc.catalog->isLoading(); ++i) pump (100);
         proc.catalog->refresh();
     }

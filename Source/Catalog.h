@@ -40,7 +40,7 @@ public:
     ~LibraryCatalog() override;
 
     juce::String getUrl() const;
-    void setUrl (const juce::String& url);
+    void setUrlForTests (const juce::String& u) { urlOverride = u.trim(); }
 
     void refresh();                         // async; broadcasts change when done
     bool isLoading() const                  { return loading.load(); }
@@ -74,7 +74,7 @@ private:
     void download (const juce::URL& url, const juce::File& target, std::function<void (juce::File)> done);
     juce::Array<CatalogItem> items;
     juce::Array<CatalogPack> packs;
-    juce::String status;
+    juce::String status, urlOverride;
     int freeLimit = 10;
     std::atomic<bool> loading { false };
     juce::ThreadPool pool { 2 };

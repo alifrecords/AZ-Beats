@@ -6,6 +6,7 @@ on:
       - "library/**"
       - "admin/**"
       - "**.md"
+      - "config/revoked.txt"
   workflow_dispatch:
 
 jobs:

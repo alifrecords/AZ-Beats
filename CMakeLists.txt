@@ -32,6 +32,7 @@ set_target_properties(AZBetasData PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
 
 set(AZ_CORE_SOURCES
     Source/License.cpp
+    Source/Security.cpp
     Source/Catalog.cpp
     Source/LoopRender.cpp
     Source/Modernize.cpp)

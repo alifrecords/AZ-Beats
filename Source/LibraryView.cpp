@@ -25,7 +25,7 @@ LibraryView::LibraryView (AZBetasProcessor& p, std::function<void (const juce::S
     onlyFree.onClick = [this] { refreshList(); };
     onlyMatchKey.onClick = [this] { refreshList(); };
     addAndMakeVisible (onlyFree); addAndMakeVisible (onlyMatchKey);
-    refreshBtn.onClick = [this] { proc.catalog->refresh(); };
+    refreshBtn.onClick = [this] { proc.catalog->refresh(); proc.license->refreshOnline (true); };
     addAndMakeVisible (refreshBtn);
 
     styleLabel (listTitle, 20.0f, Theme::text, true);

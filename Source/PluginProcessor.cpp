@@ -26,6 +26,7 @@ AZBetasProcessor::AZBetasProcessor()
     {
         lastRefresh = now;
         catalog->refresh();
+        license->refreshOnline();
     }
     license->setFreeLimit (catalog->getFreeLimit());
     status = catalog->getStatus();
