@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-10-28T20:06:07Z",
+ "updated": "2026-12-12T15:39:59Z",
  "freeLimit": 10,
  "items": [
   {
@@ -96,6 +96,26 @@
    "tp": -1.2
   },
   {
+   "id": "dance-tab-122",
+   "name": "Dance Tab - 122",
+   "file": "files/Drum loops/Dance Tab - 122.flac",
+   "category": "Drum loops",
+   "genre": "",
+   "tags": [],
+   "bpm": 122,
+   "bars": 0,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 5,
+   "added": "2026-12-12",
+   "size": 8014505,
+   "duration": 36.337,
+   "lufs": -11.2,
+   "tp": -1
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -113,7 +133,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 5,
+   "order": 6,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,

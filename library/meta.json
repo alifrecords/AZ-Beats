@@ -96,7 +96,7 @@
       "bars": 4,
       "duration": 7.385
     },
-    "files/Drum loops/Dance Tab - 122.wav": {
+    "files/Drum loops/Dance Tab - 122.flac": {
       "name": "Dance Tab - 122",
       "category": "Drum loops",
       "genre": "",
@@ -107,7 +107,10 @@
       "order": 6,
       "lufs": -11.2,
       "tp": -1,
-      "bpm": 122
+      "bpm": 122,
+      "key": "",
+      "bars": 0,
+      "duration": 36.337
     }
   },
   "packs": {}
