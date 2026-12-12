@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(AZBetas VERSION 1.0.0)
+project(AZBetas VERSION 1.0.1)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -64,7 +64,7 @@ juce_add_plugin(AZBetas
     BUNDLE_ID                   "com.azimxodjayevmusic.azbetas"
     PLUGIN_MANUFACTURER_CODE    Azmx
     PLUGIN_CODE                 Azbt
-    PRODUCT_NAME                "AZ BETAS"
+    PRODUCT_NAME                "AZ BEATS"
     FORMATS                     ${AZ_FORMATS}
     IS_SYNTH                    TRUE
     NEEDS_MIDI_INPUT            TRUE
@@ -107,7 +107,7 @@ if(AZ_BUILD_TESTS)
     target_include_directories(AZBetasTest PRIVATE ${AZ_INCLUDES})
     target_include_directories(AZBetasTest SYSTEM PRIVATE ${AZ_SYS_INCLUDES})
     target_compile_definitions(AZBetasTest PRIVATE ${AZ_DEFS} JUCE_USE_CURL=1
-        JucePlugin_Name="AZ BETAS" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1
+        JucePlugin_Name="AZ BEATS" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1
         JucePlugin_ProducesMidiOutput=0 JucePlugin_IsMidiEffect=0 JucePlugin_VersionString="1.0.0")
     target_link_libraries(AZBetasTest PRIVATE AZBetasData juce::juce_audio_utils juce::juce_dsp
         juce::juce_cryptography juce::juce_recommended_config_flags)
@@ -123,7 +123,7 @@ if(AZ_BUILD_TESTS)
     target_include_directories(AZBetasScreenshot PRIVATE ${AZ_INCLUDES})
     target_include_directories(AZBetasScreenshot SYSTEM PRIVATE ${AZ_SYS_INCLUDES})
     target_compile_definitions(AZBetasScreenshot PRIVATE ${AZ_DEFS} JUCE_USE_CURL=1
-        JucePlugin_Name="AZ BETAS" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1
+        JucePlugin_Name="AZ BEATS" JucePlugin_IsSynth=1 JucePlugin_WantsMidiInput=1
         JucePlugin_ProducesMidiOutput=0 JucePlugin_IsMidiEffect=0 JucePlugin_VersionString="1.0.0"
         JucePlugin_Build_Standalone=0 JUCE_MODAL_LOOPS_PERMITTED=1)
     target_link_libraries(AZBetasScreenshot PRIVATE AZBetasData juce::juce_audio_utils juce::juce_dsp

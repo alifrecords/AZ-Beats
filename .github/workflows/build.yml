@@ -1,4 +1,4 @@
-name: Build AZ BETAS plug-in
+name: Build AZ BEATS plug-in
 
 on:
   push:
@@ -63,5 +63,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: AZ-BETAS-${{ matrix.name }}
+          name: AZ-BEATS-${{ matrix.name }}
           path: out

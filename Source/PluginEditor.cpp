@@ -109,7 +109,7 @@ void AZBetasEditor::paint (juce::Graphics& g)
     g.drawText ("AZ", logo, juce::Justification::centred);
     g.setColour (Theme::text);
     g.setFont (Theme::font (18.0f, true));
-    g.drawText ("AZ BETAS", 68, 14, 160, 22, juce::Justification::left);
+    g.drawText ("AZ BEATS", 68, 14, 160, 22, juce::Justification::left);
     g.setColour (Theme::muted);
     g.setFont (Theme::font (9.5f, true));
     g.drawText ("AZIMXODJAYEV MUSIC", 68, 36, 160, 14, juce::Justification::left);

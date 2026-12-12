@@ -1,4 +1,4 @@
-// Renders the AZ BETAS editor tabs to PNG files (for checking the UI headless).
+// Renders the AZ BEATS editor tabs to PNG files (for checking the UI headless).
 //   AZBetasScreenshot <outDir> [catalogUrl] [licenceKey]
 #include "PluginProcessor.h"
 #include "PluginEditor.h"

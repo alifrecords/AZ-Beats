@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-AZ BETAS - library catalog builder.
+AZ BEATS - library catalog builder.
 
 Scans library/files/<Category>/<file>, converts WAV/AIFF to FLAC (smaller,
 lossless), detects BPM / key / bars for new files and writes:

@@ -34,7 +34,7 @@ jobs:
 
       - name: Commit catalog
         run: |
-          git config user.name "AZ BETAS bot"
+          git config user.name "AZ BEATS bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A library
           if git diff --cached --quiet; then

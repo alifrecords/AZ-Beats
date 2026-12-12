@@ -1,4 +1,4 @@
-// AZ BETAS licence keys (browser + node).
+// AZ BEATS licence keys (browser + node).
 // Key:  AZB1.<base64url(payload)>.<hex(signature)>
 // signature = h^d mod n, h = SHA-256(payload) read as a LITTLE-endian integer
 // (matches juce::BigInteger::loadFromMemoryBlock used by the plug-in).

@@ -1,4 +1,4 @@
-// Offline test tool for AZ BETAS core (no DAW needed)
+// Offline test tool for AZ BEATS core (no DAW needed)
 //   AZBetasTest analyse   <file>
 //   AZBetasTest modernize <in> <out.wav> [style 0-5]
 //   AZBetasTest render    <in> <srcBpm> <targetBpm> <semitones> <out.wav>

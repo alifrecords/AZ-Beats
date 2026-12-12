@@ -131,7 +131,7 @@ void AccountView::paint (juce::Graphics& g)
 
     g.setColour (Theme::muted);
     g.setFont (Theme::font (11.0f));
-    g.drawText ("AZ BETAS v" + juce::String (JucePlugin_VersionString) + "  |  Azimxodjayev Music",
+    g.drawText ("AZ BEATS v" + juce::String (JucePlugin_VersionString) + "  |  Azimxodjayev Music",
                 getLocalBounds().reduced (24, 10).removeFromBottom (16), juce::Justification::right);
 }
 

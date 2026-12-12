@@ -1,4 +1,4 @@
-// AZ BETAS admin panel
+// AZ BEATS admin panel
 (() => {
   "use strict";
   const PACK_LIMIT = 10;
@@ -861,7 +861,7 @@
     const j = kp(); if (!j) return alert("Kalit yo'q");
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([JSON.stringify(j)], { type: "application/json" }));
-    a.download = "AZ-BETAS-private-key-BACKUP.json"; a.click();
+    a.download = "AZ-BEATS-private-key-BACKUP.json"; a.click();
   }
   $("genKp").onclick = async () => {
     if (kp() && !confirm("Yangi juftlik yaratilsa ESKI kalitlar ishlamay qoladi (plagin yangilangach). Davom etasizmi?")) return;
@@ -895,7 +895,7 @@
   $("copyKey").onclick = () => navigator.clipboard.writeText($("keyOut").value);
   $("copyMsg").onclick = () => {
     if (!lastKey) return;
-    navigator.clipboard.writeText(`Assalomu alaykum! AZ BETAS ${lastKey.t.toUpperCase()} obunangiz faollashtirildi (${lastKey.e} gacha).\n\n` +
+    navigator.clipboard.writeText(`Assalomu alaykum! AZ BEATS ${lastKey.t.toUpperCase()} obunangiz faollashtirildi (${lastKey.e} gacha).\n\n` +
       `Plaginda "Akkaunt" bo'limiga quyidagi kalitni qo'ying va "Faollashtirish"ni bosing:\n\n${lastKey.key}\n\nAzimxodjayev Music`);
   };
   $("exportCsv").onclick = () => {
@@ -909,7 +909,7 @@
   let diagText = "";
   $("diagRun").onclick = async () => {
     const c = cfg();
-    const body = $("diagBody"); body.innerHTML = ""; diagText = `AZ BETAS diagnostika ${new Date().toISOString()}\n${navigator.userAgent}\n`;
+    const body = $("diagBody"); body.innerHTML = ""; diagText = `AZ BEATS diagnostika ${new Date().toISOString()}\n${navigator.userAgent}\n`;
     $("diagRun").disabled = true; $("diagCopy").disabled = true;
     const row = (i, name) => {
       const tr = document.createElement("tr");

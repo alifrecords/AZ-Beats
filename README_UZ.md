@@ -1,4 +1,4 @@
-# AZ BETAS — Azimxodjayev Music
+# AZ BEATS — Azimxodjayev Music
 
 DAW ichida ishlaydigan onlayn loop va sample kutubxonasi (VST3 / AU instrument).
 Admin yangi loop'larni yuklaydi, obunachilar ularni Cubase, FL Studio, Ableton va
@@ -30,11 +30,11 @@ boshqa DAW'larda tempo'ga moslab darhol ishlatadi.
 
 ## Plaginni o'rnatish (Windows)
 
-1. GitHub → **Actions** → oxirgi yashil "Build AZ BETAS plug-in" → pastdagi **AZ-BETAS-Windows** arxivini yuklab oling.
-2. `AZ BETAS.vst3` papkasini `C:\Program Files\Common Files\VST3\` ga ko'chiring.
-3. DAW'da plaginlarni qayta skanerlang va **instrument trek** sifatida "AZ BETAS"ni oching.
+1. GitHub → **Actions** → oxirgi yashil "Build AZ BEATS plug-in" → pastdagi **AZ-BEATS-Windows** arxivini yuklab oling.
+2. `AZ BEATS.vst3` papkasini `C:\Program Files\Common Files\VST3\` ga ko'chiring.
+3. DAW'da plaginlarni qayta skanerlang va **instrument trek** sifatida "AZ BEATS"ni oching.
 
-macOS uchun **AZ-BETAS-macOS** arxivi: `.vst3` → `~/Library/Audio/Plug-Ins/VST3/`, `.component` → `~/Library/Audio/Plug-Ins/Components/`.
+macOS uchun **AZ-BEATS-macOS** arxivi: `.vst3` → `~/Library/Audio/Plug-Ins/VST3/`, `.component` → `~/Library/Audio/Plug-Ins/Components/`.
 
 ## Admin: birinchi sozlash (bir marta)
 

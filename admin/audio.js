@@ -1,4 +1,4 @@
-// AZ BETAS admin — in-browser audio tools: decode, LUFS / true peak, quality
+// AZ BEATS admin — in-browser audio tools: decode, LUFS / true peak, quality
 // rating, trimming and WAV (24-bit) encoding. Works in the browser and in node
 // (for tests; decode() is browser-only).
 (function (root) {

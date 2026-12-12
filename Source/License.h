@@ -3,7 +3,7 @@
 #include <juce_data_structures/juce_data_structures.h>
 
 // ---------------------------------------------------------------------------
-// AZ BETAS licence / subscription model
+// AZ BEATS licence / subscription model
 //
 //  Bepul (Free) : listen to everything, use up to N loops in the DAW
 //                 (N comes from the catalog, default 10), admin-marked free
