@@ -752,7 +752,7 @@
       "bars": 8,
       "duration": 15.98
     },
-    "files/Fx Loop/AZ - Tuck Loop.wav": {
+    "files/Fx Loop/AZ - Tuck Loop.flac": {
       "name": "AZ - Tuck Loop",
       "category": "Fx Loop",
       "genre": "",
@@ -763,7 +763,10 @@
       "order": 50,
       "lufs": -16.2,
       "tp": -1.2,
-      "bpm": 120
+      "bpm": 120,
+      "key": "",
+      "bars": 8,
+      "duration": 15.777
     }
   },
   "packs": {}
