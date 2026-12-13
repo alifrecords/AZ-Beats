@@ -127,6 +127,19 @@
       "key": "",
       "bars": 2,
       "duration": 4.898
+    },
+    "files/Percussion/Percus 2.wav": {
+      "name": "Percus 2",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": false,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 8,
+      "lufs": -17.2,
+      "tp": -1.2,
+      "bpm": 98
     }
   },
   "packs": {}
