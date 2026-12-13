@@ -288,7 +288,7 @@
       "bars": 4,
       "duration": 7.328
     },
-    "files/FX Loop/AZ - LP 1 6-8.wav": {
+    "files/FX Loop/AZ - LP 1 6-8.flac": {
       "name": "AZ - LP 1 6-8",
       "category": "FX Loop",
       "genre": "",
@@ -298,7 +298,11 @@
       "added": "2026-12-13",
       "order": 18,
       "lufs": -16.2,
-      "tp": -1.2
+      "tp": -1.2,
+      "bpm": 131.06,
+      "key": "",
+      "bars": 4,
+      "duration": 7.325
     }
   },
   "packs": {}
