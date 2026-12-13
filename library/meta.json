@@ -672,7 +672,7 @@
       "bars": 16,
       "duration": 27.554
     },
-    "files/Loops/AZ - Percuss.wav": {
+    "files/Loops/AZ - Percuss.flac": {
       "name": "AZ - Percuss",
       "category": "Loops",
       "genre": "",
@@ -683,7 +683,10 @@
       "order": 45,
       "lufs": -15.9,
       "tp": -1.2,
-      "bpm": 99
+      "bpm": 99,
+      "key": "",
+      "bars": 8,
+      "duration": 26.268
     }
   },
   "packs": {}
