@@ -687,6 +687,19 @@
       "key": "",
       "bars": 8,
       "duration": 26.268
+    },
+    "files/Loops/AZ FT LP 2-4.wav": {
+      "name": "AZ FT LP 2-4",
+      "category": "Loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 46,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
