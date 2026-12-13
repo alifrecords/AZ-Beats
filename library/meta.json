@@ -991,6 +991,20 @@
       "key": "",
       "bars": 4,
       "duration": 7.986
+    },
+    "files/Percussion/AZ - Percus Kulob.wav": {
+      "name": "AZ - Percus Kulob",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 66,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 120,
+      "key": "Am"
     }
   },
   "packs": {}
