@@ -1088,7 +1088,7 @@
       "bars": 4,
       "duration": 7.999
     },
-    "files/Percussion/AZ - Arab Perc.wav": {
+    "files/Percussion/AZ - Arab Perc.flac": {
       "name": "AZ - Arab Perc",
       "category": "Percussion",
       "genre": "",
@@ -1099,9 +1099,12 @@
       "order": 72,
       "lufs": -16,
       "tp": -1.2,
-      "bpm": 120
+      "bpm": 120,
+      "key": "",
+      "bars": 8,
+      "duration": 16.0
     },
-    "files/Percussion/AZ - Conga.wav": {
+    "files/Percussion/AZ - Conga.flac": {
       "name": "AZ - Conga",
       "category": "Percussion",
       "genre": "",
@@ -1111,9 +1114,13 @@
       "added": "2026-12-13",
       "order": 73,
       "lufs": -16.1,
-      "tp": -1.2
+      "tp": -1.2,
+      "bpm": 95.01,
+      "key": "C#m",
+      "bars": 4,
+      "duration": 10.104
     },
-    "files/Percussion/AZ - Full Loops.wav": {
+    "files/Percussion/AZ - Full Loops.flac": {
       "name": "AZ - Full Loops",
       "category": "Percussion",
       "genre": "",
@@ -1123,25 +1130,13 @@
       "added": "2026-12-13",
       "order": 74,
       "lufs": -16,
-      "tp": -1.2
-    },
-    "files/Percussion/AZ - Indian Loop.wav": {
-      "name": "AZ - Indian Loop",
-      "category": "Percussion",
-      "genre": "",
-      "tags": [],
-      "free": true,
-      "demo": false,
-      "added": "2026-12-13",
-      "order": 75,
-      "lufs": -16,
       "tp": -1.2,
-      "bpm": 115,
+      "bpm": 120.0,
       "key": "",
       "bars": 2,
-      "duration": 4.174
+      "duration": 4.0
     },
-    "files/Fx Loop/AZ - Loop FT.wav": {
+    "files/Fx Loop/AZ - Loop FT.flac": {
       "name": "AZ - Loop FT",
       "category": "Fx Loop",
       "genre": "",
@@ -1151,9 +1146,13 @@
       "added": "2026-12-13",
       "order": 76,
       "lufs": -16.1,
-      "tp": -1.2
+      "tp": -1.2,
+      "bpm": 90.0,
+      "key": "",
+      "bars": 2,
+      "duration": 5.333
     },
-    "files/Fx Loop/AZ - Trans FT.wav": {
+    "files/Fx Loop/AZ - Trans FT.flac": {
       "name": "AZ - Trans FT",
       "category": "Fx Loop",
       "genre": "",
@@ -1163,7 +1162,11 @@
       "added": "2026-12-13",
       "order": 77,
       "lufs": -16.1,
-      "tp": -1.2
+      "tp": -1.2,
+      "bpm": 101.33,
+      "key": "",
+      "bars": 4,
+      "duration": 9.474
     }
   },
   "packs": {}
