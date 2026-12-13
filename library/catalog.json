@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:23:19Z",
+ "updated": "2026-12-13T01:28:59Z",
  "freeLimit": 10,
  "items": [
   {
@@ -631,9 +631,29 @@
    "order": 31,
    "added": "2026-12-13",
    "size": 642046,
-   "duration": 4.0,
+   "duration": 4,
    "lufs": -16,
    "tp": -2.3
+  },
+  {
+   "id": "az-loop-hi-shk",
+   "name": "AZ - Loop Hi Shk",
+   "file": "files/Percussion/AZ - Loop Hi Shk.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 100,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": false,
+   "pack": "",
+   "order": 32,
+   "added": "2026-12-13",
+   "size": 2082497,
+   "duration": 9.6,
+   "lufs": -16,
+   "tp": -1.2
   },
   {
    "id": "az-grv-loops-no-ride-116-g",
@@ -653,7 +673,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 32,
+   "order": 33,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
