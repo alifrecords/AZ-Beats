@@ -304,7 +304,7 @@
       "bars": 4,
       "duration": 7.325
     },
-    "files/Percussion/AZ - LP 2 6-8.wav": {
+    "files/Percussion/AZ - LP 2 6-8.flac": {
       "name": "AZ - LP 2 6-8",
       "category": "Percussion",
       "genre": "",
@@ -314,7 +314,11 @@
       "added": "2026-12-13",
       "order": 19,
       "lufs": -16.1,
-      "tp": -1.2
+      "tp": -1.2,
+      "bpm": 131.0,
+      "key": "Em",
+      "bars": 4,
+      "duration": 7.328
     }
   },
   "packs": {}
