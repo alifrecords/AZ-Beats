@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:52:31Z",
+ "updated": "2026-12-13T01:53:25Z",
  "freeLimit": 10,
  "items": [
   {
@@ -871,7 +871,27 @@
    "order": 43,
    "added": "2026-12-13",
    "size": 1658988,
-   "duration": 8.0,
+   "duration": 8,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
+   "id": "az-tab-loop-6-8",
+   "name": "AZ - Tab Loop 6-8",
+   "file": "files/Percussion/AZ - Tab Loop 6-8.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 120,
+   "bars": 2,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 44,
+   "added": "2026-12-13",
+   "size": 615004,
+   "duration": 4.0,
    "lufs": -16.1,
    "tp": -1.2
   },
@@ -893,7 +913,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 44,
+   "order": 45,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
