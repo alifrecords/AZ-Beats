@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T00:56:53Z",
+ "updated": "2026-12-13T00:57:51Z",
  "freeLimit": 10,
  "items": [
   {
@@ -362,7 +362,7 @@
    "category": "Percussion",
    "genre": "",
    "tags": [],
-   "bpm": 131.0,
+   "bpm": 131,
    "bars": 4,
    "key": "Em",
    "demo": false,
@@ -371,6 +371,26 @@
    "order": 18,
    "added": "2026-12-13",
    "size": 1315214,
+   "duration": 7.328,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
+   "id": "az-bonga-6-8",
+   "name": "AZ - Bonga 6-8",
+   "file": "files/Percussion/AZ - Bonga 6-8.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 131.0,
+   "bars": 4,
+   "key": "D#",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 19,
+   "added": "2026-12-13",
+   "size": 1313457,
    "duration": 7.328,
    "lufs": -16.1,
    "tp": -1.2
@@ -393,7 +413,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 19,
+   "order": 20,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
