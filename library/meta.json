@@ -1039,6 +1039,19 @@
       "key": "",
       "bars": 4,
       "duration": 10.667
+    },
+    "files/Percussion/AZ - Perc Loop.wav": {
+      "name": "AZ - Perc Loop",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 69,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 90
     }
   },
   "packs": {}
