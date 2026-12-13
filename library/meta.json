@@ -768,7 +768,7 @@
       "bars": 8,
       "duration": 15.777
     },
-    "files/Kits/AZ - VSP HT.wav": {
+    "files/Kits/AZ - VSP HT.flac": {
       "name": "AZ - VSP HT",
       "category": "Kits",
       "genre": "",
@@ -779,7 +779,10 @@
       "order": 51,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 120
+      "bpm": 120,
+      "key": "Bm",
+      "bars": 8,
+      "duration": 15.992
     }
   },
   "packs": {}
