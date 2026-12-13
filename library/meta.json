@@ -1152,6 +1152,18 @@
       "order": 76,
       "lufs": -16.1,
       "tp": -1.2
+    },
+    "files/Fx Loop/AZ - Trans FT.wav": {
+      "name": "AZ - Trans FT",
+      "category": "Fx Loop",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 77,
+      "lufs": -16.1,
+      "tp": -1.2
     }
   },
   "packs": {}
