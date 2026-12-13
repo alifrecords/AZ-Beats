@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-12T15:39:59Z",
+ "updated": "2026-12-13T00:03:27Z",
  "freeLimit": 10,
  "items": [
   {
@@ -116,6 +116,26 @@
    "tp": -1
   },
   {
+   "id": "az-gro-snare",
+   "name": "AZ - Gro Snare",
+   "file": "files/Loops/AZ - Gro Snare.flac",
+   "category": "Loops",
+   "genre": "",
+   "tags": [],
+   "bpm": 98,
+   "bars": 2,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 6,
+   "added": "2026-12-13",
+   "size": 1092292,
+   "duration": 4.898,
+   "lufs": -12.4,
+   "tp": -1.1
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -133,7 +153,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 6,
+   "order": 7,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
