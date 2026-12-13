@@ -734,7 +734,20 @@
       "bpm": 120,
       "key": "",
       "bars": 2,
-      "duration": 4.0
+      "duration": 4
+    },
+    "files/Kits/AZ - Hi Loop SK.wav": {
+      "name": "AZ - Hi Loop SK",
+      "category": "Kits",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 49,
+      "lufs": -15.9,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
