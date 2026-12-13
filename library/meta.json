@@ -607,22 +607,6 @@
       "key": "",
       "bars": 4,
       "duration": 11.294
-    },
-    "files/Fx Loop/AZ - Fx Loop.wav": {
-      "name": "AZ - Fx Loop",
-      "category": "Fx Loop",
-      "genre": "",
-      "tags": [],
-      "free": true,
-      "demo": false,
-      "added": "2026-12-13",
-      "order": 39,
-      "lufs": -16.1,
-      "tp": -1.2,
-      "bpm": 85,
-      "key": "",
-      "bars": 4,
-      "duration": 11.294
     }
   },
   "packs": {}
