@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:28:59Z",
+ "updated": "2026-12-13T01:29:50Z",
  "freeLimit": 10,
  "items": [
   {
@@ -656,6 +656,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-loop-perc",
+   "name": "AZ - Loop Perc",
+   "file": "files/Percussion/AZ - Loop Perc.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 100,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 33,
+   "added": "2026-12-13",
+   "size": 1829637,
+   "duration": 9.6,
+   "lufs": -21,
+   "tp": -6
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -673,7 +693,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 33,
+   "order": 34,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,

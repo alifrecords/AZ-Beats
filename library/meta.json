@@ -544,7 +544,7 @@
       "bars": 4,
       "duration": 9.6
     },
-    "files/Percussion/AZ - Loop Perc.wav": {
+    "files/Percussion/AZ - Loop Perc.flac": {
       "name": "AZ - Loop Perc",
       "category": "Percussion",
       "genre": "",
@@ -555,7 +555,10 @@
       "order": 34,
       "lufs": -21,
       "tp": -6,
-      "bpm": 100
+      "bpm": 100,
+      "key": "",
+      "bars": 4,
+      "duration": 9.6
     }
   },
   "packs": {}
