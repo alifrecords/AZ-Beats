@@ -1168,7 +1168,7 @@
       "bars": 4,
       "duration": 9.474
     },
-    "files/Vox/AZ - Vx Voo.wav": {
+    "files/Vox/AZ - Vx Voo.flac": {
       "name": "AZ - Vx Voo",
       "category": "Vox",
       "genre": "",
@@ -1178,7 +1178,11 @@
       "added": "2026-12-13",
       "order": 78,
       "lufs": -16,
-      "tp": -5.2
+      "tp": -5.2,
+      "bpm": 121.83,
+      "key": "A",
+      "bars": 2,
+      "duration": 3.94
     }
   },
   "packs": {}
