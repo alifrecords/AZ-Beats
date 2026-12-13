@@ -976,7 +976,7 @@
       "bars": 6,
       "duration": 16.552
     },
-    "files/Percussion/AZ - Indian Lp BN.wav": {
+    "files/Percussion/AZ - Indian Lp BN.flac": {
       "name": "AZ - Indian Lp BN",
       "category": "Percussion",
       "genre": "",
@@ -987,7 +987,10 @@
       "order": 65,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 120
+      "bpm": 120,
+      "key": "",
+      "bars": 4,
+      "duration": 7.986
     }
   },
   "packs": {}
