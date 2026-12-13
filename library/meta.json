@@ -283,10 +283,22 @@
       "order": 17,
       "lufs": -16,
       "tp": -1.2,
-      "bpm": 131.0,
+      "bpm": 131,
       "key": "",
       "bars": 4,
       "duration": 7.328
+    },
+    "files/FX Loop/AZ - LP 1 6-8.wav": {
+      "name": "AZ - LP 1 6-8",
+      "category": "FX Loop",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 18,
+      "lufs": -16.2,
+      "tp": -1.2
     }
   },
   "packs": {}
