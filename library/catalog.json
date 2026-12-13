@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T08:22:27Z",
+ "updated": "2026-12-13T08:24:13Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1171,7 +1171,27 @@
    "order": 58,
    "added": "2026-12-13",
    "size": 2304144,
-   "duration": 12.0,
+   "duration": 12,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
+   "id": "az-grv-loops",
+   "name": "AZ - GrV-Loops",
+   "file": "files/Percussion/AZ - GrV-Loops.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 87,
+   "bars": 6,
+   "key": "Cm",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 59,
+   "added": "2026-12-13",
+   "size": 3482580,
+   "duration": 16.552,
    "lufs": -16.1,
    "tp": -1.2
   },
@@ -1193,7 +1213,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 59,
+   "order": 60,
    "added": "2026-10-28",
    "size": 3494523,
    "duration": 16.552,

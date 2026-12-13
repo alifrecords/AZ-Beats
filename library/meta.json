@@ -960,7 +960,7 @@
       "bars": 4,
       "duration": 12
     },
-    "files/Percussion/AZ - GrV-Loops.wav": {
+    "files/Percussion/AZ - GrV-Loops.flac": {
       "name": "AZ - GrV-Loops",
       "category": "Percussion",
       "genre": "",
@@ -971,7 +971,10 @@
       "order": 64,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 87
+      "bpm": 87,
+      "key": "Cm",
+      "bars": 6,
+      "duration": 16.552
     }
   },
   "packs": {}
