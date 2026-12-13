@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:53:25Z",
+ "updated": "2026-12-13T01:55:27Z",
  "freeLimit": 10,
  "items": [
   {
@@ -891,8 +891,28 @@
    "order": 44,
    "added": "2026-12-13",
    "size": 615004,
-   "duration": 4.0,
+   "duration": 4,
    "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
+   "id": "az-hi-loop-sk",
+   "name": "AZ - Hi Loop SK",
+   "file": "files/Kits/AZ - Hi Loop SK.flac",
+   "category": "Kits",
+   "genre": "",
+   "tags": [],
+   "bpm": 120,
+   "bars": 8,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 45,
+   "added": "2026-12-13",
+   "size": 2490208,
+   "duration": 15.98,
+   "lufs": -15.9,
    "tp": -1.2
   },
   {
@@ -913,7 +933,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 45,
+   "order": 46,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
