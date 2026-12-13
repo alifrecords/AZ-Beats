@@ -128,7 +128,7 @@
       "bars": 2,
       "duration": 4.898
     },
-    "files/Percussion/Percus 2.wav": {
+    "files/Percussion/Percus 2.flac": {
       "name": "Percus 2",
       "category": "Percussion",
       "genre": "",
@@ -139,7 +139,10 @@
       "order": 8,
       "lufs": -17.2,
       "tp": -1.2,
-      "bpm": 98
+      "bpm": 98,
+      "key": "",
+      "bars": 2,
+      "duration": 4.898
     }
   },
   "packs": {}
