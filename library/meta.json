@@ -783,6 +783,19 @@
       "key": "Bm",
       "bars": 8,
       "duration": 15.992
+    },
+    "files/Drum loops/AZ - Jane-Jane 93.wav": {
+      "name": "AZ - Jane-Jane 93",
+      "category": "Drum loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 52,
+      "lufs": -16,
+      "tp": -2.2,
+      "bpm": 93
     }
   },
   "packs": {}
