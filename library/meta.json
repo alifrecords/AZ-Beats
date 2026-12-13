@@ -399,6 +399,19 @@
       "key": "",
       "bars": 2,
       "duration": 6.857
+    },
+    "files/Fx Loop/AZ - HI LP.wav": {
+      "name": "AZ - HI LP",
+      "category": "Fx Loop",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 25,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 80
     }
   },
   "packs": {}
