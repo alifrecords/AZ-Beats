@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T00:05:46Z",
+ "updated": "2026-12-13T00:07:09Z",
  "freeLimit": 10,
  "items": [
   {
@@ -156,6 +156,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-per-loop",
+   "name": "AZ - Per Loop",
+   "file": "files/Percussion/AZ - Per Loop.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 98,
+   "bars": 2,
+   "key": "C#",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 8,
+   "added": "2026-12-13",
+   "size": 1075975,
+   "duration": 4.898,
+   "lufs": -12.5,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -173,7 +193,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 8,
+   "order": 9,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
