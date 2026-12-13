@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T00:59:45Z",
+ "updated": "2026-12-13T01:01:18Z",
  "freeLimit": 10,
  "items": [
   {
@@ -416,6 +416,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-perc-karavan-6-8",
+   "name": "AZ - Perc (Karavan) 6-8",
+   "file": "files/Percussion/AZ - Perc (Karavan) 6-8.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 115,
+   "bars": 1,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 21,
+   "added": "2026-12-13",
+   "size": 429445,
+   "duration": 2.087,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -433,7 +453,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 21,
+   "order": 22,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,

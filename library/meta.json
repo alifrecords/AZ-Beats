@@ -352,7 +352,7 @@
       "bars": 2,
       "duration": 4.174
     },
-    "files/Percussion/AZ - Perc (Karavan) 6-8.wav": {
+    "files/Percussion/AZ - Perc (Karavan) 6-8.flac": {
       "name": "AZ - Perc (Karavan) 6-8",
       "category": "Percussion",
       "genre": "",
@@ -363,7 +363,10 @@
       "order": 22,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 115
+      "bpm": 115,
+      "key": "",
+      "bars": 1,
+      "duration": 2.087
     }
   },
   "packs": {}
