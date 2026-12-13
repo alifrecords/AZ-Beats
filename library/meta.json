@@ -303,6 +303,18 @@
       "key": "",
       "bars": 4,
       "duration": 7.325
+    },
+    "files/Percussion/AZ - LP 2 6-8.wav": {
+      "name": "AZ - LP 2 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 19,
+      "lufs": -16.1,
+      "tp": -1.2
     }
   },
   "packs": {}
