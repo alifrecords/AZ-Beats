@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T08:45:34Z",
+ "updated": "2026-12-13T09:46:19Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1231,7 +1231,7 @@
    "order": 61,
    "added": "2026-12-13",
    "size": 2976906,
-   "duration": 17.0,
+   "duration": 17,
    "lufs": -16.1,
    "tp": -1.2
   },
@@ -1251,9 +1251,29 @@
    "order": 62,
    "added": "2026-12-13",
    "size": 3228359,
-   "duration": 17.0,
+   "duration": 17,
    "lufs": -22.8,
    "tp": -6
+  },
+  {
+   "id": "az-ft-loop",
+   "name": "AZ - FT Loop",
+   "file": "files/Fx Loop/AZ - FT Loop.flac",
+   "category": "Fx Loop",
+   "genre": "",
+   "tags": [],
+   "bpm": 90,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 63,
+   "added": "2026-12-13",
+   "size": 2141146,
+   "duration": 10.667,
+   "lufs": -16,
+   "tp": -1.2
   },
   {
    "id": "az-grv-loops-no-ride-116-g",
@@ -1273,7 +1293,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 63,
+   "order": 64,
    "added": "2026-10-28",
    "size": 3494523,
    "duration": 16.552,

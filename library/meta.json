@@ -1024,7 +1024,7 @@
       "bars": 8,
       "duration": 17
     },
-    "files/Fx Loop/AZ - FT Loop.wav": {
+    "files/Fx Loop/AZ - FT Loop.flac": {
       "name": "AZ - FT Loop",
       "category": "Fx Loop",
       "genre": "",
@@ -1035,7 +1035,10 @@
       "order": 68,
       "lufs": -16,
       "tp": -1.2,
-      "bpm": 90
+      "bpm": 90,
+      "key": "",
+      "bars": 4,
+      "duration": 10.667
     }
   },
   "packs": {}
