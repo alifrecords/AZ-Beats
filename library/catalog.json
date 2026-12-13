@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T09:49:58Z",
+ "updated": "2026-12-13T09:50:54Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1302,7 +1302,7 @@
    "category": "Percussion",
    "genre": "",
    "tags": [],
-   "bpm": 75.0,
+   "bpm": 75,
    "bars": 4,
    "key": "",
    "demo": false,
@@ -1312,6 +1312,26 @@
    "added": "2026-12-13",
    "size": 2517824,
    "duration": 12.8,
+   "lufs": -16,
+   "tp": -1.2
+  },
+  {
+   "id": "az-af-lp-2-4",
+   "name": "AZ - AF LP 2-4",
+   "file": "files/Percussion/AZ - AF LP 2-4.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 120.02,
+   "bars": 4,
+   "key": "Ab",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 66,
+   "added": "2026-12-13",
+   "size": 1218713,
+   "duration": 7.999,
    "lufs": -16,
    "tp": -1.2
   },
@@ -1333,7 +1353,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 66,
+   "order": 67,
    "added": "2026-10-28",
    "size": 3494523,
    "duration": 16.552,
