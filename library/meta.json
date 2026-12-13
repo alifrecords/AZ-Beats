@@ -464,7 +464,7 @@
       "bars": 1,
       "duration": 2.243
     },
-    "files/Percussion/AZ - LP Cong-Bong.wav": {
+    "files/Percussion/AZ - LP Cong-Bong.flac": {
       "name": "AZ - LP Cong-Bong",
       "category": "Percussion",
       "genre": "",
@@ -475,7 +475,10 @@
       "order": 29,
       "lufs": -26.1,
       "tp": -5.9,
-      "bpm": 107
+      "bpm": 107,
+      "key": "",
+      "bars": 1,
+      "duration": 2.243
     }
   },
   "packs": {}
