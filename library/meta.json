@@ -811,10 +811,23 @@
       "order": 53,
       "lufs": -16,
       "tp": -5.6,
-      "bpm": 130.0,
+      "bpm": 130,
       "key": "",
       "bars": 1,
       "duration": 1.846
+    },
+    "files/Percussion/AZ - Darb Pec.wav": {
+      "name": "AZ - Darb Pec",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 54,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 93
     }
   },
   "packs": {}
