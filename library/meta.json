@@ -271,6 +271,18 @@
       "key": "",
       "bars": 1,
       "duration": 1.889
+    },
+    "files/Percussion/AZ - Dovul 6-8.wav": {
+      "name": "AZ - Dovul 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 17,
+      "lufs": -16,
+      "tp": -1.2
     }
   },
   "packs": {}
