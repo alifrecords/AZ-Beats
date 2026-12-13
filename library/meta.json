@@ -975,6 +975,19 @@
       "key": "Cm",
       "bars": 6,
       "duration": 16.552
+    },
+    "files/Percussion/AZ - Indian Lp BN.wav": {
+      "name": "AZ - Indian Lp BN",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 65,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
