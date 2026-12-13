@@ -80,3 +80,10 @@ CREATE TABLE IF NOT EXISTS config (
   k TEXT PRIMARY KEY,
   v TEXT NOT NULL
 );
+
+-- to'lov cheklari (rasm saqlanmaydi — to'g'ridan-to'g'ri admin Telegramiga yuboriladi)
+CREATE TABLE IF NOT EXISTS receipts (
+  request_id TEXT PRIMARY KEY,
+  count      INTEGER NOT NULL DEFAULT 0,
+  last       INTEGER NOT NULL
+);

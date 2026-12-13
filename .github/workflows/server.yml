@@ -5,7 +5,8 @@ name: AZ server (Cloudflare Worker)
 #   CLOUDFLARE_API_TOKEN   — Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" shabloni + D1: Edit
 #   CLOUDFLARE_ACCOUNT_ID  — Cloudflare → Workers & Pages sahifasining o'ng tomonidagi Account ID
 #   ADMIN_TOKEN            — admin panel uchun o'zingiz o'ylab topgan uzun parol
-#   TG_BOT_TOKEN, TG_CHAT_ID (ixtiyoriy) — yangi to'lov so'rovi va fikrlar Telegramga keladi
+#   TG_BOT_TOKEN (ixtiyoriy) — to'lov so'rovlari, cheklar va "Tasdiqlash" tugmasi Telegramga keladi
+#                (admin chati admin panel → Obunalar → "Telegram'ni ulash" orqali bog'lanadi)
 
 on:
   push:
@@ -81,11 +82,13 @@ jobs:
           if [ -z "$URL" ]; then echo "::error::workers.dev manzili topilmadi. Cloudflare → Workers & Pages sahifasida bir marta subdomen tanlang."; exit 1; fi
           echo "URL=$URL" >> "$GITHUB_ENV"
           printf '%s' "$ADMIN_TOKEN" | wrangler secret put ADMIN_TOKEN
-          if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_ID" ]; then
-            printf '%s' "$TG_BOT_TOKEN" | wrangler secret put TG_BOT_TOKEN
-            printf '%s' "$TG_CHAT_ID" | wrangler secret put TG_CHAT_ID
-          fi
+          if [ -n "$TG_BOT_TOKEN" ]; then printf '%s' "$TG_BOT_TOKEN" | wrangler secret put TG_BOT_TOKEN; fi
+          if [ -n "$TG_CHAT_ID" ]; then printf '%s' "$TG_CHAT_ID" | wrangler secret put TG_CHAT_ID; fi
+          sleep 5
           curl -fsS "$URL/v1" && echo
+          if [ -n "$TG_BOT_TOKEN" ]; then
+            echo "Telegram webhook:"; curl -sS -X POST "$URL/v1/admin/tg-setup" -H "Authorization: Bearer $ADMIN_TOKEN"; echo
+          fi
 
       - name: Server manzilini config/server.json ga yozish
         if: env.SKIP != '1'

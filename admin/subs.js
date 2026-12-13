@@ -95,7 +95,7 @@
       const [r, l, c] = await Promise.all([api("GET", "/v1/admin/requests?status=new"), api("GET", "/v1/admin/licenses?p=" + prod), api("GET", "/v1/admin/config")]);
       cache = { requests: r.requests.filter((x) => x.product === prod), allRequests: r.requests, licenses: l.licenses, config: c.config, today: l.today };
       $("srvState").innerHTML = `<span class="ok">Server: ${esc(l.today)}</span>`;
-      renderRequests(); renderLicenses(); renderConfig(); setBadge(r.requests.length);
+      renderRequests(); renderLicenses(); renderConfig(); setBadge(r.requests.length); loadTg();
     } catch (e) { $("srvState").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
   }
   const planOf = (p, id) => ((cache.config && cache.config.products[p === "bundle" ? "azbeat" : p].plans) || []).find((x) => x.id === id);
@@ -107,7 +107,7 @@
       const existing = activeFor(r.device, r.product);
       return `<tr><td class="mono">${esc(ymd(r.created))}<br><small class="sub">${esc(when(r.created))}</small></td><td><b>${esc(r.name)}</b></td><td>${esc(r.contact)}</td>` +
         `<td>${esc(pl ? pl.name : r.plan)}${existing ? `<br><span class="pill p-soon">uzaytirish · ${esc(existing.expires)} gacha bor</span>` : ""}</td>` +
-        `<td class="mono">${esc(money(r.amount))}</td><td class="mono">${esc(r.device)}</td><td>${esc(r.note || "")}</td>` +
+        `<td class="mono">${esc(money(r.amount))}</td><td class="mono">${esc(r.device)}</td><td>${r.receipt ? '<span class="pill p-act">🧾 chek Telegram\'da</span> ' : ""}${esc(r.note || "")}</td>` +
         `<td style="white-space:nowrap"><button class="btn sm primary" data-ok="${i}">Tasdiqlash</button> <button class="btn sm danger" data-no="${i}">Rad</button></td></tr>`;
     }).join("") || `<tr><td colspan="8" class="sub">Yangi so'rov yo'q</td></tr>`;
     $("reqBody").querySelectorAll("[data-ok]").forEach((b) => b.onclick = () => approve(rows[+b.dataset.ok], b));
@@ -140,6 +140,11 @@
     const pl = planOf(r.product, r.plan);
     if (!confirm(`${r.name} — ${pl ? pl.name : r.plan}, ${money(r.amount)}.\nPul kartangizga tushganmi? Tasdiqlansa plagin avtomatik PRO bo'ladi.`)) return;
     btn.disabled = true;
+    if (tg.signing) {   // kalit serverda: imzolash serverda
+      try { const j = await api("POST", "/v1/admin/requests/approve", { id: r.id }); alert("Tayyor! " + j.result + "\nPlagin 1 daqiqada o'zi PRO bo'ladi."); loadSubs(); }
+      catch (e) { alert("Xato: " + e.message); btn.disabled = false; }
+      return;
+    }
     try {
       const k = await issue({ product: r.product, name: r.name, contact: r.contact, device: r.device, planId: r.plan, amount: r.amount, requestId: r.id });
       try { await navigator.clipboard.writeText(telegramText(k)); } catch {}
@@ -247,6 +252,31 @@
       x.price = Math.max(0, parseInt(String(document.querySelector(`[data-pp="${i}"]`).value).replace(/\D/g, ""), 10) || 0);
     });
     try { const j = await api("PUT", "/v1/admin/config", { config: c }); cache.config = j.config; renderConfig(); alert("Saqlandi. Plagin va to'lov sahifasi yangi narxlarni ko'rsatadi."); }
+    catch (e) { alert("Xato: " + e.message); }
+  };
+
+  // ------------------------------------------------------ telegram ----
+  let tg = {};
+  async function loadTg() {
+    try {
+      tg = await api("GET", "/v1/admin/tg-status");
+      const st = (ok, t) => `<span class="${ok ? "ok" : "err"}">${ok ? "✓" : "✗"} ${t}</span>`;
+      $("tgState").innerHTML = [st(tg.token, "Bot tokeni" + (tg.bot ? " (@" + esc(tg.bot) + ")" : "")), st(tg.signing, "Imzo kaliti serverda"), st(tg.admin, "Admin Telegram ulangan")].join(" &nbsp;·&nbsp; ");
+    } catch (e) { $("tgState").innerHTML = `<span class="err">${esc(e.message)}</span>`; }
+  }
+  $("tgRefresh").onclick = loadTg;
+  $("tgKey").onclick = async () => {
+    const j = A.kp(); if (!j) return alert("Bu brauzerda maxfiy kalit yo'q — Kalitlar → Zaxiradan tiklash");
+    try {
+      const repoKey = (await (await fetch("../config/license_public_key.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
+      if (AZLicense.publicTextFromJwk({ n: j.n, e: j.e }) !== repoKey) return alert("Bu brauzerdagi maxfiy kalit repodagi ochiq kalitga mos emas — yuklanmadi.");
+      const r = await api("POST", "/v1/admin/signing-key", { jwk: j });
+      alert(r.public === repoKey ? "Kalit serverga shifrlangan holda yuklandi ✓" : "Yuklandi, lekin ochiq kalit mos emas!");
+      loadTg();
+    } catch (e) { alert("Xato: " + e.message); }
+  };
+  $("tgLink").onclick = async () => {
+    try { const r = await api("POST", "/v1/admin/tg-link", {}); window.open(r.url, "_blank"); alert("Telegram ochildi: botda START ni bosing. Keyin shu yerda \"Holatni yangilash\"."); }
     catch (e) { alert("Xato: " + e.message); }
   };
 

@@ -68,11 +68,17 @@
     <ol class="steps">
       <li>Quyidagi kartaga <b id="amount"></b> o'tkazing (Payme, Click, Uzum yoki bank ilovasi orqali).</li>
       <li id="noteStep"></li>
-      <li>To'lov chekini (skrinshot) <b id="tg"></b> ga yuboring.</li>
+      <li>To'lov chekini (skrinshot) pastda yuklang. Muammo bo'lsa: <b id="tg"></b></li>
       <li>Admin tasdiqlagach plagin <b>internet bo'lsa o'zi PRO bo'ladi</b> — hech narsa kiritish shart emas.</li>
     </ol>
     <div class="card-no" id="cardNo" title="Nusxa olish"></div>
     <p class="sub" id="holder" style="text-align:center;margin-top:8px"></p>
+    <div id="rcBox" style="margin-top:16px">
+      <h2 style="font-size:16px">Chek rasmini yuklang</h2>
+      <p class="sub">To'lov qilgach, chek skrinshotini shu yerga yuklang — u to'g'ridan-to'g'ri adminga boradi.</p>
+      <label class="btn" style="display:flex;align-items:center;justify-content:center;margin:0;color:var(--bg)">Chek rasmini tanlash<input type="file" id="rcFile" accept="image/*" hidden></label>
+      <p class="sub" id="rcMsg" style="margin:10px 0 0"></p>
+    </div>
     <div class="status" id="status">Tasdiq kutilmoqda... (sahifani yopishingiz mumkin)</div>
   </div>
 
@@ -140,8 +146,29 @@
       $("cardNo").textContent = pay.card || "Karta raqamini admin Telegramda yuboradi";
       $("holder").textContent = pay.holder || "";
       $("cardNo").onclick = () => { if (pay.card) { navigator.clipboard.writeText(pay.card.replace(/\s/g, "")); $("holder").textContent = "Nusxalandi ✓ " + (pay.holder || ""); } };
+      window.__req = { id: j.id, d };
       poll(d);
     } catch (e) { fail(e.message); $("send").disabled = false; }
+  };
+  // chek: telefonda ham yengil bo'lishi uchun 1600px JPEG'ga kichraytiriladi
+  async function shrink(file) {
+    const img = await createImageBitmap(file);
+    const k = Math.min(1, 1600 / Math.max(img.width, img.height));
+    const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    return await new Promise((res) => c.toBlob(res, "image/jpeg", 0.85));
+  }
+  $("rcFile").onchange = async (e) => {
+    const f = e.target.files[0]; if (!f || !window.__req) return;
+    $("rcMsg").textContent = "Yuborilmoqda...";
+    try {
+      let blob; try { blob = await shrink(f); } catch { blob = f; }
+      const r = await fetch(`${server}/v1/receipt?id=${encodeURIComponent(window.__req.id)}&d=${encodeURIComponent(window.__req.d)}`, { method: "POST", headers: { "Content-Type": "image/jpeg" }, body: blob });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "Xato");
+      $("rcMsg").innerHTML = '<span class="ok">✓ Chek adminga yuborildi. Tasdiqlangach plagin o\'zi PRO bo\'ladi.</span>';
+    } catch (err) { $("rcMsg").innerHTML = '<span class="err">' + esc(err.message) + "</span>"; }
+    e.target.value = "";
   };
   function poll(d) {
     clearInterval(pollTimer);

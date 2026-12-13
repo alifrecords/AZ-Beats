@@ -23,6 +23,8 @@
 //  Kalitlar faqat admin brauzerida (maxfiy RSA kalit) imzolanadi — server imzolay olmaydi.
 // =============================================================================
 
+import { signKey, makeKeyId, saveSigningKey, loadSigningKey, tgNotify, approveButtons, tgSetup, tgLink, tgStatus, sendReceipt, tgHook } from "./tg.js";
+
 const PRODUCTS = ["azbeat", "azbeats"];
 const TZ_OFFSET_MS = 5 * 3600 * 1000; // Toshkent vaqti (UTC+5)
 
@@ -116,16 +118,7 @@ async function getConfig(env) {
   return out;
 }
 
-async function telegram(env, text) {
-  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return;
-  try {
-    await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text, disable_web_page_preview: true }),
-    });
-  } catch {}
-}
+async function telegram(env, text, buttons) { try { await tgNotify(env, text, buttons); } catch {} }
 const money = (n) => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
 
 async function touchDevice(env, p, d, info) {
@@ -172,7 +165,7 @@ async function createRequest(env, req) {
   await telegram(env,
     `🆕 To'lov so'rovi ${id}\n${c.products[p].title} — ${plan.name} — ${money(plan.price)}\n` +
     `Ism: ${name}\nAloqa: ${contact}\nQurilma: ${d}${note ? "\nIzoh: " + note : ""}\n\n` +
-    `Pul tushgach admin panel → Obunalar → "Tasdiqlash".`);
+    `Chek rasmi alohida keladi. Pul tushganini tekshirib tugmani bosing.`, approveButtons(id));
   return json({ ok: true, id, amount: plan.price, payment: c.payment });
 }
 
@@ -317,9 +310,55 @@ async function overview(env, url) {
 async function adminRequests(env, url) {
   const st = url.searchParams.get("status") || "new";
   const q = st === "all"
-    ? env.DB.prepare("SELECT * FROM requests ORDER BY created DESC LIMIT 300")
-    : env.DB.prepare("SELECT * FROM requests WHERE status = ? ORDER BY created DESC LIMIT 300").bind(st);
+    ? env.DB.prepare("SELECT r.*, COALESCE(c.count, 0) receipt FROM requests r LEFT JOIN receipts c ON c.request_id = r.id ORDER BY r.created DESC LIMIT 300")
+    : env.DB.prepare("SELECT r.*, COALESCE(c.count, 0) receipt FROM requests r LEFT JOIN receipts c ON c.request_id = r.id WHERE r.status = ? ORDER BY r.created DESC LIMIT 300").bind(st);
   return json({ ok: true, requests: (await q.all()).results || [] });
+}
+
+// serverda imzolab tasdiqlash (Telegram tugmasi yoki admin panel)
+async function approveById(env, id) {
+  const r = await env.DB.prepare("SELECT * FROM requests WHERE id = ?").bind(str(id, 40)).first();
+  if (!r) throw new Error("So'rov topilmadi");
+  if (r.status === "approved") return `${r.key_id} (avval tasdiqlangan)`;
+  if (r.status === "rejected") throw new Error("Bu so'rov rad etilgan");
+  const jwk = await loadSigningKey(env);
+  if (!jwk) throw new Error("Imzo kaliti serverga yuklanmagan: Admin panel → Obunalar → \"Kalitni serverga yuklash\"");
+  const c = await getConfig(env);
+  const plan = c.products[r.product].plans.find((x) => x.id === r.plan) || { id: r.plan, tier: "pro", days: 30, price: r.amount };
+  const t = today();
+  const cur = await env.DB.prepare(
+    `SELECT expires FROM licenses WHERE (product = ?1 OR product = 'bundle') AND status = 'active' AND expires >= ?2 AND (',' || device || ',') LIKE ?3 ORDER BY expires DESC LIMIT 1`
+  ).bind(r.product, t, "%," + r.device + ",%").first();
+  const base = cur && cur.expires > t ? cur.expires : t;
+  const payload = { u: r.name, t: plan.tier || "pro", e: addDays(base, plan.days), i: t, k: makeKeyId(r.product, r.name), d: r.device, p: r.product };
+  const key = await signKey(jwk, payload);
+  await env.DB.batch([
+    env.DB.prepare(`INSERT INTO licenses (key_id, product, name, contact, device, tier, plan, amount, issued, expires, key, request_id, created)
+                    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(payload.k, r.product, r.name, r.contact, r.device, payload.t, plan.id, r.amount, t, payload.e, key, r.id, now()),
+    env.DB.prepare("UPDATE requests SET status = 'approved', key_id = ?, handled = ? WHERE id = ?").bind(payload.k, now(), r.id),
+  ]);
+  return `${payload.k} · ${payload.e} gacha`;
+}
+async function rejectById(env, id) {
+  await env.DB.prepare("UPDATE requests SET status = 'rejected', handled = ? WHERE id = ? AND status = 'new'").bind(now(), str(id, 40)).run();
+}
+
+// to'lov sahifasidan chek rasmi (to'g'ridan-to'g'ri admin Telegramiga)
+async function receipt(env, req, url) {
+  const id = str(url.searchParams.get("id"), 40), d = normDevice(url.searchParams.get("d"));
+  const r = await env.DB.prepare("SELECT * FROM requests WHERE id = ?").bind(id).first();
+  if (!r || r.device !== d) return bad("So'rov topilmadi");
+  if (r.status !== "new") return bad("Bu so'rov allaqachon ko'rib chiqilgan");
+  const len = +(req.headers.get("content-length") || 0);
+  if (len > 6 * 1024 * 1024) return bad("Rasm juda katta (6 MB gacha)");
+  const buf = await req.arrayBuffer();
+  if (buf.byteLength < 1000 || buf.byteLength > 6 * 1024 * 1024) return bad("Rasm o'qilmadi");
+  const rc = await env.DB.prepare("SELECT count FROM receipts WHERE request_id = ?").bind(id).first();
+  if (rc && rc.count >= 3) return bad("Bu so'rovga 3 ta chek yuborilgan. Admin javobini kuting.", 429);
+  const c = await getConfig(env);
+  await sendReceipt(env, r, c.products[r.product].plans.find((x) => x.id === r.plan), c.products[r.product].title, new Blob([buf], { type: "image/jpeg" }), money);
+  await env.DB.prepare("INSERT INTO receipts (request_id, count, last) VALUES (?, 1, ?) ON CONFLICT (request_id) DO UPDATE SET count = count + 1, last = excluded.last").bind(id, now()).run();
+  return json({ ok: true });
 }
 
 async function rejectRequest(env, req) {
@@ -406,6 +445,8 @@ export default {
       if (path === "/v1/events" && M === "POST") return await events(env, req);
       if (path === "/v1/feedback" && M === "POST") return await feedback(env, req);
       if (path === "/v1/revoked" && M === "GET") return await revoked(env, url);
+      if (path === "/v1/receipt" && M === "POST") return await receipt(env, req, url);
+      if (path === "/v1/tg/hook" && M === "POST") return await tgHook(req, env, { approve: (id) => approveById(env, id), reject: (id) => rejectById(env, id) });
 
       if (path.startsWith("/v1/admin/")) {
         const auth = req.headers.get("authorization") || "";
@@ -415,6 +456,11 @@ export default {
         if (a === "overview" && M === "GET") return await overview(env, url);
         if (a === "requests" && M === "GET") return await adminRequests(env, url);
         if (a === "requests/reject" && M === "POST") return await rejectRequest(env, req);
+        if (a === "requests/approve" && M === "POST") { const b = await body(req); return json({ ok: true, result: await approveById(env, b.id) }); }
+        if (a === "signing-key" && M === "POST") { const b = await body(req); return json({ ok: true, public: await saveSigningKey(env, b.jwk) }); }
+        if (a === "tg-status" && M === "GET") return json({ ok: true, ...(await tgStatus(env)) });
+        if (a === "tg-setup" && M === "POST") return json(await tgSetup(env, url.origin, url.searchParams.get("force") === "1"));
+        if (a === "tg-link" && M === "POST") return json({ ok: true, ...(await tgLink(env)) });
         if (a === "licenses" && M === "GET") return await adminLicenses(env, url);
         if (a === "licenses" && M === "POST") return await saveLicense(env, req);
         if (a === "licenses/revoke" && M === "POST") return await revokeLicense(env, req);
