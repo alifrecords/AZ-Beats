@@ -718,7 +718,20 @@
       "bpm": 120,
       "key": "F#m",
       "bars": 4,
-      "duration": 8.0
+      "duration": 8
+    },
+    "files/Percussion/AZ - Tab Loop 6-8.wav": {
+      "name": "AZ - Tab Loop 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 48,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
