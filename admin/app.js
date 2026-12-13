@@ -196,7 +196,7 @@
       if (!/\.(wav|aiff?|flac|mp3|ogg)$/i.test(f.name)) { log(`${f.name}: audio emas, o'tkazildi`, "err"); continue; }
       if (f.size > 50e6) { log(`${f.name}: 50 MB dan katta`, "err"); continue; }
       const base = stem(f.name);
-      const it = { id: Math.random().toString(36).slice(2), file: f, name: f.name, title: base, trimmed: false, fixed: false, target: "auto" };
+      const it = { id: Math.random().toString(36).slice(2), file: f, name: f.name, title: base, trimmed: false, fixed: false, target: "auto", repeat: true };
       items.push(it);
       renderItem(it, true);
       try {
@@ -205,6 +205,19 @@
         it.sel = [0, it.channels[0].length];
         // BPM / key missing in the file name: take them from the folder name ("... 122-BPM")
         it.bpm = bpmFromName(base) || bpmFromName(folder); it.key = keyFromName(base) || keyFromName(folder);
+        // AZ Brauzer "Normalize": scale so the peak sits at the chosen level (e.g. -6 dBFS)
+        if (ctx && typeof ctx.normalize === "number") {
+          let pk = 0;
+          for (const ch of it.channels) for (let i = 0; i < ch.length; i++) { const v = Math.abs(ch[i]); if (v > pk) pk = v; }
+          if (pk > 1e-6) {
+            const g = Math.pow(10, ctx.normalize / 20) / pk;
+            if (Math.abs(20 * Math.log10(g)) > 0.05) {
+              it.channels = it.channels.map((ch) => { const o = new Float32Array(ch.length); for (let i = 0; i < ch.length; i++) o[i] = ch[i] * g; return o; });
+              it.norm = ctx.normalize;
+              log(`${f.name}: normalize ${(20 * Math.log10(pk)).toFixed(1)} → ${ctx.normalize} dBFS peak`);
+            }
+          }
+        }
         it.an = AZAudio.analyse(it.channels, it.sr);
       } catch (e) { it.error = "Faylni o'qib bo'lmadi: " + e.message; }
       renderItem(it);
@@ -229,7 +242,7 @@
       el.querySelector("[data-rm]").onclick = () => removeItem(it);
       return;
     }
-    const a = it.an, len = it.channels[0].length / it.sr, modified = it.trimmed || it.fixed;
+    const a = it.an, len = it.channels[0].length / it.sr, modified = it.trimmed || it.fixed || it.norm;
     const size = modified ? it.channels[0].length * 6 + 44 : it.file.size;
     const targets = Object.entries(AZAudio.TARGETS).map(([k, t]) => `<option value="${k}" ${k === it.target ? "selected" : ""}>${esc(t.name)}</option>`).join("");
     el.innerHTML = `
@@ -237,7 +250,7 @@
         <button class="round" data-play title="Tinglash">&#9654;</button>
         <div class="meta">
           <input type="text" data-title value="${esc(it.title)}" placeholder="Nom" title="Kutubxonada ko'rinadigan nom">
-          <small>${esc(it.name)} · ${(it.sr / 1000).toFixed(1)} kHz · ${fmtT(len)} · ${(size / 1e6).toFixed(1)} MB${modified ? " · <b style='color:var(--accentTxt)'>o'zgartirilgan → WAV 24-bit</b>" : ""}</small>
+          <small>${esc(it.name)} · ${(it.sr / 1000).toFixed(1)} kHz · ${fmtT(len)} · ${(size / 1e6).toFixed(1)} MB${it.norm ? ` · normalize ${it.norm} dB` : ""}${modified ? " · <b style='color:var(--accentTxt)'>o'zgartirilgan → WAV 24-bit</b>" : ""}</small>
         </div>
         ${qualHtml(a)}
         ${it.existing ? `<button class="btn primary" data-save>Saqlash (almashtirish)</button><button class="btn" data-rm>Yopish</button>` : `<button class="btn" data-rm>Olib tashlash</button>`}
@@ -250,10 +263,11 @@
         <label class="chk" style="font-size:12px"><input type="checkbox" data-snap ${it.snap ? "checked" : ""}>Taktga moslash</label>
         <label class="chk" style="font-size:12px"><input type="checkbox" data-fade ${it.fade !== false ? "checked" : ""}>Fade 3 ms</label>
         <span style="flex:1"></span>
+        <button class="btn rep${it.repeat ? " on" : ""}" data-rep title="Takrorlash (repeat): tinglash oxiriga yetganda boshidan davom etadi">&#10227; Takrorlash</button>
         <button class="btn" data-selplay>Tanlovni tinglash</button>
         <button class="btn" data-all>Hammasini tanlash</button>
         <button class="btn teal" data-cut>Kesish</button>
-        ${it.trimmed || it.fixed ? '<button class="btn" data-undo>Asl holiga</button>' : ""}
+        ${it.trimmed || it.fixed || it.norm ? '<button class="btn" data-undo>Asl holiga</button>' : ""}
       </div>
       <div class="itools">
         <select data-target title="Qaysi standartga keltirish">${targets}</select>
@@ -278,7 +292,7 @@
     q("[data-fix]").onclick = () => autoFix(it);
     q("[data-name]").onclick = () => showNames(it);
     if (q("[data-undo]")) q("[data-undo]").onclick = () => {
-      stop(); it.channels = it.orig.channels; it.trimmed = false; it.fixed = false; it.fixInfo = null; it.preFix = null;
+      stop(); it.channels = it.orig.channels; it.trimmed = false; it.fixed = false; it.norm = false; it.fixInfo = null; it.preFix = null;
       it.sel = [0, it.channels[0].length]; it.an = AZAudio.analyse(it.channels, it.sr); renderItem(it);
     };
     if (q("[data-unfix]")) q("[data-unfix]").onclick = () => {
@@ -290,6 +304,15 @@
       const wasPlaying = playing && playing.it === it ? playing : null;
       renderItem(it);
       if (wasPlaying) play(it, wasPlaying.from, wasPlaying.from + wasPlaying.n, wasPlaying.loop, wasPlaying.pos());
+    };
+    q("[data-rep]").onclick = (e) => {
+      it.repeat = !it.repeat;
+      e.currentTarget.classList.toggle("on", it.repeat);
+      if (playing && playing.it === it) {   // switch live, no restart
+        const p = playing.pos();
+        playing.src.loop = it.repeat;
+        playing.setLoop(it.repeat, p);
+      }
     };
     q("[data-bpm]").onchange = (e) => { it.bpm = parseFloat(e.target.value) || 0; snapSel(it); updateSel(it); };
     q("[data-snap]").onchange = (e) => { it.snap = e.target.checked; snapSel(it); updateSel(it); };
@@ -436,8 +459,10 @@
     src.connect(actx.destination);
     const off = Math.max(0, Math.min(n - 1, offset)) / it.sr;
     src.start(0, off);
-    const t0 = actx.currentTime - off;
-    playing = { it, src, from, n, loop, pos: () => { let e = (actx.currentTime - t0) * it.sr; if (loop) e %= n; return Math.min(e, n); } };
+    let t0 = actx.currentTime - off;
+    playing = { it, src, from, n, loop,
+      pos: () => { let e = (actx.currentTime - t0) * it.sr; if (playing && playing.src === src && playing.loop) e %= n; return Math.min(e, n); },
+      setLoop: (on, p) => { t0 = actx.currentTime - p / it.sr; playing.loop = on; } };
     const el = document.getElementById("it_" + it.id);
     el.querySelector("[data-play]").classList.add("on");
     src.onended = () => { if (playing && playing.src === src) stop(); };
@@ -447,8 +472,8 @@
   function togglePlay(it, selOnly) {
     if (playing && playing.it === it) { stop(); return; }
     stopAll();
-    if (selOnly) play(it, it.sel[0], it.sel[1], true);
-    else play(it, 0, it.channels[0].length, false);
+    if (selOnly) play(it, it.sel[0], it.sel[1], !!it.repeat);
+    else play(it, 0, it.channels[0].length, !!it.repeat);
   }
   function cut(it) {
     const [a, b] = it.sel, n = it.channels[0].length;
@@ -514,7 +539,7 @@
       const added = {};
       let nextOrder = Math.max(0, ...Object.values(meta.items).filter((e) => (e.pack || null) === packId).map((e) => e.order || 0)) + 1;
       for (const it of ready) {
-        const modified = it.trimmed || it.fixed;
+        const modified = it.trimmed || it.fixed || it.norm;
         const ext = modified ? ".wav" : (it.name.match(/\.[^.]+$/) || [".wav"])[0];
         const title = safeName(it.title || stem(it.name)) || stem(it.name);
         const fname = title + ext;
@@ -683,7 +708,7 @@
     const oldKey = it.existing.file;
     const dir = oldKey.split("/").slice(0, -1).join("/");
     const title = safeName(it.title || stem(it.name)) || stem(it.name);
-    const modified = it.trimmed || it.fixed;
+    const modified = it.trimmed || it.fixed || it.norm;
     const newKey = modified ? `${dir}/${title}.wav` : `${dir}/${title}${(oldKey.match(/\.[^.]+$/) || [".wav"])[0]}`;
     const btn = document.querySelector("#it_" + it.id + " [data-save]");
     if (btn) { btn.disabled = true; btn.textContent = "Saqlanmoqda..."; }

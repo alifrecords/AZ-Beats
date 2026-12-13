@@ -32,6 +32,7 @@
   .btn.teal{background:var(--tealDim);border-color:#1f5a50;color:var(--tealTxt)}
   .btn.gold{background:var(--accentDim);border-color:#5a4520;color:var(--accentTxt)}
   .btn.danger{background:#3a1d1d;border-color:#5a2a2a;color:#ffb3b3}
+  .btn.rep.on{background:var(--accentDim);border-color:var(--accent);color:var(--accentTxt)}
   .btn.sm{height:32px;padding:0 10px;font-size:12px}
   .btn:disabled{opacity:.45;cursor:default}
   .chk{flex-direction:row;align-items:center;gap:8px;color:var(--text2);font-size:13px}
@@ -72,6 +73,7 @@
   .br-tr{display:flex;align-items:center;gap:6px;border:1.5px solid var(--accent);border-radius:8px;padding:6px 8px;background:#101214}
   .br-tr button{width:34px;height:30px;border-radius:6px;border:1px solid var(--line2);background:var(--raised);color:var(--text);cursor:pointer;font-size:14px;padding:0}
   .br-tr button.on{background:var(--accentDim);border-color:var(--accent);color:var(--accentTxt)}
+  .br-tr button.norm{width:auto;padding:0 9px;font-size:12px;font-weight:600}
   .br-tr input[type=range]{width:200px;accent-color:var(--accent)}
   .br-tr #brVol{width:70px}
   .br-tr .tm{font-family:ui-monospace,monospace;font-size:12px;color:var(--muted);width:72px;text-align:right}
@@ -175,6 +177,7 @@
             <button id="brStop" title="To'xtatish">■</button>
             <button id="brPause" title="Pauza">❚❚</button>
             <button id="brLoop" title="Takrorlash (loop)">⟲</button>
+            <button id="brNorm" class="norm" title="Normalize: -6 dBFS peak'da tinglash va shu holatda qo'shish">-6 dB</button>
             <input type="range" id="brPos" min="0" max="1000" value="0" title="Joy">
             <span class="tm" id="brTime">0.000 s</span>
             <input type="range" id="brVol" min="0" max="100" value="85" title="Ovoz">

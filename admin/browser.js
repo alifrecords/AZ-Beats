@@ -20,6 +20,40 @@
   audio.preload = "auto";
   let audioUrl = null, playingIdx = -1;
 
+  // ---- "Normalize -6 dB": listen and add at the same peak level
+  const NORM_DB = -6;
+  let wa = null, waGain = null;
+  const normOn = () => $("brNorm").classList.contains("on");
+  function ensureGraph() {
+    if (wa) return;
+    try {
+      wa = new (window.AudioContext || window.webkitAudioContext)();
+      waGain = wa.createGain();
+      wa.createMediaElementSource(audio).connect(waGain);
+      waGain.connect(wa.destination);
+    } catch (e) { wa = null; }
+  }
+  async function peakOf(f) {
+    if (f.peak !== undefined) return f.peak;
+    try {
+      const d = await AZAudio.decode(await f.getFile());
+      let pk = 0;
+      for (const ch of d.channels) for (let i = 0; i < ch.length; i++) { const v = Math.abs(ch[i]); if (v > pk) pk = v; }
+      f.peak = pk;
+    } catch (e) { f.peak = null; }
+    return f.peak;
+  }
+  async function applyNorm(f) {
+    if (!waGain) return;
+    let g = 1;
+    if (normOn() && f) {
+      const pk = await peakOf(f);
+      if (pk && pk > 1e-6) g = Math.min(Math.pow(10, NORM_DB / 20) / pk, 31.6);   // at most +30 dB
+    }
+    waGain.gain.setTargetAtTime(g, wa.currentTime, 0.01);
+    if (cur && cur.files[sel] === f) renderInfo(f);
+  }
+
   // ---- remember the last opened folder (Chrome / Edge)
   const DB = "azb_browser";
   function idb(mode, fn) {
@@ -236,7 +270,9 @@
     const line2 = [i.sr ? (i.sr / 1000).toFixed(3).replace(/0+$/, "").replace(/\.$/, "") + " kHz" : "",
                    i.bits ? i.bits + " bit" + (i.float ? " float" : "") : "",
                    i.ch ? (i.ch === 1 ? "Mono" : i.ch === 2 ? "Stereo" : i.ch + " kanal") : ""].filter(Boolean).join(" - ");
-    $("brInfo").innerHTML = `<b>${esc(i.type)}</b><span>${esc(line2 || "—")}</span><span>${fmtTime(f.len)} - ${fmtSize(i.size)}</span>` +
+    const pk = f.peak ? 20 * Math.log10(f.peak) : null;
+    const normTxt = pk === null ? "" : ` - Peak ${pk.toFixed(1)} dBFS${normOn() ? ` → ${NORM_DB} dB` : ""}`;
+    $("brInfo").innerHTML = `<b>${esc(i.type)}</b><span>${esc(line2 || "—")}</span><span>${fmtTime(f.len)} - ${fmtSize(i.size)}${normTxt}</span>` +
       `<span class="nm">${esc(f.name)}</span>`;
   }
 
@@ -265,6 +301,9 @@
       playingIdx = i;
     }
     audio.loop = $("brLoop").classList.contains("on");
+    ensureGraph();
+    if (wa && wa.state === "suspended") wa.resume();
+    await applyNorm(f);
     try { await audio.play(); } catch (e) {}
     renderFiles();
   }
@@ -293,8 +332,8 @@
     if (!list.length || !window.AZUpload) return;
     stopAudio();
     Promise.all(list.map((f) => f.getFile())).then((files) => {
-      window.AZUpload.addFiles(files, { folder: cur.name });
-      $("brMsg").textContent = `${files.length} ta fayl yuklash ro'yxatiga qo'shildi ↓`;
+      window.AZUpload.addFiles(files, normOn() ? { folder: cur.name, normalize: NORM_DB } : { folder: cur.name });
+      $("brMsg").textContent = `${files.length} ta fayl yuklash ro'yxatiga qo'shildi${normOn() ? ` (normalize ${NORM_DB} dB)` : ""} ↓`;
       picked.clear(); renderFiles();
     });
   }
@@ -321,6 +360,13 @@
     $("brLoop").onclick = () => { $("brLoop").classList.toggle("on"); audio.loop = $("brLoop").classList.contains("on"); };
     $("brPos").oninput = () => { seeking = true; };
     $("brPos").onchange = () => { if (audio.duration) audio.currentTime = $("brPos").value / 1000 * audio.duration; seeking = false; };
+    $("brNorm").onclick = () => {
+      $("brNorm").classList.toggle("on");
+      try { localStorage.setItem("azb_brNorm", normOn() ? "1" : "0"); } catch (e) {}
+      const f = cur && cur.files[playingIdx >= 0 ? playingIdx : sel];
+      if (f) { ensureGraph(); applyNorm(f).then(() => renderInfo(cur.files[sel])); }
+    };
+    try { if (localStorage.getItem("azb_brNorm") === "1") $("brNorm").classList.add("on"); } catch (e) {}
     $("brVol").oninput = () => { audio.volume = $("brVol").value / 100; };
     $("brSearch").oninput = renderFiles;
     $("brAddSel").onclick = () => addFiles(picked.size ? [...picked].sort((a, b) => a - b) : [sel]);
