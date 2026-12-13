@@ -1124,6 +1124,22 @@
       "order": 74,
       "lufs": -16,
       "tp": -1.2
+    },
+    "files/Percussion/AZ - Indian Loop.wav": {
+      "name": "AZ - Indian Loop",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 75,
+      "lufs": -16,
+      "tp": -1.2,
+      "bpm": 115,
+      "key": "",
+      "bars": 2,
+      "duration": 4.174
     }
   },
   "packs": {}
