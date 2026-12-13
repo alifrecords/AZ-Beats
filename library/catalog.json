@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:41:58Z",
+ "updated": "2026-12-13T01:43:08Z",
  "freeLimit": 10,
  "items": [
   {
@@ -762,7 +762,7 @@
    "category": "Fx Loop",
    "genre": "",
    "tags": [],
-   "bpm": 85.0,
+   "bpm": 85,
    "bars": 2,
    "key": "",
    "demo": false,
@@ -773,6 +773,26 @@
    "size": 834750,
    "duration": 5.647,
    "lufs": -16,
+   "tp": -1.2
+  },
+  {
+   "id": "az-percussion-indian",
+   "name": "AZ - Percussion (Indian)",
+   "file": "files/Percussion/AZ - Percussion (Indian).flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 90,
+   "bars": 2,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 39,
+   "added": "2026-12-13",
+   "size": 586647,
+   "duration": 5.333,
+   "lufs": -16.1,
    "tp": -1.2
   },
   {
@@ -793,7 +813,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 39,
+   "order": 40,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
