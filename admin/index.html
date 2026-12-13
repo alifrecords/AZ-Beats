@@ -180,6 +180,7 @@
     <button data-tab="packs">Paketlar</button>
     <button data-tab="subs">Obunalar <span class="nbadge" id="reqBadge" hidden></span></button>
     <button data-tab="stats">Tahlil</button>
+    <button data-tab="insta">Instagram</button>
     <button data-tab="keys">Kalitlar</button>
     <button data-tab="settings">Sozlamalar</button>
   </nav>
@@ -413,6 +414,56 @@
 </section>
 
 <!-- ============================ SETTINGS ============================ -->
+<!-- ============================ INSTAGRAM ============================ -->
+<section id="insta">
+  <div class="toolbar">
+    <h2 style="margin:0">Instagram: izohda "AZ" → Direct'ga yuklab olish havolasi</h2>
+    <div class="grow"></div><span class="sub" id="igState" style="margin:0"></span>
+    <button class="btn sm" id="igReload">Yangilash</button>
+  </div>
+  <div class="card">
+    <h2>Natija (30 kun)</h2>
+    <div class="row" id="igKpi"></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>REKLAMA / POST</th><th>"AZ" IZOHLAR</th><th>YUBORILDI</th></tr></thead><tbody id="igAds"></tbody></table></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>YUKLAB OLISH MANBASI</th><th>TIZIM</th><th>SONI</th></tr></thead><tbody id="igDl"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>Sozlamalar</h2>
+    <div class="row">
+      <label style="flex:0 1 150px">Holat<select id="igEnabled"><option value="1">Yoqilgan</option><option value="0">O'chirilgan</option></select></label>
+      <label style="flex:1 1 220px">Kalit so'zlar (vergul bilan)<input type="text" id="igKeys" placeholder="AZ"></label>
+      <label style="flex:2 1 320px">Havola (bo'sh = AZ BEAT yuklab olish sahifasi)<input type="text" id="igLink" placeholder=""></label>
+    </div>
+    <div class="row" style="margin-top:12px"><label style="flex:1 1 100%">Direct xabari (<span class="mono">{link}</span> — havola o'rni)<textarea id="igMsg" rows="7" style="width:100%;resize:vertical"></textarea></label></div>
+    <div class="row" style="margin-top:12px">
+      <label style="flex:0 1 220px">Izohga ochiq javob<select id="igPub"><option value="1">Ha (algoritmga foydali)</option><option value="0">Yo'q</option></select></label>
+      <label style="flex:1 1 320px">Ochiq javob variantlari (har qatorda bittasi)<textarea id="igPubTexts" rows="3" style="width:100%"></textarea></label>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="igSave">Saqlash</button><a class="btn" id="igPage" target="_blank" style="display:flex;align-items:center;text-decoration:none">Yuklab olish sahifasini ochish</a><div></div></div>
+  </div>
+  <div class="card">
+    <h2>Ulanish (bir martalik)</h2>
+    <p class="sub">1) <b>developers.facebook.com</b> → My Apps → Create app → <b>Business</b> → mahsulotlardan <b>Instagram</b> → "API setup with Instagram login".<br>
+    2) <b>Generate access tokens</b> → <b>@azimxojayev_music</b> akkauntini qo'shing → tokenni nusxalab pastga qo'ying.<br>
+    3) <b>Configure webhooks</b>: Callback URL va Verify token'ni pastdagidan nusxalang → Verify and save → <b>comments</b> maydonini yoqing (Subscribe).<br>
+    4) App settings → Basic → <b>App secret</b> → "Show" → pastga qo'ying. 5) Ilovani <b>Live</b> rejimga o'tkazing (Privacy policy manzili: yuklab olish sahifasi).</p>
+    <div class="row">
+      <label style="flex:2 1 320px">Callback URL<input type="text" id="igHookUrl" readonly></label>
+      <label style="flex:1 1 220px">Verify token<input type="text" id="igVerify" readonly></label>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <label style="flex:2 1 320px">Instagram access token<input type="password" id="igToken" placeholder="IGAA..."></label>
+      <label style="flex:1 1 220px">App secret<input type="password" id="igSecret" placeholder="••••"></label>
+      <button class="btn primary" id="igConnect">Ulash va tekshirish</button>
+    </div>
+    <p class="sub" id="igConnState" style="margin:10px 0 0"></p>
+  </div>
+  <div class="card">
+    <h2>Oxirgi "AZ" izohlar</h2>
+    <div class="tbl"><table><thead><tr><th>VAQT</th><th>FOYDALANUVCHI</th><th>IZOH</th><th>REKLAMA</th><th>HOLAT</th></tr></thead><tbody id="igRecent"></tbody></table></div>
+  </div>
+</section>
+
 <section id="settings">
   <div class="card">
     <h2>Obuna serveri</h2>
@@ -457,5 +508,6 @@
 <script src="app.js"></script>
 <script src="browser.js"></script>
 <script src="subs.js"></script>
+<script src="insta.js"></script>
 </body>
 </html>

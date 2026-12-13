@@ -30,6 +30,7 @@
     if (b.dataset.tab === "packs") loadPacks();
     if (b.dataset.tab === "keys") renderKeys();
     if (window.AZSubs) window.AZSubs.onTab(b.dataset.tab);
+    if (window.AZInsta) window.AZInsta.onTab(b.dataset.tab);
     if (b.dataset.tab === "upload") refreshPackSelect();
   });
 

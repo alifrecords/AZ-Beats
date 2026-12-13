@@ -23,6 +23,7 @@
 //  Kalitlar faqat admin brauzerida (maxfiy RSA kalit) imzolanadi — server imzolay olmaydi.
 // =============================================================================
 
+import { igHook, igHookVerify, igAdminGet, igAdminPut, igAdminConnect, igRefreshToken, downloadPage, downloadFile } from "./insta.js";
 import { signKey, makeKeyId, saveSigningKey, loadSigningKey, tgNotify, approveButtons, tgSetup, tgLink, tgStatus, sendReceipt, tgHook, tgHealth } from "./tg.js";
 
 const PRODUCTS = ["azbeat", "azbeats"];
@@ -431,7 +432,7 @@ async function putConfig(env, req) {
 
 // ----------------------------------------------------------------- router
 export default {
-  async fetch(req, env) {
+  async fetch(req, env, ctx) {
     const url = new URL(req.url);
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors() });
     const path = url.pathname.replace(/\/+$/, "") || "/";
@@ -446,6 +447,10 @@ export default {
       if (path === "/v1/feedback" && M === "POST") return await feedback(env, req);
       if (path === "/v1/revoked" && M === "GET") return await revoked(env, url);
       if (path === "/v1/receipt" && M === "POST") return await receipt(env, req, url);
+      if (path === "/v1/ig/hook" && M === "GET") return await igHookVerify(env, url);
+      if (path === "/v1/ig/hook" && M === "POST") return await igHook(req, env, ctx, (t) => tgNotify(env, t));
+      if (path === "/azbeat" && M === "GET") return await downloadPage(env, url);
+      if (path === "/azbeat/get" && M === "GET") return await downloadFile(env, url);
       if (path === "/v1/tg/hook" && M === "POST") return await tgHook(req, env, { approve: (id) => approveById(env, id), reject: (id) => rejectById(env, id) });
 
       if (path.startsWith("/v1/admin/")) {
@@ -478,6 +483,10 @@ export default {
         if (a === "devices" && M === "GET") return await adminDevices(env, url);
         if (a === "feedback" && M === "GET") return await adminFeedback(env, url);
         if (a === "feedback/seen" && M === "POST") { await env.DB.prepare("UPDATE feedback SET seen = 1").run(); return json({ ok: true }); }
+        if (a === "ig" && M === "GET") return json(await igAdminGet(env, url.origin));
+        if (a === "ig" && M === "PUT") return json({ ok: true, settings: await igAdminPut(env, await body(req)) });
+        if (a === "ig/connect" && M === "POST") return json(await igAdminConnect(env, await body(req)));
+        if (a === "ig/refresh" && M === "POST") return json(await igRefreshToken(env));
         if (a === "config" && M === "GET") return json({ ok: true, config: await getConfig(env) });
         if (a === "config" && M === "PUT") return await putConfig(env, req);
       }
@@ -485,5 +494,9 @@ export default {
     } catch (e) {
       return bad(e instanceof SyntaxError ? "JSON noto'g'ri" : "Server xatosi: " + (e && e.message), e instanceof SyntaxError ? 400 : 500);
     }
+  },
+  // haftalik: Instagram tokenini yangilash (60 kunlik token muddati uzayadi)
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(igRefreshToken(env).then(async (r) => { if (!r.ok && r.error !== "token yo'q") { try { await tgNotify(env, "\u26A0\uFE0F Instagram tokenini yangilab bo'lmadi: " + r.error); } catch {} } }));
   },
 };

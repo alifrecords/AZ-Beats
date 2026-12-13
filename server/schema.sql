@@ -87,3 +87,29 @@ CREATE TABLE IF NOT EXISTS receipts (
   count      INTEGER NOT NULL DEFAULT 0,
   last       INTEGER NOT NULL
 );
+
+-- Instagram: izohda kalit so'z ("AZ") → Direct'ga yuklab olish havolasi
+CREATE TABLE IF NOT EXISTS ig_replies (
+  comment_id TEXT PRIMARY KEY,
+  created    INTEGER NOT NULL,
+  user_id    TEXT NOT NULL,
+  username   TEXT,
+  media_id   TEXT,
+  ad_id      TEXT,
+  ad_title   TEXT,
+  text       TEXT,
+  status     TEXT NOT NULL,                   -- skip | pending | sent | dup | error
+  error      TEXT,
+  handled    INTEGER
+);
+CREATE INDEX IF NOT EXISTS ig_replies_user ON ig_replies (user_id, status, created);
+CREATE INDEX IF NOT EXISTS ig_replies_created ON ig_replies (created);
+
+-- AZ BEAT yuklab olishlar (manba: ig, tg, direct ...)
+CREATE TABLE IF NOT EXISTS downloads (
+  day TEXT NOT NULL,
+  src TEXT NOT NULL,
+  os  TEXT NOT NULL,
+  n   INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (day, src, os)
+);
