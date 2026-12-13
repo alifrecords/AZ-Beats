@@ -608,7 +608,7 @@
       "bars": 4,
       "duration": 11.294
     },
-    "files/LoopVox/AZ - LoopVox.wav": {
+    "files/LoopVox/AZ - LoopVox.flac": {
       "name": "AZ - LoopVox",
       "category": "LoopVox",
       "genre": "",
@@ -618,7 +618,11 @@
       "added": "2026-12-13",
       "order": 41,
       "lufs": -16,
-      "tp": -6.2
+      "tp": -6.2,
+      "bpm": 129.2,
+      "key": "D",
+      "bars": 0,
+      "duration": 8.992
     }
   },
   "packs": {}

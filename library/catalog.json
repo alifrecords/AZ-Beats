@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:37:42Z",
+ "updated": "2026-12-13T01:41:00Z",
  "freeLimit": 10,
  "items": [
   {
@@ -736,6 +736,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-loopvox",
+   "name": "AZ - LoopVox",
+   "file": "files/LoopVox/AZ - LoopVox.flac",
+   "category": "LoopVox",
+   "genre": "",
+   "tags": [],
+   "bpm": 129.2,
+   "bars": 0,
+   "key": "D",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 37,
+   "added": "2026-12-13",
+   "size": 892712,
+   "duration": 8.992,
+   "lufs": -16,
+   "tp": -6.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -753,7 +773,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 37,
+   "order": 38,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
