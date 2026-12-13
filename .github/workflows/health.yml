@@ -1,0 +1,62 @@
+name: AZ server tekshiruvi (obuna / to'lov)
+
+# Obuna va to'lov zanjirini tekshiradi: server, imzo kaliti, Telegram bot va admin chati,
+# karta rekvizitlari, plagin ichidagi ochiq kalit bilan moslik. Hech narsa yozmaydi.
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["AZ server (Cloudflare Worker)"]
+    types: [completed]
+  schedule:
+    - cron: "17 3 * * *"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tekshirish
+        run: |
+          set -u
+          URL=$(node -e 'console.log(require("./config/server.json").url)')
+          FAIL=0; S=$GITHUB_STEP_SUMMARY
+          line() { echo "$1" | tee -a "$S"; }
+          line "## AZ server: $URL"
+          PING=$(curl -fsS "$URL/v1" || echo '{}')
+          echo "$PING" | grep -q '"ok":true' && line "- ✅ Server ishlayapti" || { line "- ❌ Server javob bermadi"; FAIL=1; }
+          PL=$(curl -fsS "$URL/v1/plans?p=azbeat" || echo '{}')
+          echo "$PL" | grep -q '"plans"' && line "- ✅ AZ BEAT tariflari: $(echo "$PL" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const j=JSON.parse(s);console.log(j.plans.map(p=>p.name+" = "+p.price).join(", "))})')" || { line "- ❌ /v1/plans ishlamadi"; FAIL=1; }
+          CL=$(curl -fsS "$URL/v1/claim?p=azbeat&d=AAAAA-BBBBB" || echo '{}')
+          echo "$CL" | grep -q '"ok":true' && line "- ✅ /v1/claim (plagin kalitni o'zi oladi) ishlaydi" || { line "- ❌ /v1/claim ishlamadi"; FAIL=1; }
+
+          if [ -z "$ADMIN_TOKEN" ]; then line "- ❌ ADMIN_TOKEN siri yo'q"; exit 1; fi
+          H=$(curl -fsS "$URL/v1/admin/health" -H "Authorization: Bearer $ADMIN_TOKEN" || echo '{}')
+          curl -fsS -o plugin_key.txt https://raw.githubusercontent.com/alifrecords/AZ-MUS/main/Plugins/AZBeat/Resources/license_public_key.txt || echo "" > plugin_key.txt
+          echo "$H" | node -e '
+            const fs=require("fs"); let s=""; process.stdin.on("data",d=>s+=d).on("end",()=>{
+            let h={}; try{h=JSON.parse(s)}catch{}
+            const norm=t=>String(t||"").replace(/\s+/g,"").toLowerCase();
+            const cfg=norm(fs.readFileSync("config/license_public_key.txt","utf8")), plug=norm(fs.readFileSync("plugin_key.txt","utf8"));
+            const out=[]; let fail=0; const ok=(c,a,b)=>{out.push((c?"- ✅ ":"- ❌ ")+(c?a:b)); if(!c) fail=1;};
+            if(!h.ok){ out.push("- ❌ Admin tekshiruvi ishlamadi (server hali yangilanmagan bo‘lishi mumkin): "+s.slice(0,200)); fail=1; }
+            else {
+              const t=h.tg||{};
+              ok(t.signing, "Serverda imzo kaliti bor", "Serverda imzo kaliti YO‘Q — admin panel → Obunalar → maxfiy kalitni serverga yuklang");
+              if(t.signing) ok(t.signVerify, "Server kalitni to‘g‘ri imzolaydi", "Server imzosi tekshiruvdan o‘tmadi");
+              if(t.signing) ok(norm(t.signingPublic)===cfg, "Server kaliti = AZ-Beats config ochiq kaliti", "Server kaliti config/license_public_key.txt bilan MOS EMAS");
+              if(t.signing) ok(norm(t.signingPublic)===plug, "Server kaliti = AZ BEAT plagin ichidagi kalit", "Server kaliti AZ BEAT plagin kaliti bilan MOS EMAS — plagin kalitlarni rad etadi");
+              ok(t.token, "Telegram bot tokeni serverda bor", "TG_BOT_TOKEN yo‘q — GitHub → AZ-Beats → Settings → Secrets → TG_BOT_TOKEN qo‘shing");
+              if(t.token) ok(t.botOk, "Bot ishlayapti: @"+t.bot, "Bot tokeni noto‘g‘ri (getMe xato)");
+              if(t.token) ok(t.webhook && /\/v1\/tg\/hook$/.test(t.webhook), "Webhook ulangan"+(t.pending?" (kutilayotgan: "+t.pending+")":""), "Webhook ulanmagan: "+(t.webhook||"yo‘q"));
+              if(t.webhookError) out.push("- ⚠️ Telegram oxirgi xato: "+t.webhookError);
+              ok(t.admin, "Admin Telegram chati ulangan (tasdiqlash tugmalari keladi)", "Admin chati ulanmagan — admin panel → Obunalar → “Telegram‘ni ulash”");
+              const p=h.payment||{};
+              ok(p.card, "To‘lov kartasi kiritilgan", "Karta raqami kiritilmagan — admin panel → Sozlamalar");
+              ok(p.holder, "Karta egasi ismi kiritilgan", "Karta egasi ismi kiritilmagan");
+              out.push("- ℹ️ So‘rovlar: "+JSON.stringify(h.requests)+" · Obunalar: "+JSON.stringify(h.licenses));
+            }
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, out.join("\n")+"\n"); console.log(out.join("\n"));
+            fs.writeFileSync("fail.txt", String(fail)); });'
+          [ "$(cat fail.txt)" = "0" ] && [ $FAIL = 0 ] || { echo "::warning::Obuna/to'lov zanjirida sozlanmagan joylar bor (yuqoriga qarang)"; exit 1; }

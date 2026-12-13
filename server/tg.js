@@ -192,3 +192,19 @@ export async function tgHook(req, env, { approve, reject }) {
   }
   return new Response("ok");
 }
+
+// ------------------------------------------------------------ sog'liq tekshiruvi (admin)
+export async function tgHealth(env) {
+  const out = { token: !!env.TG_BOT_TOKEN, admin: !!(await adminChat(env)), bot: await cfgGet(env, "tg_bot"), webhook: null, webhookError: null, pending: 0 };
+  if (env.TG_BOT_TOKEN) {
+    const me = await tgCall(env, "getMe");
+    out.botOk = !!me.ok; if (me.ok) out.bot = me.result.username;
+    const w = await tgCall(env, "getWebhookInfo");
+    if (w.ok) { out.webhook = w.result.url || null; out.webhookError = w.result.last_error_message || null; out.pending = w.result.pending_update_count || 0; }
+  }
+  const jwk = await loadSigningKey(env);
+  out.signing = !!jwk;
+  out.signingPublic = jwk ? publicText(jwk) : null;
+  if (jwk) { const t = await signKey(jwk, { t: "health", r: Math.random() }); out.signVerify = await verifyWith(jwk, t); }
+  return out;
+}

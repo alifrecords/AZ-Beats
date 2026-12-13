@@ -23,7 +23,7 @@
 //  Kalitlar faqat admin brauzerida (maxfiy RSA kalit) imzolanadi — server imzolay olmaydi.
 // =============================================================================
 
-import { signKey, makeKeyId, saveSigningKey, loadSigningKey, tgNotify, approveButtons, tgSetup, tgLink, tgStatus, sendReceipt, tgHook } from "./tg.js";
+import { signKey, makeKeyId, saveSigningKey, loadSigningKey, tgNotify, approveButtons, tgSetup, tgLink, tgStatus, sendReceipt, tgHook, tgHealth } from "./tg.js";
 
 const PRODUCTS = ["azbeat", "azbeats"];
 const TZ_OFFSET_MS = 5 * 3600 * 1000; // Toshkent vaqti (UTC+5)
@@ -458,6 +458,17 @@ export default {
         if (a === "requests/reject" && M === "POST") return await rejectRequest(env, req);
         if (a === "requests/approve" && M === "POST") { const b = await body(req); return json({ ok: true, result: await approveById(env, b.id) }); }
         if (a === "signing-key" && M === "POST") { const b = await body(req); return json({ ok: true, public: await saveSigningKey(env, b.jwk) }); }
+        if (a === "health" && M === "GET") {
+          const c = await getConfig(env);
+          const [rq, lc] = await env.DB.batch([
+            env.DB.prepare("SELECT status, COUNT(*) n FROM requests GROUP BY status"),
+            env.DB.prepare("SELECT status, COUNT(*) n FROM licenses GROUP BY status"),
+          ]);
+          return json({ ok: true, date: today(), tg: await tgHealth(env),
+            payment: { card: !!String(c.payment.card || "").replace(/\D/g, "").length, holder: !!c.payment.holder, telegram: c.payment.telegram },
+            plans: Object.fromEntries(PRODUCTS.map((p) => [p, c.products[p].plans.map((x) => x.id + ":" + x.price)])),
+            requests: rq.results || [], licenses: lc.results || [] });
+        }
         if (a === "tg-status" && M === "GET") return json({ ok: true, ...(await tgStatus(env)) });
         if (a === "tg-setup" && M === "POST") return json(await tgSetup(env, url.origin, url.searchParams.get("force") === "1"));
         if (a === "tg-link" && M === "POST") return json({ ok: true, ...(await tgLink(env)) });
