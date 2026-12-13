@@ -879,6 +879,19 @@
       "key": "",
       "bars": 4,
       "duration": 7.385
+    },
+    "files/Kits/AZ - Closed LO.wav": {
+      "name": "AZ - Closed LO",
+      "category": "Kits",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 59,
+      "lufs": -18.4,
+      "tp": -6,
+      "bpm": 130
     }
   },
   "packs": {}
