@@ -448,7 +448,7 @@
       "bars": 4,
       "duration": 12
     },
-    "files/Fx Loop/AZ - AF Fx Loop.wav": {
+    "files/Fx Loop/AZ - AF Fx Loop.flac": {
       "name": "AZ - AF Fx Loop",
       "category": "Fx Loop",
       "genre": "",
@@ -459,7 +459,10 @@
       "order": 28,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 107
+      "bpm": 107,
+      "key": "",
+      "bars": 1,
+      "duration": 2.243
     }
   },
   "packs": {}

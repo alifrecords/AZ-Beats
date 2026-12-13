@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:11:28Z",
+ "updated": "2026-12-13T01:15:12Z",
  "freeLimit": 10,
  "items": [
   {
@@ -531,7 +531,27 @@
    "order": 26,
    "added": "2026-12-13",
    "size": 2521451,
-   "duration": 12.0,
+   "duration": 12,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
+   "id": "az-af-fx-loop",
+   "name": "AZ - AF Fx Loop",
+   "file": "files/Fx Loop/AZ - AF Fx Loop.flac",
+   "category": "Fx Loop",
+   "genre": "",
+   "tags": [],
+   "bpm": 107,
+   "bars": 1,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 27,
+   "added": "2026-12-13",
+   "size": 357830,
+   "duration": 2.243,
    "lufs": -16.1,
    "tp": -1.2
   },
@@ -553,7 +573,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 27,
+   "order": 28,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
