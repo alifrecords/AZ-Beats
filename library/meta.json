@@ -848,7 +848,7 @@
       "bars": 8,
       "duration": 16.552
     },
-    "files/Percussion/AZ - Loop Bong 6-8.wav": {
+    "files/Percussion/AZ - Loop Bong 6-8.flac": {
       "name": "AZ - Loop Bong 6-8",
       "category": "Percussion",
       "genre": "",
@@ -859,7 +859,10 @@
       "order": 57,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 130
+      "bpm": 130,
+      "key": "",
+      "bars": 4,
+      "duration": 7.131
     }
   },
   "packs": {}

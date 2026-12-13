@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T07:47:27Z",
+ "updated": "2026-12-13T07:50:10Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1036,6 +1036,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-loop-bong-6-8",
+   "name": "AZ - Loop Bong 6-8",
+   "file": "files/Percussion/AZ - Loop Bong 6-8.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 130,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 52,
+   "added": "2026-12-13",
+   "size": 678211,
+   "duration": 7.131,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops (no ride) 116 G.flac",
@@ -1053,7 +1073,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 52,
+   "order": 53,
    "added": "2026-10-28",
    "size": 3494523,
    "duration": 16.552,
