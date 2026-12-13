@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:57:23Z",
+ "updated": "2026-12-13T01:58:49Z",
  "freeLimit": 10,
  "items": [
   {
@@ -956,6 +956,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-jane-jane-93",
+   "name": "AZ - Jane-Jane 93",
+   "file": "files/Drum loops/AZ - Jane-Jane 93.flac",
+   "category": "Drum loops",
+   "genre": "",
+   "tags": [],
+   "bpm": 93,
+   "bars": 2,
+   "key": "A#m",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 48,
+   "added": "2026-12-13",
+   "size": 998983,
+   "duration": 5.161,
+   "lufs": -16,
+   "tp": -2.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -973,7 +993,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 48,
+   "order": 49,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
