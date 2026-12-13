@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T02:05:04Z",
+ "updated": "2026-12-13T02:06:42Z",
  "freeLimit": 10,
  "items": [
   {
@@ -170,10 +170,10 @@
    "pack": "",
    "order": 8,
    "added": "2026-12-13",
-   "size": 1075975,
+   "size": 1026723,
    "duration": 4.898,
-   "lufs": -12.5,
-   "tp": -1.2
+   "lufs": -18,
+   "tp": -6
   },
   {
    "id": "az-perc-shak",
