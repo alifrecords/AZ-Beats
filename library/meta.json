@@ -863,6 +863,19 @@
       "key": "",
       "bars": 4,
       "duration": 7.131
+    },
+    "files/Percussion/AZ - Loop BNG 6-8.wav": {
+      "name": "AZ - Loop BNG 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 58,
+      "lufs": -21.4,
+      "tp": -6,
+      "bpm": 130
     }
   },
   "packs": {}
