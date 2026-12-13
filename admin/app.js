@@ -260,7 +260,8 @@
       <div class="itools">
         <span data-seltxt></span>
         <label class="chk" style="font-size:12px">BPM <input type="number" min="0" max="250" step="0.01" data-bpm value="${it.bpm || ""}" placeholder="—"></label>
-        <label class="chk" style="font-size:12px"><input type="checkbox" data-snap ${it.snap ? "checked" : ""}>Taktga moslash</label>
+        <button class="btn mag${it.magnet !== false ? " on" : ""}" data-mag title="Magnit chiziq: tanlov chetlari to'r chiziqlariga yopishadi (Shift bosib tursangiz vaqtincha o'chadi)">&#129522; Magnit</button>
+        <select data-grid title="Magnit qadami">${[["1", "1 takt"], ["2", "1/2 takt"], ["4", "1/4 (hissa)"], ["8", "1/8"], ["16", "1/16"]].map(([v, l]) => `<option value="${v}"${String(it.grid || 1) === v ? " selected" : ""}>${l}</option>`).join("")}</select>
         <label class="chk" style="font-size:12px"><input type="checkbox" data-fade ${it.fade !== false ? "checked" : ""}>Fade 3 ms</label>
         <span style="flex:1"></span>
         <button class="btn rep${it.repeat ? " on" : ""}" data-rep title="Takrorlash (repeat): tinglash oxiriga yetganda boshidan davom etadi">&#10227; Takrorlash</button>
@@ -268,6 +269,13 @@
         <button class="btn" data-all>Hammasini tanlash</button>
         <button class="btn teal" data-cut>Kesish</button>
         ${it.trimmed || it.fixed || it.norm ? '<button class="btn" data-undo>Asl holiga</button>' : ""}
+      </div>
+      <div class="itools cnt" data-cnt>
+        <span class="lbl">Boshi</span><button class="btn sm" data-nudge="a,-1">&minus;</button><b class="mono" data-pos-a>1.1.1</b><button class="btn sm" data-nudge="a,1">+</button>
+        <span class="lbl">Oxiri</span><button class="btn sm" data-nudge="b,-1">&minus;</button><b class="mono" data-pos-b>1.1.1</b><button class="btn sm" data-nudge="b,1">+</button>
+        <span class="lbl">Uzunligi</span>${[1, 2, 4, 8, 16].map((b) => `<button class="btn sm" data-bars="${b}">${b} takt</button>`).join("")}
+        <span style="flex:1"></span>
+        <button class="btn sm" data-gridhere title="1-takt boshini tanlov boshiga qo'yish (loop 0 dan boshlanmasa)">To'r boshini shu yerga</button>
       </div>
       <div class="itools">
         <select data-target title="Qaysi standartga keltirish">${targets}</select>
@@ -315,7 +323,29 @@
       }
     };
     q("[data-bpm]").onchange = (e) => { it.bpm = parseFloat(e.target.value) || 0; snapSel(it); updateSel(it); };
-    q("[data-snap]").onchange = (e) => { it.snap = e.target.checked; snapSel(it); updateSel(it); };
+    q("[data-mag]").onclick = (e) => { it.magnet = it.magnet === false; e.currentTarget.classList.toggle("on", it.magnet); if (it.magnet) { snapSel(it); updateSel(it); } };
+    q("[data-grid]").onchange = (e) => { it.grid = +e.target.value; snapSel(it); updateSel(it); };
+    q("[data-cnt]").onclick = (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      const n = it.channels[0].length, step = gridStep(it) || it.sr * 0.01;
+      if (b.dataset.nudge) {
+        const [edge, d] = b.dataset.nudge.split(","), k = edge === "a" ? 0 : 1;
+        let v = it.sel[k] + (+d) * step;
+        if (gridStep(it)) v = snapPos(it, v);
+        it.sel[k] = Math.max(0, Math.min(n, Math.round(v)));
+        if (it.sel[1] - it.sel[0] < step * 0.5) it.sel[k] = k ? Math.min(n, Math.round(it.sel[0] + step)) : Math.max(0, Math.round(it.sel[1] - step));
+        updateSel(it); audition(it, edge);
+      } else if (b.dataset.bars) {
+        if (!(it.bpm > 0)) return alert("Avval BPM kiriting");
+        const len = +b.dataset.bars * barLen(it);
+        let a = it.sel[0];
+        if (a + len > n + 2) a = Math.max(0, n - len);
+        it.sel = [Math.round(a), Math.round(Math.min(n, a + len))];
+        updateSel(it); play(it, it.sel[0], it.sel[1], !!it.repeat);
+      } else if (b.dataset.gridhere !== undefined) {
+        it.gridOff = it.sel[0]; updateSel(it);
+      }
+    };
     q("[data-fade]").onchange = (e) => { it.fade = e.target.checked; };
     if (it.names) renderChips(it);
     attachCanvas(it);
@@ -365,7 +395,22 @@
     const el = document.getElementById("it_" + it.id); if (el) el.querySelector("[data-title]").value = it.title;
   });
 
-  // ---- waveform + selection
+  // ---- waveform + selection (handles like AZ-Playlist, magnetic bar grid)
+  const barLen = (it) => it.bpm > 0 ? 240 / it.bpm * it.sr : 0;
+  function gridStep(it) { const b = barLen(it); return b ? b / (it.grid || 1) : 0; }
+  function snapPos(it, p) {
+    const st = gridStep(it); if (!st) return p;
+    const off = it.gridOff || 0;
+    return off + Math.round((p - off) / st) * st;
+  }
+  // bar.beat.sixteenth counting from the grid start (1.1.1 = first downbeat)
+  function bbs(it, p) {
+    if (!(it.bpm > 0)) return fmtT(p / it.sr);
+    const beat = 60 / it.bpm * it.sr, rel = (p - (it.gridOff || 0)) / beat;
+    const r = Math.round(rel * 4) / 4, neg = r < 0, a = Math.abs(r);
+    const bar = Math.floor(a / 4), bt = Math.floor(a % 4), six = Math.round((a % 1) * 4);
+    return (neg ? "-" : "") + (bar + 1) + "." + (bt + 1) + "." + (six + 1);
+  }
   function draw(it, head) {
     const cv = it.canvas; if (!cv || !cv.isConnected) return;
     const dpr = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.clientHeight;
@@ -375,31 +420,50 @@
     const n = it.channels[0].length, pts = Math.max(50, Math.floor(w / 2));
     if (!it.peaks) it.peaks = AZAudio.peaks(it.channels, pts);
     g.clearRect(0, 0, w, h);
+    const RULER = 16, wh = h - RULER;
     const x0 = it.sel[0] / n * w, x1 = it.sel[1] / n * w;
-    g.fillStyle = "rgba(242,163,58,0.10)"; g.fillRect(x0, 0, x1 - x0, h);
+    // grid: bars (bright, numbered), beats, finer steps
+    const bar = barLen(it);
+    if (bar) {
+      const beat = bar / 4, off = it.gridOff || 0, st = gridStep(it);
+      const first = off - Math.ceil(off / beat) * beat;
+      g.font = "10px ui-monospace,monospace"; g.textBaseline = "middle";
+      if (st && st < beat && st / n * w > 5)
+        for (let p = off - Math.ceil(off / st) * st; p < n; p += st) { if (p < 0) continue; g.fillStyle = "rgba(255,255,255,0.04)"; g.fillRect(p / n * w, RULER, 1, wh); }
+      for (let p = first, k = 0; p < n; p += beat, k++) {
+        if (p < -1) continue;
+        const isBar = Math.abs(((p - off) / beat) % 4) < 1e-6 || Math.abs(Math.abs(((p - off) / beat) % 4) - 4) < 1e-6;
+        const x = p / n * w;
+        g.fillStyle = isBar ? "rgba(255,255,255,0.22)" : "rgba(255,255,255,0.08)";
+        g.fillRect(x, isBar ? 0 : RULER, 1, isBar ? h : wh);
+        if (isBar) { const num = Math.round((p - off) / bar) + 1; if (bar / n * w > 18 || num % 4 === 1) { g.fillStyle = "#8b939c"; g.fillText(String(num), x + 3, RULER / 2); } }
+      }
+    }
+    g.fillStyle = "rgba(242,163,58,0.12)"; g.fillRect(x0, RULER, x1 - x0, wh);
     let mx = 1e-4; for (const v of it.peaks) mx = Math.max(mx, Math.abs(v));
     if (it.fixed) mx = 1; // show real level after fixing
-    const bw = w / pts;
+    const bw = w / pts, mid = RULER + wh / 2;
     for (let i = 0; i < pts; i++) {
       const lo = it.peaks[i * 2] / mx, hi = it.peaks[i * 2 + 1] / mx, x = i * bw;
       g.fillStyle = x >= x0 && x <= x1 ? (it.fixed ? "#3bc9b0" : "#f2a33a") : "#4a525c";
-      g.fillRect(x, h / 2 - hi * h * 0.45, Math.max(1, bw - 0.5), Math.max(1, (hi - lo) * h * 0.45));
+      g.fillRect(x, mid - hi * wh * 0.45, Math.max(1, bw - 0.5), Math.max(1, (hi - lo) * wh * 0.45));
     }
-    if (it.bpm > 0) {
-      const bar = 240 / it.bpm * it.sr;
-      g.fillStyle = "rgba(255,255,255,0.12)";
-      for (let p = bar; p < n; p += bar) g.fillRect(p / n * w, 0, 1, h);
-    }
-    g.fillStyle = "#e8eaed"; g.fillRect(x0, 0, 2, h); g.fillRect(x1 - 2, 0, 2, h);
-    if (head != null) { g.fillStyle = "#ffffff"; g.fillRect(head / n * w, 0, 2, h); }
+    // selection frame + grab handles
+    g.strokeStyle = "#f2a33a"; g.lineWidth = 2; g.strokeRect(x0 + 1, RULER + 1, Math.max(2, x1 - x0 - 2), wh - 2);
+    g.fillStyle = "#f2a33a";
+    const HW = 9;
+    g.fillRect(x0, RULER, HW, wh); g.fillRect(x1 - HW, RULER, HW, wh);
+    g.fillStyle = "rgba(20,20,20,0.7)";
+    g.fillRect(x0 + HW / 2 - 1, mid - 9, 2, 18); g.fillRect(x1 - HW / 2 - 1, mid - 9, 2, 18);
+    if (head != null) { g.fillStyle = "#ffffff"; g.fillRect(head / n * w, RULER, 2, wh); }
+    if (it.dragGuide != null) { g.fillStyle = "#3bc9b0"; g.fillRect(it.dragGuide / n * w - 1, 0, 2, h); }
   }
   function snapSel(it) {
-    if (!it.snap || !(it.bpm > 0)) return;
-    const n = it.channels[0].length, beat = 60 / it.bpm * it.sr, bar = beat * 4;
-    const a = Math.round(it.sel[0] / beat) * beat;
-    let bars = Math.max(1, Math.round((it.sel[1] - a) / bar));
-    if (a + bars * bar > n + beat * 0.25) bars = Math.max(1, Math.floor((n - a) / bar + 0.01));
-    it.sel = [Math.max(0, Math.round(a)), Math.min(n, Math.round(a + bars * bar))];
+    if (it.magnet === false || !gridStep(it)) return;
+    const n = it.channels[0].length, st = gridStep(it);
+    let a = Math.max(0, snapPos(it, it.sel[0])), b = Math.min(n, snapPos(it, it.sel[1]));
+    if (b - a < st * 0.5) b = Math.min(n, a + st);
+    it.sel = [Math.round(a), Math.round(b)];
   }
   function updateSel(it) {
     const el = document.getElementById("it_" + it.id); if (!el) return;
@@ -407,35 +471,67 @@
     let t = `Tanlov: ${fmtT(a / sr)} – ${fmtT(b / sr)} (${fmtT((b - a) / sr)})`;
     if (it.bpm > 0) t += ` · ${((b - a) / sr * it.bpm / 240).toFixed(2)} takt`;
     el.querySelector("[data-seltxt]").textContent = t;
+    const pa = el.querySelector("[data-pos-a]"), pb = el.querySelector("[data-pos-b]");
+    if (pa) { pa.textContent = bbs(it, a); pb.textContent = bbs(it, b); }
     draw(it);
+  }
+  // short listen at an edge while dragging (as in AZ-Playlist): start -> first beat, end -> last beat
+  let lastAud = 0;
+  function audition(it, edge, force) {
+    const t = performance.now(); if (!force && t - lastAud < 250) return; lastAud = t;
+    const len = Math.round(Math.min(it.sel[1] - it.sel[0], it.bpm > 0 ? 60 / it.bpm * it.sr * 2 : it.sr * 1.5));
+    if (edge === "a") play(it, it.sel[0], it.sel[0] + len, false);
+    else play(it, Math.max(it.sel[0], it.sel[1] - len), it.sel[1], false);
   }
   function attachCanvas(it) {
     const cv = it.canvas;
-    let mode = null, anchor = 0, moved = false;
+    let mode = null, anchor = 0, moved = false, s0 = 0, l0 = 0, x0 = 0;
     const pos = (e) => { const r = cv.getBoundingClientRect(); return Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * it.channels[0].length; };
+    const mag = (e, p) => (it.magnet !== false && !e.shiftKey && gridStep(it)) ? snapPos(it, p) : p;
     cv.onpointerdown = (e) => {
       cv.setPointerCapture(e.pointerId);
-      const p = pos(e), n = it.channels[0].length, tol = n * 8 / cv.clientWidth;
-      moved = false;
-      if (Math.abs(p - it.sel[0]) < tol && it.sel[0] > 0) mode = "a";
-      else if (Math.abs(p - it.sel[1]) < tol && it.sel[1] < n) mode = "b";
-      else { mode = "new"; anchor = p; }
+      const p = pos(e), n = it.channels[0].length, px = n / cv.clientWidth;
+      moved = false; x0 = p; s0 = it.sel[0]; l0 = it.sel[1] - it.sel[0];
+      if (Math.abs(p - it.sel[0]) < 12 * px) mode = "a";
+      else if (Math.abs(p - it.sel[1]) < 12 * px) mode = "b";
+      else if (p > it.sel[0] && p < it.sel[1] && e.offsetY > 16 && !e.altKey && (it.sel[0] > 0 || it.sel[1] < n)) mode = "move";
+      else { mode = "new"; anchor = mag(e, p); }
+      cv.style.cursor = mode === "move" ? "grabbing" : mode === "new" ? "crosshair" : "ew-resize";
     };
     cv.onpointermove = (e) => {
-      if (!mode) return;
-      const p = Math.round(pos(e));
-      if (mode === "new" && Math.abs(p - anchor) < it.channels[0].length * 3 / cv.clientWidth) return;
+      const p0 = pos(e), n = it.channels[0].length, px = n / cv.clientWidth;
+      if (!mode) {   // hover cursor
+        cv.style.cursor = Math.abs(p0 - it.sel[0]) < 12 * px || Math.abs(p0 - it.sel[1]) < 12 * px ? "ew-resize" : (p0 > it.sel[0] && p0 < it.sel[1] && e.offsetY > 16) ? "grab" : "crosshair";
+        return;
+      }
+      if ((mode === "new" || mode === "move") && Math.abs(p0 - x0) < 3 * px && !moved) return;
       moved = true;
-      if (mode === "a") it.sel[0] = Math.min(p, it.sel[1] - 1);
-      else if (mode === "b") it.sel[1] = Math.max(p, it.sel[0] + 1);
-      else it.sel = [Math.round(Math.min(anchor, p)), Math.round(Math.max(anchor, p))];
+      const p = Math.round(mag(e, p0)), minLen = Math.max(1, gridStep(it) && it.magnet !== false && !e.shiftKey ? gridStep(it) : px * 4);
+      if (mode === "a") { it.sel[0] = Math.max(0, Math.min(p, it.sel[1] - minLen)); it.dragGuide = it.sel[0]; audition(it, "a"); }
+      else if (mode === "b") { it.sel[1] = Math.min(n, Math.max(p, it.sel[0] + minLen)); it.dragGuide = it.sel[1]; audition(it, "b"); }
+      else if (mode === "move") {
+        let a = Math.round(mag(e, s0 + (p0 - x0)));
+        a = Math.max(0, Math.min(a, n - l0));
+        it.sel = [a, a + l0]; it.dragGuide = a;
+      } else { it.sel = [Math.round(Math.min(anchor, p)), Math.round(Math.max(anchor, p))]; it.dragGuide = p; }
       updateSel(it);
     };
     cv.onpointerup = (e) => {
-      if (mode === "new" && !moved) play(it, Math.round(pos(e)), it.channels[0].length, false);
-      else { snapSel(it); updateSel(it); }
-      mode = null;
+      const m = mode; mode = null; it.dragGuide = null; cv.style.cursor = "";
+      if ((m === "new" || m === "move") && !moved) play(it, Math.round(pos(e)), it.channels[0].length, false);
+      else if (m === "a" || m === "b") { updateSel(it); audition(it, m, true); }
+      else if (m === "move" || m === "new") { updateSel(it); play(it, it.sel[0], it.sel[1], !!it.repeat); }
+      else updateSel(it);
     };
+    // double click: select the whole bar (grid step) under the cursor
+    cv.ondblclick = (e) => {
+      const st = barLen(it); if (!st) return;
+      const n = it.channels[0].length, off = it.gridOff || 0, p = pos(e);
+      const a = off + Math.floor((p - off) / st) * st;
+      it.sel = [Math.max(0, Math.round(a)), Math.min(n, Math.round(a + st))];
+      updateSel(it); play(it, it.sel[0], it.sel[1], !!it.repeat);
+    };
+    cv.onpointercancel = () => { mode = null; it.dragGuide = null; updateSel(it); };
     new ResizeObserver(() => draw(it)).observe(cv);
   }
 
