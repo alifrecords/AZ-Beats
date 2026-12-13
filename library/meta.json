@@ -223,6 +223,19 @@
       "key": "",
       "bars": 2,
       "duration": 4.898
+    },
+    "files/Kits/AZ - PR 3 (hat).wav": {
+      "name": "AZ - PR 3 (hat)",
+      "category": "Kits",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 14,
+      "lufs": -16.2,
+      "tp": -1.2,
+      "bpm": 98
     }
   },
   "packs": {}
