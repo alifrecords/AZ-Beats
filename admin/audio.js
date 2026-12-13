@@ -198,6 +198,7 @@
     music:   { name: "Melodik / bass loop · -13 LUFS", lufs: -13, loop: true },
     oneshot: { name: "One-shot (kick, snare...) · peak -1 dBTP", peak: -1, loop: false },
     fx:      { name: "FX / ambient · -16 LUFS", lufs: -16, loop: false },
+    norm6:   { name: "Normalize · peak -6 dBFS (zaxira bilan)", peak: -6, loop: true },
   };
 
   function features(channels, sr) {
@@ -331,7 +332,7 @@
     }
     const tp = truePeakDb(out).db;
     if (tp > ceiling) { const g = Math.pow(10, (ceiling - tp - 0.05) / 20); out = out.map((x) => x.map((v) => v * g)); }
-    steps.push(T.peak != null ? "peak -1 dBTP ga keltirildi" : `loudness ${T.lufs} LUFS ga keltirildi`);
+    steps.push(T.peak != null ? `peak ${T.peak} dB ga keltirildi` : `loudness ${T.lufs} LUFS ga keltirildi`);
     steps.push("True Peak limiter (-1 dBTP)");
     return { channels: out, target: key, targetName: T.name, steps };
   }

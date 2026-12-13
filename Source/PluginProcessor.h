@@ -124,6 +124,7 @@ private:
         std::shared_ptr<RenderedLoop> loop;
         juce::String id, name, key;
         double srcBpm = 0.0, beats = 0.0;
+        float monitorGain = 1.0f;
         std::atomic<bool> active { false };
         double pos = 0.0;
     };

@@ -117,8 +117,8 @@ void AZBetasProcessor::processBlock (juce::AudioBuffer<float>& buffer, juce::Mid
                 if (! loops) { pos = len; return false; }
                 p -= len;
             }
-            out0[i] += s0[p];
-            if (out1 != nullptr) out1[i] += s1[p];
+            out0[i] += s0[p] * L.monitorGain;
+            if (out1 != nullptr) out1[i] += s1[p] * L.monitorGain;
             ++p;
         }
         pos = p >= len && loops ? p - len : p;
@@ -208,6 +208,8 @@ void AZBetasProcessor::requestRender()
     {
         auto beats = LoopRender::beatsFor (clip->seconds(), item.bpm, item.bars);
         auto r = renderClip (clip, item.id, item.name, item.key, item.bpm, beats);
+        if (r != nullptr)
+            r->monitorGain = juce::Decibels::decibelsToGain (item.monitorGainDb());
         if (gen != renderGeneration.load())
             return;
 
@@ -234,9 +236,11 @@ void AZBetasProcessor::renderPads()
         auto clip = pad.clip;
         auto id = pad.id, name = pad.name, key = pad.key;
         auto bpm = pad.srcBpm, beats = pad.beats;
-        worker.addJob ([this, i, clip, id, name, key, bpm, beats]
+        auto mg = pad.monitorGain;
+        worker.addJob ([this, i, clip, id, name, key, bpm, beats, mg]
         {
             auto r = renderClip (clip, id, name, key, bpm, beats);
+            if (r != nullptr) r->monitorGain = mg;
             std::shared_ptr<RenderedLoop> old;
             const juce::SpinLock::ScopedLockType l (playLock);
             if (pads[i].id != id) return;
@@ -406,6 +410,7 @@ bool AZBetasProcessor::assignSelectedToPad (int i, juce::String& error)
         pads[i].name = selected.name;
         pads[i].key = selected.key;
         pads[i].srcBpm = selected.bpm;
+        pads[i].monitorGain = juce::Decibels::decibelsToGain (selected.monitorGainDb());
         pads[i].beats = LoopRender::beatsFor (selectedClip->seconds(), selected.bpm, selected.bars);
     }
     renderPads();

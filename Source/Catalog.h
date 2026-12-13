@@ -17,8 +17,19 @@ struct CatalogItem
     juce::String pack;     // sample pack id ("" = none)
     int order = 0;         // admin defined order (catalog order)
     juce::int64 size = 0;
+    bool hasLoudness = false;
+    float lufs = 0.0f, tp = 0.0f;   // measured by the catalog builder
 
     bool isLoop() const    { return bpm > 0.0; }
+
+    // Listening level: every loop is heard at about -14 LUFS (never above
+    // -1 dBTP), so quiet or loud files do not jump out. The file placed in the
+    // DAW is not changed.
+    float monitorGainDb() const
+    {
+        if (! hasLoudness || lufs < -60.0f) return 0.0f;
+        return juce::jlimit (-12.0f, 12.0f, juce::jmin (-14.0f - lufs, -1.0f - tp));
+    }
 };
 
 // A sample pack: own section with a cover, up to 10 items

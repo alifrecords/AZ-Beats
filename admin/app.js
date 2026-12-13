@@ -526,6 +526,15 @@
     const ready = items.filter((i) => i.channels);
     if (!ready.length) return;
     stopAll();
+    // quality gate: files rated "yomon" (too quiet / too loud / clipping) that
+    // were not processed by hand are brought to the standard automatically
+    if ($("upQC").checked) {
+      for (const it of ready) {
+        if (it.fixed || it.norm || it.an.rating.level !== "bad") continue;
+        log(`${it.title}: sifat nazorati - ${it.an.rating.reasons.join(", ")} → avto sozlanadi`);
+        const t = it.target; it.target = "auto"; autoFix(it); it.target = t;
+      }
+    }
     $("uploadBtn").disabled = true;
     const prog = $("prog"); prog.style.width = "0";
     try {

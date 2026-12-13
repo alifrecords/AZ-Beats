@@ -20,6 +20,7 @@ struct RenderedLoop
     double beats = 0.0;          // length in beats (0 = one-shot, no sync)
     double bpm = 0.0;            // tempo it was rendered at
     float semitones = 0.0f;
+    float monitorGain = 1.0f;    // listening level only (not exported)
     juce::String id, name, key;
 };
 

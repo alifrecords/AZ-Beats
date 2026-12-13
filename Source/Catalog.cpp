@@ -115,6 +115,12 @@ bool LibraryCatalog::parse (const juce::String& jsonText)
         it.size     = (juce::int64) v["size"];
         it.pack     = v["pack"].toString();
         it.order    = (int) v["order"];
+        if (v.hasProperty ("lufs") && ! v["lufs"].isVoid())
+        {
+            it.hasLoudness = true;
+            it.lufs = (float) (double) v["lufs"];
+            it.tp   = v.hasProperty ("tp") ? (float) (double) v["tp"] : -1.0f;
+        }
         it.isNew    = isRecent (it.added);
         it.isEarly  = ! it.isFree && isRecent (it.added, 3.0);
         if (auto* tags = v["tags"].getArray())
