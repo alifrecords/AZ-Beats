@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:58:49Z",
+ "updated": "2026-12-13T01:59:42Z",
  "freeLimit": 10,
  "items": [
   {
@@ -976,6 +976,26 @@
    "tp": -2.2
   },
   {
+   "id": "az-fx-loop-2",
+   "name": "AZ - FX Loop",
+   "file": "files/Fx Loop/AZ - FX Loop.flac",
+   "category": "Fx Loop",
+   "genre": "",
+   "tags": [],
+   "bpm": 130.0,
+   "bars": 1,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 49,
+   "added": "2026-12-13",
+   "size": 365749,
+   "duration": 1.846,
+   "lufs": -16,
+   "tp": -5.6
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -993,7 +1013,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 49,
+   "order": 50,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
