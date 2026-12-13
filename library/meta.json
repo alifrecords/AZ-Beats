@@ -992,7 +992,7 @@
       "bars": 4,
       "duration": 7.986
     },
-    "files/Percussion/AZ - Percus Kulob.wav": {
+    "files/Percussion/AZ - Percus Kulob.flac": {
       "name": "AZ - Percus Kulob",
       "category": "Percussion",
       "genre": "",
@@ -1004,9 +1004,11 @@
       "lufs": -16.1,
       "tp": -1.2,
       "bpm": 120,
-      "key": "Am"
+      "key": "Am",
+      "bars": 0,
+      "duration": 17.0
     },
-    "files/Kits/AZ - Shaker Hat.wav": {
+    "files/Kits/AZ - Shaker Hat.flac": {
       "name": "AZ - Shaker Hat",
       "category": "Kits",
       "genre": "",
@@ -1018,7 +1020,9 @@
       "lufs": -22.8,
       "tp": -6,
       "bpm": 120,
-      "key": "Am"
+      "key": "Am",
+      "bars": 8,
+      "duration": 17.0
     }
   },
   "packs": {}
