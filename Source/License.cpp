@@ -248,6 +248,17 @@ LicenseInfo LicenseManager::verify (const juce::String& keyIn) const
     auto t       = json["t"].toString().toLowerCase();
     info.tier    = t == "pro" ? Tier::Pro : (t == "start" ? Tier::Start : Tier::Free);
 
+    // product: AZ BEATS keys have no "p" (old) or p = "azbeats" / "bundle"; AZ BEAT keys do not work here
+    {
+        auto prod = json["p"].toString().toLowerCase();
+        if (prod.isNotEmpty() && prod != "azbeats" && prod != "bundle")
+        {
+            info.error = "Bu kalit boshqa mahsulot uchun (" + prod.toUpperCase() + ")";
+            info.tier = Tier::Free;
+            return info;
+        }
+    }
+
     // device binding
     juce::StringArray devices;
     devices.addTokens (json["d"].toString().toUpperCase(), ",", "");

@@ -1,0 +1,101 @@
+name: AZ server (Cloudflare Worker)
+
+# Obuna, to'lov so'rovlari va statistika serveri.
+# Bir martalik sozlash (repo → Settings → Secrets and variables → Actions):
+#   CLOUDFLARE_API_TOKEN   — Cloudflare → My Profile → API Tokens → "Edit Cloudflare Workers" shabloni + D1: Edit
+#   CLOUDFLARE_ACCOUNT_ID  — Cloudflare → Workers & Pages sahifasining o'ng tomonidagi Account ID
+#   ADMIN_TOKEN            — admin panel uchun o'zingiz o'ylab topgan uzun parol
+#   TG_BOT_TOKEN, TG_CHAT_ID (ixtiyoriy) — yangi to'lov so'rovi va fikrlar Telegramga keladi
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - ".github/workflows/server.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: server
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+      TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+      TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+      WRANGLER_SEND_METRICS: "false"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sirlarni tekshirish
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ] || [ -z "$ADMIN_TOKEN" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID va ADMIN_TOKEN sirlarini qo'shing — server hali joylanmadi."
+            echo "SKIP=1" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: env.SKIP != '1'
+        with:
+          node-version: "20"
+
+      - name: Wrangler
+        if: env.SKIP != '1'
+        run: npm i -g wrangler@3
+
+      - name: D1 baza (bo'lmasa yaratiladi) va jadvallar
+        if: env.SKIP != '1'
+        working-directory: server
+        run: |
+          find_db() { wrangler d1 list --json 2>/dev/null | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const a=JSON.parse(s);const x=a.find(d=>d.name==="az-beats-db");process.stdout.write(x?x.uuid:"")}catch(e){}})'; }
+          ID=$(find_db)
+          if [ -z "$ID" ]; then wrangler d1 create az-beats-db; ID=$(find_db); fi
+          if [ -z "$ID" ]; then echo "::error::D1 baza topilmadi/yaratilmadi (token huquqida D1: Edit bormi?)"; exit 1; fi
+          cat > wrangler.toml <<EOF
+          name = "az-beats"
+          main = "worker.js"
+          compatibility_date = "2024-09-23"
+          workers_dev = true
+
+          [[d1_databases]]
+          binding = "DB"
+          database_name = "az-beats-db"
+          database_id = "$ID"
+          EOF
+          wrangler d1 execute az-beats-db --remote --file schema.sql
+
+      - name: Joylash (deploy)
+        if: env.SKIP != '1'
+        working-directory: server
+        run: |
+          wrangler deploy 2>&1 | tee deploy.log
+          URL=$(grep -o 'https://[a-zA-Z0-9.-]*workers\.dev' deploy.log | head -1)
+          if [ -z "$URL" ]; then echo "::error::workers.dev manzili topilmadi. Cloudflare → Workers & Pages sahifasida bir marta subdomen tanlang."; exit 1; fi
+          echo "URL=$URL" >> "$GITHUB_ENV"
+          printf '%s' "$ADMIN_TOKEN" | wrangler secret put ADMIN_TOKEN
+          if [ -n "$TG_BOT_TOKEN" ] && [ -n "$TG_CHAT_ID" ]; then
+            printf '%s' "$TG_BOT_TOKEN" | wrangler secret put TG_BOT_TOKEN
+            printf '%s' "$TG_CHAT_ID" | wrangler secret put TG_CHAT_ID
+          fi
+          curl -fsS "$URL/v1" && echo
+
+      - name: Server manzilini config/server.json ga yozish
+        if: env.SKIP != '1'
+        run: |
+          printf '{\n  "url": "%s"\n}\n' "$URL" > config/server.json
+          git config user.name "AZ BEATS bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add config/server.json
+          if git diff --cached --quiet; then echo "Manzil o'zgarmagan"; else
+            git commit -m "Server manzili"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi

@@ -15,7 +15,8 @@
 // A licence key is issued by the admin (admin panel) after payment:
 //    AZB1.<base64url(payload json)>.<hex signature>
 // payload: {"u":user,"t":"start|pro","e":"YYYY-MM-DD","i":"YYYY-MM-DD",
-//           "k":"<key id>","d":"<device code>[,<device code>]"}
+//           "k":"<key id>","d":"<device code>[,<device code>]",
+//           "p":"azbeats|azbeat|bundle"}   (no "p" = AZ BEATS, old keys)
 // signature = SHA256(payload)^d mod n  (RSA, verified here with the public key)
 //
 // Protection:

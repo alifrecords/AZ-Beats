@@ -59,6 +59,30 @@ macOS uchun **AZ-BEATS-macOS** arxivi: `.vst3` → `~/Library/Audio/Plug-Ins/VST
 
 Kalit 30 kun (yillik — 365 kun) amal qiladi. Muddat tugasa, plagin avtomatik Bepul tarifga o'tadi.
 
+## Obuna serveri (AZ BEAT va AZ BEATS) — to'lov, avtomatik faollashtirish, statistika
+
+Ish tartibi: foydalanuvchi plaginda **DEMO** tugmasi → tarif → to'lov sahifasi (`/pay/`) → ism, aloqa, Qurilma ID →
+admin panel **Obunalar** bo'limida so'rov paydo bo'ladi (Telegram ulangan bo'lsa xabar ham keladi) → pul tushgach **Tasdiqlash** →
+kalit ism bilan yaratiladi (`BT-ALIJON-2612-7F3A`) va brauzerda imzolanadi → plagin 1 daqiqa ichida o'zi PRO bo'ladi.
+
+| Bo'lim | Nima bor |
+|---|---|
+| Obunalar | To'lov so'rovlari, obunachilar (faol / tugayapti / tugagan / bekor), uzaytirish, bekor qilish, CSV, narxlar va karta rekvizitlari |
+| Tahlil | Faol obunachi, oylik daromad (MRR), konversiya, kunlik faol foydalanuvchilar, eng ko'p ishlatiladigan funksiyalar (o'sish/pasayish), DEMO qulflari (nimaga pul to'lashga tayyor), kam ishlatiladigan funksiyalar, DAW'lar, versiyalar, fikrlar, avtomatik xulosa |
+
+Bir martalik sozlash:
+
+1. Cloudflare → My Profile → API Tokens → **Create Token** → "Edit Cloudflare Workers" shabloni, ruxsatlarga **D1: Edit** qo'shing.
+2. AZ-Beats repo → Settings → Secrets and variables → Actions → yangi sirlar:
+   `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`, `ADMIN_TOKEN` (o'zingiz o'ylagan uzun parol),
+   ixtiyoriy: `TG_BOT_TOKEN` + `TG_CHAT_ID` (so'rov va fikrlar Telegramga keladi).
+3. Actions → **AZ server (Cloudflare Worker)** → Run workflow. Server manzili `config/server.json` ga o'zi yoziladi.
+4. Admin panel → Sozlamalar → Obuna serveri → admin paroli (`ADMIN_TOKEN`) → Saqlash.
+5. Obunalar → Narxlar va to'lov rekvizitlari → karta raqami → Saqlash.
+
+AZ BEAT DEMO: 8 pad, 2 pattern sloti, 8 ta uslub. PRO: 20 pad, Slice, Pattern → MIDI, MIDI sudrash, Humanize, M.A.R.I.O.,
+barcha uslublar, o'z sample'lari, kit ochish/saqlash, 12 slot. Statistika anonim, plagin Akkaunt oynasida o'chiriladi.
+
 ## Texnik
 
 - JUCE 8.0.4, C++17, CMake. Time-stretch: Signalsmith Stretch (MIT).

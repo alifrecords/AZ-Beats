@@ -29,6 +29,7 @@
     if (b.dataset.tab === "library") loadLibrary();
     if (b.dataset.tab === "packs") loadPacks();
     if (b.dataset.tab === "keys") renderKeys();
+    if (window.AZSubs) window.AZSubs.onTab(b.dataset.tab);
     if (b.dataset.tab === "upload") refreshPackSelect();
   });
 
@@ -990,7 +991,7 @@
     $("issuedBody").innerHTML = issued.slice().reverse().map((k, i) => {
       const idx = issued.length - 1 - i;
       const st = k.revoked ? '<span class="err">bekor qilingan</span>' : (k.e < new Date().toISOString().slice(0, 10) ? '<span class="sub">tugagan</span>' : '<span class="ok">faol</span>');
-      return `<tr><td class="mono">${esc(k.i)}</td><td>${esc(k.u)}</td><td class="mono">${esc((k.d || "—").replace(",", ", "))}</td><td>${esc(k.t.toUpperCase())}</td><td class="mono">${esc(k.e)} gacha</td><td>${st}</td>` +
+      return `<tr><td class="mono">${esc(k.i)}</td><td>${esc(k.u)}<br><small class="sub mono">${esc(k.k || "")}</small></td><td class="mono">${esc((k.d || "—").replace(",", ", "))}</td><td>${esc(k.t.toUpperCase())}</td><td class="mono">${esc(k.e)} gacha</td><td>${st}</td>` +
         `<td style="white-space:nowrap"><button class="btn sm" data-copy="${idx}">Nusxa</button> ` +
         (k.k && !k.revoked ? `<button class="btn sm danger" data-revoke="${idx}">Bekor qilish</button>` : "") + `</td></tr>`;
     }).join("") || `<tr><td colspan="7" class="sub">Hali kalit berilmagan</td></tr>`;
@@ -1071,19 +1072,22 @@
     const d2raw = $("kDev2").value.trim();
     const d2 = d2raw ? AZLicense.normDevice(d2raw) : null;
     if (d2raw && !d2) return alert("2-qurilma ID noto'g'ri");
+    const prod = $("kProd").value;
     const payload = { u, t: $("kTier").value, e: addDays(parseInt($("kDays").value, 10)), i: new Date().toISOString().slice(0, 10),
-                      k: AZLicense.newKeyId(), d: [d1, d2].filter(Boolean).join(",") };
+                      k: AZLicense.makeKeyId(prod, u), d: [d1, d2].filter(Boolean).join(","), p: prod };
     try { await ensureRevokedList(); } catch (e) { return alert("GitHub bilan bog'lanib bo'lmadi (token?): " + e.message); }
     const key = await AZLicense.issueKey(kp(), payload);
     lastKey = { ...payload, key };
     const issued = store.get("issued", []); issued.push(lastKey); store.set("issued", issued);
     $("keyOut").value = key; $("keyBox").hidden = false;
     renderKeys();
+    if (window.AZSubs) window.AZSubs.saveManual(lastKey).catch((e) => alert("Kalit yaratildi, lekin serverga yozilmadi: " + e.message));
   };
   $("copyKey").onclick = () => navigator.clipboard.writeText($("keyOut").value);
   $("copyMsg").onclick = () => {
     if (!lastKey) return;
-    navigator.clipboard.writeText(`Assalomu alaykum! AZ BEATS ${lastKey.t.toUpperCase()} obunangiz faollashtirildi (${lastKey.e} gacha).\n\n` +
+    const title = lastKey.p === "azbeat" ? "AZ BEAT" : lastKey.p === "bundle" ? "AZ BEATS + AZ BEAT" : "AZ BEATS";
+    navigator.clipboard.writeText(`Assalomu alaykum! ${title} ${lastKey.t.toUpperCase()} obunangiz faollashtirildi (${lastKey.e} gacha).\n\n` +
       `Plaginda "Akkaunt" bo'limiga quyidagi kalitni qo'ying va "Faollashtirish"ni bosing:\n\n${lastKey.key}\n\n` +
       `Kalit faqat shu kompyuterda ishlaydi (ID: ${lastKey.d}). Obuna 14 kunda bir marta internet orqali tekshiriladi.\n\nAzimxodjayev Music`);
   };
@@ -1139,6 +1143,9 @@
     $("diagRun").disabled = false; $("diagCopy").disabled = false;
   };
   $("diagCopy").onclick = () => navigator.clipboard.writeText(diagText);
+
+  // bridge for subs.js (obunalar / tahlil)
+  window.AZAdmin = { store, esc, kp, readRevoked, publishRevoked, gh, textFromB64, cfg };
 
   // ------------------------------------------------------------- init ----
   if (store.get("token", "")) loadMeta().then(refreshPackSelect).catch(() => {});

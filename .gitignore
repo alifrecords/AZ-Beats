@@ -3,3 +3,6 @@ JUCE/
 *.pem
 private_key*
 .DS_Store
+server/wrangler.toml
+server/deploy.log
+server/.wrangler/

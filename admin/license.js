@@ -89,6 +89,18 @@
     (root.crypto || require("crypto").webcrypto).getRandomValues(b);
     return Array.from(b, (x) => x.toString(16).padStart(2, "0")).join("");
   }
+  // Readable key name: "BT-ALIJON-2612-7F3A" (BT = AZ BEAT, BS = AZ BEATS, AZ = ikkalasi)
+  const CYR = { а:"a",б:"b",в:"v",г:"g",ғ:"g",д:"d",е:"e",ё:"yo",ж:"j",з:"z",и:"i",й:"y",к:"k",қ:"q",л:"l",м:"m",н:"n",о:"o",ў:"o",п:"p",р:"r",с:"s",т:"t",у:"u",ф:"f",х:"x",ҳ:"h",ц:"ts",ч:"ch",ш:"sh",щ:"sh",ъ:"",ы:"i",ь:"",э:"e",ю:"yu",я:"ya" };
+  function nameSlug(name) {
+    const words = String(name || "").trim().split(/\s+/);
+    const t = (words[0] && words[0].length >= 3 ? words[0] : words.slice(0, 2).join("")).toLowerCase().replace(/[а-яёўқғҳ]/g, (c) => CYR[c] ?? "");
+    return t.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 10) || "USER";
+  }
+  function makeKeyId(product, name) {
+    const code = product === "azbeat" ? "BT" : product === "bundle" ? "AZ" : "BS";
+    const ym = new Date().toISOString().slice(2, 7).replace("-", "");
+    return `${code}-${nameSlug(name)}-${ym}-${newKeyId().slice(0, 4).toUpperCase()}`;
+  }
   // device code as shown in the plug-in: 10 chars, A-Z (no I/O) + 2-9, "XXXXX-XXXXX"
   function normDevice(s) {
     const c = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -101,6 +113,6 @@
     try { return JSON.parse(new TextDecoder().decode(b64urlToBytes(parts[1]))); } catch (e) { return null; }
   }
 
-  root.AZLicense = { generateKeyPair, publicTextFromJwk, issueKey, verifyKey, newKeyId, normDevice, decodePayload };
+  root.AZLicense = { makeKeyId, nameSlug, generateKeyPair, publicTextFromJwk, issueKey, verifyKey, newKeyId, normDevice, decodePayload };
   if (typeof module !== "undefined") module.exports = root.AZLicense;
 })(typeof window !== "undefined" ? window : globalThis);

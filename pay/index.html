@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO obuna · Azimxodjayev Music</title>
+<style>
+  :root{--bg:#0f1113;--panel:#15181b;--panel2:#181b1f;--raised:#1c2024;--line:#262a30;--line2:#2e333a;--text:#e8eaed;--text2:#c9cfd6;--muted:#9aa3ad;
+    --accent:#f2a33a;--accentDim:#2b2418;--accentTxt:#f2c27a;--teal:#3bc9b0;--tealDim:#13342e;--tealTxt:#5fe0c6;--red:#e86f6f}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#2a2113,var(--bg));color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .logo{width:42px;height:42px;border-radius:10px;background:var(--accent);color:var(--bg);display:flex;align-items:center;justify-content:center;font-weight:800}
+  header h1{margin:0;font-size:20px;letter-spacing:.05em} header small{color:var(--muted);font-size:10px;letter-spacing:.2em}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+  h2{margin:0 0 6px;font-size:19px} .sub{color:var(--muted);font-size:13px;margin:0 0 14px}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .plan{border:1.5px solid var(--line2);border-radius:12px;padding:16px;cursor:pointer;background:var(--panel2);transition:.15s}
+  .plan.on{border-color:var(--accent);background:var(--accentDim)}
+  .plan b{display:block;font-size:13px;color:var(--accentTxt);letter-spacing:.04em}
+  .plan .p{font-size:24px;font-weight:800;margin-top:4px}
+  .plan .m{font-size:12px;color:var(--muted)}
+  ul{margin:14px 0 0;padding-left:18px;color:var(--text2);font-size:13px}
+  label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);margin-bottom:12px}
+  input{height:44px;padding:0 12px;border-radius:9px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);font:15px inherit}
+  input.mono{font-family:ui-monospace,monospace;letter-spacing:.08em}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media(max-width:560px){.row{grid-template-columns:1fr}}
+  .btn{height:48px;width:100%;border-radius:10px;border:0;background:var(--accent);color:var(--bg);font:700 15px inherit;cursor:pointer}
+  .btn:disabled{opacity:.5}
+  .card-no{font:700 22px ui-monospace,monospace;letter-spacing:.08em;background:#101214;border:1px dashed #5a4520;border-radius:10px;padding:14px;text-align:center;cursor:pointer}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;padding:8px 0 8px 40px;position:relative;color:var(--text2)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--raised);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;color:var(--accentTxt)}
+  .ok{color:var(--tealTxt)} .err{color:#ffb3b3}
+  .status{padding:14px;border-radius:10px;background:var(--tealDim);border:1px solid #1f5a50;color:var(--tealTxt);margin-top:12px}
+  [hidden]{display:none!important}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">AZ</div><div><h1 id="title">AZ BEAT · PRO</h1><small>AZIMXODJAYEV MUSIC</small></div></header>
+
+  <div class="card">
+    <h2>Tarifni tanlang</h2>
+    <p class="sub">Oylik obuna. Muddat tugasa plagin DEMO rejimga qaytadi, loyihalaringiz saqlanib qoladi.</p>
+    <div class="plans" id="plans"><div class="sub">Yuklanmoqda...</div></div>
+    <ul id="perks"></ul>
+  </div>
+
+  <div class="card" id="formCard">
+    <h2>Ma'lumotlaringiz</h2>
+    <p class="sub">Qurilma ID plaginda ko'rinadi (yuqoridagi DEMO / PRO tugmasi → Akkaunt). Plagindan kelgan bo'lsangiz, u o'zi to'ldirilgan.</p>
+    <div class="row">
+      <label>Ismingiz<input type="text" id="name" maxlength="60" placeholder="Alijon"></label>
+      <label>Telefon yoki @telegram<input type="text" id="contact" maxlength="60" placeholder="+998 90 123 45 67"></label>
+    </div>
+    <label>Qurilma ID<input type="text" id="device" class="mono" maxlength="11" placeholder="ABCDE-FGH23"></label>
+    <label>Izoh (ixtiyoriy)<input type="text" id="note" maxlength="300" placeholder="Masalan: 2-kompyuter ham kerak"></label>
+    <button class="btn" id="send">So'rov yuborish</button>
+    <p class="err" id="err" hidden></p>
+  </div>
+
+  <div class="card" id="payCard" hidden>
+    <h2>To'lov</h2>
+    <p class="sub">So'rovingiz qabul qilindi: <b id="reqId"></b></p>
+    <ol class="steps">
+      <li>Quyidagi kartaga <b id="amount"></b> o'tkazing (Payme, Click, Uzum yoki bank ilovasi orqali).</li>
+      <li id="noteStep"></li>
+      <li>To'lov chekini (skrinshot) <b id="tg"></b> ga yuboring.</li>
+      <li>Admin tasdiqlagach plagin <b>internet bo'lsa o'zi PRO bo'ladi</b> — hech narsa kiritish shart emas.</li>
+    </ol>
+    <div class="card-no" id="cardNo" title="Nusxa olish"></div>
+    <p class="sub" id="holder" style="text-align:center;margin-top:8px"></p>
+    <div class="status" id="status">Tasdiq kutilmoqda... (sahifani yopishingiz mumkin)</div>
+  </div>
+
+  <footer>Azimxodjayev Music · <a href="https://t.me/alifrecords" style="color:var(--accent)">t.me/alifrecords</a></footer>
+</div>
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const q = new URLSearchParams(location.search);
+  const prod = ["azbeat", "azbeats"].includes(q.get("p")) ? q.get("p") : "azbeat";
+  const money = (n) => String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const normDevice = (s) => { const c = String(s || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return /^[A-HJ-NP-Z2-9]{10}$/.test(c) ? c.slice(0, 5) + "-" + c.slice(5) : null; };
+  let server = "", plans = [], selected = null, pollTimer = null;
+
+  if (q.get("d")) $("device").value = normDevice(q.get("d")) || q.get("d");
+  try { $("name").value = localStorage.getItem("az_pay_name") || ""; $("contact").value = localStorage.getItem("az_pay_contact") || ""; } catch {}
+
+  async function findServer() {
+    for (const u of ["../config/server.json", "https://raw.githubusercontent.com/alifrecords/AZ-Beats/main/config/server.json"]) {
+      try { const j = await (await fetch(u + "?t=" + Date.now())).json(); if (j.url) return j.url.replace(/\/+$/, ""); } catch {}
+    }
+    return "";
+  }
+  async function init() {
+    server = await findServer();
+    if (!server) { $("plans").innerHTML = '<p class="err">Server hali sozlanmagan. Admin bilan bog\'laning: <a href="https://t.me/Mashhurbek_Azimxodjayev" style="color:var(--accent)">@Mashhurbek_Azimxodjayev</a></p>'; $("send").disabled = true; return; }
+    try {
+      const j = await (await fetch(`${server}/v1/plans?p=${prod}`)).json();
+      $("title").textContent = j.title + " · PRO"; document.title = j.title + " PRO obuna";
+      plans = j.plans;
+      const want = q.get("plan");
+      selected = plans.find((p) => p.id === want) || plans[0];
+      renderPlans();
+      $("perks").innerHTML = (j.perks || []).map((p) => `<li>${esc(p)}</li>`).join("");
+      window.__pay = j.payment;
+    } catch (e) { $("plans").innerHTML = `<p class="err">Server bilan aloqa yo'q: ${esc(e.message)}</p>`; }
+  }
+  function renderPlans() {
+    $("plans").innerHTML = plans.map((p, i) => `<div class="plan ${p === selected ? "on" : ""}" data-i="${i}"><b>${esc(p.name)}</b><div class="p">${money(p.price)}</div><div class="m">${p.days} kun${p.days >= 300 ? " · " + money(p.price / 12) + " / oy" : ""}</div></div>`).join("");
+    $("plans").querySelectorAll(".plan").forEach((el) => el.onclick = () => { selected = plans[+el.dataset.i]; renderPlans(); });
+  }
+  $("send").onclick = async () => {
+    const d = normDevice($("device").value);
+    $("err").hidden = true;
+    const fail = (m) => { $("err").textContent = m; $("err").hidden = false; };
+    if (!selected) return fail("Tarifni tanlang");
+    if ($("name").value.trim().length < 2) return fail("Ismingizni yozing");
+    if ($("contact").value.trim().length < 4) return fail("Telefon yoki @telegram yozing");
+    if (!d) return fail("Qurilma ID noto'g'ri — plagindagi 10 belgili ID (masalan ABCDE-FGH23)");
+    $("send").disabled = true;
+    try {
+      const r = await fetch(`${server}/v1/request`, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ p: prod, plan: selected.id, name: $("name").value.trim(), contact: $("contact").value.trim(), d, note: $("note").value.trim() }) });
+      const j = await r.json();
+      if (!j.ok) throw new Error(j.error || "Xato");
+      try { localStorage.setItem("az_pay_name", $("name").value.trim()); localStorage.setItem("az_pay_contact", $("contact").value.trim()); } catch {}
+      const pay = j.payment || window.__pay || {};
+      $("formCard").hidden = true; $("payCard").hidden = false;
+      $("reqId").textContent = j.id;
+      $("amount").textContent = money(j.amount);
+      $("noteStep").innerHTML = esc(pay.note || "To'lov izohiga ismingizni yozing.") + ` So'rov raqami: <b>${esc(j.id)}</b>`;
+      const tg = (pay.telegram || "@Mashhurbek_Azimxodjayev").replace(/^@?/, "@");
+      $("tg").innerHTML = `<a style="color:var(--accent)" href="https://t.me/${esc(tg.slice(1))}">${esc(tg)}</a>`;
+      $("cardNo").textContent = pay.card || "Karta raqamini admin Telegramda yuboradi";
+      $("holder").textContent = pay.holder || "";
+      $("cardNo").onclick = () => { if (pay.card) { navigator.clipboard.writeText(pay.card.replace(/\s/g, "")); $("holder").textContent = "Nusxalandi ✓ " + (pay.holder || ""); } };
+      poll(d);
+    } catch (e) { fail(e.message); $("send").disabled = false; }
+  };
+  function poll(d) {
+    clearInterval(pollTimer);
+    pollTimer = setInterval(async () => {
+      try {
+        const j = await (await fetch(`${server}/v1/claim?p=${prod}&d=${d}`)).json();
+        if (j.key) { clearInterval(pollTimer); $("status").innerHTML = `✓ Tasdiqlandi! Obuna <b>${esc(j.expires)}</b> gacha. Plaginga qayting — u bir daqiqada PRO bo'ladi (yoki Akkaunt → "Yangilash").`; }
+      } catch {}
+    }, 15000);
+  }
+  init();
+})();
+</script>
+</body>
+</html>

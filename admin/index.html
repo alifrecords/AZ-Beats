@@ -137,6 +137,37 @@
   .count{font-size:12px;color:var(--muted)} .count.full{color:var(--accentTxt)}
   .preview{width:120px;height:120px;border-radius:10px;background:var(--raised) center/cover no-repeat;border:1px solid var(--line2);flex:0 0 auto}
   @media (max-width:640px){ .ihead .meta{flex-basis:100%} }
+  /* ---- obunalar / tahlil */
+  .nbadge{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-weight:700;padding:0 5px;margin-left:4px}
+  .seg{display:inline-flex;background:var(--panel2);border:1px solid var(--line2);border-radius:9px;padding:3px;gap:2px;flex:0 0 auto}
+  .seg button{height:32px;border:0;border-radius:7px;background:transparent;color:var(--muted);font:600 12px inherit;padding:0 12px;cursor:pointer}
+  .seg button.on{background:var(--raised);color:var(--text)}
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar .grow{flex:1 1 auto}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi small{display:block;color:var(--muted);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .kpi b{display:block;font-size:24px;margin-top:4px;font-variant-numeric:tabular-nums}
+  .kpi span{font-size:12px;color:var(--muted)}
+  .kpi.hl{border-color:#5a4520;background:linear-gradient(180deg,#221c12,var(--panel))}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:900px){.grid2{grid-template-columns:1fr}}
+  .hbar{display:grid;grid-template-columns:minmax(110px,190px) 1fr 70px 58px;gap:10px;align-items:center;font-size:13px;padding:5px 0;border-bottom:1px solid #1b1f23}
+  .hbar .tr{height:10px;background:#1c2024;border-radius:5px;overflow:hidden}
+  .hbar .tr div{height:100%;border-radius:5px;background:var(--accent)}
+  .hbar.lock .tr div{background:var(--red)}
+  .hbar.cold .tr div{background:#4a5260}
+  .hbar .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--text2)}
+  .hbar .t{text-align:right;font-size:12px}
+  .up{color:#7ee2a0}.down{color:#ff9a98}.flat{color:var(--muted)}
+  .insight{display:flex;gap:10px;padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-bottom:8px;font-size:13px;color:var(--text2)}
+  .insight i{font-style:normal;font-size:16px}
+  .chart svg{width:100%;height:190px;display:block}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+  .p-act{background:var(--tealDim);color:var(--tealTxt)}.p-exp{background:#2a2a2a;color:var(--muted)}.p-rev{background:#3a1d1d;color:#ffb3b3}.p-soon{background:var(--accentDim);color:var(--accentTxt)}.p-new{background:var(--blueDim);color:var(--blue)}
+  .fb{padding:10px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);margin-bottom:8px}
+  .fb .st{color:var(--accent);letter-spacing:2px}
+  .fb small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -147,6 +178,8 @@
     <button data-tab="upload" class="on">Yuklash</button>
     <button data-tab="library">Kutubxona</button>
     <button data-tab="packs">Paketlar</button>
+    <button data-tab="subs">Obunalar <span class="nbadge" id="reqBadge" hidden></span></button>
+    <button data-tab="stats">Tahlil</button>
     <button data-tab="keys">Kalitlar</button>
     <button data-tab="settings">Sozlamalar</button>
   </nav>
@@ -269,6 +302,71 @@
   </div>
 </section>
 
+
+<!-- ============================ SUBSCRIPTIONS ============================ -->
+<section id="subs">
+  <div class="toolbar">
+    <div class="seg" data-prod-seg><button data-p="azbeat" class="on">AZ BEAT</button><button data-p="azbeats">AZ BEATS</button></div>
+    <div class="grow"></div>
+    <span class="sub" id="srvState" style="margin:0"></span>
+    <button class="btn sm" id="subsReload">Yangilash</button>
+  </div>
+  <div class="card">
+    <h2>To'lov so'rovlari</h2>
+    <p class="sub">Foydalanuvchi plaginda "PRO olish"ni bosadi → to'lov sahifasida ism, aloqa va tarifni yuboradi → shu yerda paydo bo'ladi (Telegram ulangan bo'lsa, xabar ham keladi). Pul kartangizga tushganini ko'rgach <b>Tasdiqlash</b>ni bosing: kalit ism bilan yaratiladi, imzolanadi va plagin <b>1 daqiqa ichida o'zi faollashadi</b> — kalitni yuborish shart emas.</p>
+    <div class="tbl"><table><thead><tr><th>SANA</th><th>ISM</th><th>ALOQA</th><th>TARIF</th><th>SUMMA</th><th>QURILMA</th><th>IZOH</th><th></th></tr></thead><tbody id="reqBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <div class="toolbar" style="margin-bottom:6px">
+      <h2 style="margin:0">Obunachilar</h2><div class="grow"></div>
+      <div class="seg" id="licFilter"><button data-f="active" class="on">Faol</button><button data-f="soon">Tugayapti</button><button data-f="expired">Tugagan</button><button data-f="revoked">Bekor</button><button data-f="all">Hammasi</button></div>
+      <input type="text" id="licSearch" placeholder="Qidiruv: ism, ID, kalit..." style="height:36px;flex:0 1 220px">
+      <button class="btn sm" id="licCsv">CSV</button>
+    </div>
+    <p class="sub" id="licSummary"></p>
+    <div class="tbl"><table><thead><tr><th>KALIT NOMI</th><th>ISM</th><th>ALOQA</th><th>TARIF</th><th>MUDDAT</th><th>HOLAT</th><th>OXIRGI ONLAYN</th><th></th></tr></thead><tbody id="licBody"></tbody></table></div>
+  </div>
+  <div class="card">
+    <h2>Narxlar va to'lov rekvizitlari</h2>
+    <p class="sub">Plagin va to'lov sahifasi narxlarni shu yerdan oladi. Karta raqami to'lov sahifasida ko'rinadi.</p>
+    <div class="row">
+      <label>Karta raqami<input type="text" id="cfgCard" placeholder="8600 0000 0000 0000"></label>
+      <label>Karta egasi<input type="text" id="cfgHolder" placeholder="M. Azimxodjayev"></label>
+      <label>Chek yuboriladigan Telegram<input type="text" id="cfgTg" placeholder="@Mashhurbek_Azimxodjayev"></label>
+    </div>
+    <div class="row" style="margin-top:12px"><label style="flex:1 1 100%">To'lov izohi<input type="text" id="cfgNote"></label></div>
+    <div class="tbl" style="margin-top:12px"><table><thead><tr><th>TARIF ID</th><th>NOMI</th><th>DARAJA</th><th>KUN</th><th>NARX (so'm)</th></tr></thead><tbody id="planBody"></tbody></table></div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="cfgSave">Saqlash</button><a class="btn" id="payLink" target="_blank" style="display:flex;align-items:center;text-decoration:none">To'lov sahifasini ochish</a><div></div></div>
+  </div>
+</section>
+
+<!-- ============================ ANALYTICS ============================ -->
+<section id="stats">
+  <div class="toolbar">
+    <div class="seg" data-prod-seg><button data-p="azbeat" class="on">AZ BEAT</button><button data-p="azbeats">AZ BEATS</button></div>
+    <div class="seg" id="daysSeg"><button data-d="7">7 kun</button><button data-d="30" class="on">30 kun</button><button data-d="90">90 kun</button><button data-d="365">1 yil</button></div>
+    <div class="grow"></div>
+    <button class="btn sm" id="statsReload">Yangilash</button>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card"><h2>Xulosa</h2><p class="sub">Statistikadan avtomatik chiqarilgan kuzatuvlar: nima yoqmoqda, nima ishlatilmayapti, foydalanuvchilar nimaga pul to'lashga tayyor.</p><div id="insights"></div></div>
+  <div class="card chart"><h2>Faol foydalanuvchilar (kunlik)</h2><p class="sub">Har kuni plaginni ochgan qurilmalar soni va sessiyalar.</p><div id="dauChart"></div></div>
+  <div class="grid2">
+    <div class="card"><h2>Funksiyalar (qulay tomonlar)</h2><p class="sub">Eng ko'p ishlatiladiganlar. Strelka — oxirgi 7 kun oldingi 7 kunga nisbatan.</p><div id="featList"></div></div>
+    <div class="card"><h2>Qulflar (DEMO istaklari)</h2><p class="sub">DEMO foydalanuvchi yopiq funksiyani bosgan holatlar — nimaga pul to'lashga eng tayyor.</p><div id="lockList"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>Kam ishlatiladi (noqulay?)</h2><p class="sub">Bor, lekin deyarli bosilmaydigan funksiyalar: ko'rinmas, tushunarsiz yoki keraksiz bo'lishi mumkin.</p><div id="coldList"></div></div>
+    <div class="card"><h2>Daromad (oylar bo'yicha)</h2><div id="revList"></div><h3 style="margin-top:16px">7 kun ichida tugaydi</h3><div id="expList" class="sub" style="margin-top:8px"></div></div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h2>DAW'lar</h2><div id="hostList"></div></div>
+    <div class="card"><h2>Versiya va tizim</h2><div id="verList"></div><div id="osList" style="margin-top:12px"></div></div>
+  </div>
+  <div class="card"><div class="toolbar" style="margin-bottom:6px"><h2 style="margin:0">Foydalanuvchi fikrlari</h2><div class="grow"></div><button class="btn sm" id="fbSeen">Hammasi o'qildi</button></div><div id="fbList"></div></div>
+  <div class="card"><h2>Qurilmalar</h2><div class="tbl"><table><thead><tr><th>QURILMA</th><th>KIM</th><th>TARIF</th><th>DAW</th><th>VERSIYA</th><th>SESSIYA</th><th>VAQT</th><th>OXIRGI</th></tr></thead><tbody id="devBody"></tbody></table></div></div>
+</section>
+
 <!-- ============================ KEYS ============================ -->
 <section id="keys">
   <div class="card">
@@ -279,6 +377,7 @@
       <label>Foydalanuvchi (telefon yoki @telegram)<input type="text" id="kUser" placeholder="+998 90 123 45 67"></label>
       <label style="flex:0 1 170px">Qurilma ID<input type="text" id="kDev" class="mono" placeholder="ABCDE-FGH23" maxlength="11"></label>
       <label style="flex:0 1 190px">2-qurilma ID (ixtiyoriy)<input type="text" id="kDev2" class="mono" placeholder="noutbuk uchun" maxlength="11"></label>
+      <label style="flex:0 1 160px">Mahsulot<select id="kProd"><option value="azbeats">AZ BEATS</option><option value="azbeat">AZ BEAT</option><option value="bundle">Ikkalasi</option></select></label>
       <label style="flex:0 1 160px">Tarif<select id="kTier"><option value="start">Start · 25 000</option><option value="pro" selected>PRO · 50 000</option></select></label>
       <label style="flex:0 1 220px">Muddat<select id="kDays"><option value="30">1 oy (30 kun)</option><option value="365">1 yil (PRO yillik 300 000)</option><option value="7">7 kun (sinov)</option></select></label>
       <button class="btn primary" id="issue">Kalit yaratish</button>
@@ -309,6 +408,16 @@
 
 <!-- ============================ SETTINGS ============================ -->
 <section id="settings">
+  <div class="card">
+    <h2>Obuna serveri</h2>
+    <p class="sub">To'lov so'rovlari, avtomatik faollashtirish va statistika shu server orqali ishlaydi. Manzil GitHub Actions joylagach <span class="mono">config/server.json</span> dan o'zi olinadi. Admin paroli — GitHub'dagi <span class="mono">ADMIN_TOKEN</span> siri.</p>
+    <div class="row">
+      <label style="flex:2 1 320px">Server manzili<input type="text" id="srvUrl" placeholder="https://az-beats.xxxx.workers.dev"></label>
+      <label style="flex:1 1 220px">Admin paroli<input type="password" id="srvToken"></label>
+      <button class="btn primary" id="srvSave">Saqlash va tekshirish</button>
+    </div>
+    <p class="sub" id="srvTest" style="margin:10px 0 0"></p>
+  </div>
   <div class="card">
     <h2>GitHub ulanishi</h2>
     <p class="sub">Token faqat shu brauzerda saqlanadi. GitHub → Settings → Developer settings → Fine-grained token: faqat <b>AZ-Beats</b> repo, <b>Contents: Read and write</b>.</p>
@@ -341,5 +450,6 @@
 <script src="audio.js"></script>
 <script src="app.js"></script>
 <script src="browser.js"></script>
+<script src="subs.js"></script>
 </body>
 </html>
