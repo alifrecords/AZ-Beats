@@ -144,22 +144,6 @@
       "bars": 2,
       "duration": 4.898
     },
-    "files/Percussion/AZ - Per Loop.flac": {
-      "name": "AZ - Per Loop",
-      "category": "Percussion",
-      "genre": "",
-      "tags": [],
-      "free": true,
-      "demo": false,
-      "added": "2026-12-13",
-      "order": 9,
-      "lufs": -12.5,
-      "tp": -1.2,
-      "bpm": 98,
-      "key": "C#",
-      "bars": 2,
-      "duration": 4.898
-    },
     "files/Percussion/AZ - Perc-Shak.flac": {
       "name": "AZ - Perc-Shak",
       "category": "Percussion",
@@ -847,6 +831,20 @@
       "key": "",
       "bars": 4,
       "duration": 7.985
+    },
+    "files/Percussion/AZ - Per Loop.wav": {
+      "name": "AZ - Per Loop",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 9,
+      "lufs": -18,
+      "tp": -6,
+      "bpm": 98,
+      "key": "C#"
     }
   },
   "packs": {}
