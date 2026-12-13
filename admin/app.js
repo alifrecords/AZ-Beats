@@ -986,7 +986,8 @@
     const has = !!kp();
     $("noKey").hidden = has;
     $("issue").disabled = !has;
-    $("kpState").innerHTML = has ? '<span class="ok">Maxfiy kalit shu brauzerda bor.</span>' : '<span class="err">Kalitlar juftligi yo\'q.</span>';
+    $("kpState").innerHTML = has ? '<span class="ok">Maxfiy kalit shu brauzerda bor. Tekshirilmoqda...</span>' : '<span class="err">Kalitlar juftligi yo\'q. "Zaxiradan tiklash" orqali AZ-BEATS-private-key-BACKUP.json faylini yuklang.</span>';
+    if (has) checkKeyMatch();
     const issued = store.get("issued", []);
     $("issuedBody").innerHTML = issued.slice().reverse().map((k, i) => {
       const idx = issued.length - 1 - i;
@@ -997,6 +998,20 @@
     }).join("") || `<tr><td colspan="7" class="sub">Hali kalit berilmagan</td></tr>`;
     $("issuedBody").querySelectorAll("[data-copy]").forEach((b) => b.onclick = () => navigator.clipboard.writeText(issued[+b.dataset.copy].key));
     $("issuedBody").querySelectorAll("[data-revoke]").forEach((b) => b.onclick = () => revokeKey(+b.dataset.revoke));
+  }
+
+  // maxfiy kalit repodagi ochiq kalitga mosmi?
+  async function checkKeyMatch() {
+    try {
+      const j = kp();
+      const repoKey = (await (await fetch("../config/license_public_key.txt?t=" + Date.now(), { cache: "no-store" })).text()).trim();
+      const mine = AZLicense.publicTextFromJwk({ n: j.n, e: j.e });
+      const ok = repoKey === mine;
+      $("kpState").innerHTML = ok
+        ? '<span class="ok">Maxfiy kalit shu brauzerda bor va repodagi ochiq kalitga mos — kalit berish va tasdiqlash ishlaydi.</span>'
+        : '<span class="err">DIQQAT: shu brauzerdagi maxfiy kalit repodagi ochiq kalitga MOS EMAS — bunday kalitlarni plagin qabul qilmaydi. "Zaxiradan tiklash" orqali to\'g\'ri AZ-BEATS-private-key-BACKUP.json faylini yuklang.</span>';
+      $("issue").disabled = !ok;
+    } catch (e) {}
   }
 
   // ---- signed list of revoked key ids: config/revoked.txt (read by the plug-in)
@@ -1043,6 +1058,7 @@
     a.download = "AZ-BEATS-private-key-BACKUP.json"; a.click();
   }
   $("genKp").onclick = async () => {
+    if (!cfg().token) return alert("Avval Sozlamalar → GitHub ulanishi bo'limida token kiriting: yangi ochiq kalit repoga yozilishi kerak. Kalitingiz bo'lsa, \"Zaxiradan tiklash\"dan foydalaning.");
     if (kp() && !confirm("Yangi juftlik yaratilsa ESKI kalitlar ishlamay qoladi (plagin yangilangach). Davom etasizmi?")) return;
     try {
       const pair = await AZLicense.generateKeyPair();
@@ -1059,7 +1075,7 @@
   $("backupKp").onclick = downloadBackup;
   $("restoreKp").onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
-    try { const j = JSON.parse(await f.text()); if (!j.d || !j.n) throw new Error("Bu maxfiy kalit fayli emas"); store.set("privateJwk", j); renderKeys(); alert("Tiklandi"); }
+    try { const j = JSON.parse(await f.text()); if (!j.d || !j.n) throw new Error("Bu maxfiy kalit fayli emas"); store.set("privateJwk", j); renderKeys(); alert("Tiklandi"); e.target.value = ""; }
     catch (err) { alert(err.message); }
   };
   const addDays = (d) => { const t = new Date(); t.setDate(t.getDate() + d); return t.toISOString().slice(0, 10); };
