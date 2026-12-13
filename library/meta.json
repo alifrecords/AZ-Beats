@@ -1052,6 +1052,18 @@
       "lufs": -16.1,
       "tp": -1.2,
       "bpm": 90
+    },
+    "files/Percussion/AZ - AF Indian.wav": {
+      "name": "AZ - AF Indian",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 70,
+      "lufs": -16,
+      "tp": -1.2
     }
   },
   "packs": {}
