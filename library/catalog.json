@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T02:06:42Z",
+ "updated": "2026-12-13T07:47:27Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1038,7 +1038,7 @@
   {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
-   "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
+   "file": "files/Drum loops/Az - GrV Loops (no ride) 116 G.flac",
    "category": "Drum loops",
    "genre": "Groove / Shuffle",
    "tags": [
@@ -1055,10 +1055,10 @@
    "pack": "",
    "order": 52,
    "added": "2026-10-28",
-   "size": 3533056,
+   "size": 3494523,
    "duration": 16.552,
-   "lufs": -14.7,
-   "tp": -1.2
+   "lufs": -16,
+   "tp": -1.9
   }
  ]
 }

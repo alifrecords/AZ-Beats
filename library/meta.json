@@ -828,7 +828,7 @@
       "bars": 2,
       "duration": 4.898
     },
-    "files/Drum loops/Az - GrV Loops (no ride) 116 G.wav": {
+    "files/Drum loops/Az - GrV Loops (no ride) 116 G.flac": {
       "name": "Az - GrV Loops (no ride) 116 G",
       "genre": "Groove / Shuffle",
       "tags": [
@@ -844,7 +844,9 @@
       "bpm": 116,
       "key": "G",
       "lufs": -16,
-      "tp": -1.9
+      "tp": -1.9,
+      "bars": 8,
+      "duration": 16.552
     }
   },
   "packs": {}
