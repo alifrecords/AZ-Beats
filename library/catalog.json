@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T00:52:38Z",
+ "updated": "2026-12-13T00:54:31Z",
  "freeLimit": 10,
  "items": [
   {
@@ -316,6 +316,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-dovul-6-8",
+   "name": "AZ - Dovul 6-8",
+   "file": "files/Percussion/AZ - Dovul 6-8.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 131.0,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 16,
+   "added": "2026-12-13",
+   "size": 1238852,
+   "duration": 7.328,
+   "lufs": -16,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -333,7 +353,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 16,
+   "order": 17,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
