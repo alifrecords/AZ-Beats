@@ -315,10 +315,22 @@
       "order": 19,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 131.0,
+      "bpm": 131,
       "key": "Em",
       "bars": 4,
       "duration": 7.328
+    },
+    "files/Percussion/AZ - Bonga 6-8.wav": {
+      "name": "AZ - Bonga 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 20,
+      "lufs": -16.1,
+      "tp": -1.2
     }
   },
   "packs": {}
