@@ -336,7 +336,7 @@
       "bars": 4,
       "duration": 7.328
     },
-    "files/Percussion/AZ - Dovul (BRK).wav": {
+    "files/Percussion/AZ - Dovul (BRK).flac": {
       "name": "AZ - Dovul (BRK)",
       "category": "Percussion",
       "genre": "",
@@ -347,7 +347,10 @@
       "order": 21,
       "lufs": -16,
       "tp": -1.2,
-      "bpm": 115
+      "bpm": 115,
+      "key": "Gm",
+      "bars": 2,
+      "duration": 4.174
     }
   },
   "packs": {}
