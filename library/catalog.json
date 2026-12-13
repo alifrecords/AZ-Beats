@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T00:48:43Z",
+ "updated": "2026-12-13T00:50:34Z",
  "freeLimit": 10,
  "items": [
   {
@@ -276,6 +276,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-cng-2-4",
+   "name": "AZ - CNG 2-4",
+   "file": "files/Percussion/AZ - CNG 2-4.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 125,
+   "bars": 0,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 14,
+   "added": "2026-12-13",
+   "size": 121906,
+   "duration": 0.964,
+   "lufs": -15.2,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -293,7 +313,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 14,
+   "order": 15,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
