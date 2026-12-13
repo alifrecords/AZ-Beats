@@ -928,7 +928,7 @@
       "bars": 0,
       "duration": 6.906
     },
-    "files/Drum loops/AZ - ALF Lp.wav": {
+    "files/Drum loops/AZ - ALF Lp.flac": {
       "name": "AZ - ALF Lp",
       "category": "Drum loops",
       "genre": "",
@@ -939,7 +939,10 @@
       "order": 62,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 70
+      "bpm": 70,
+      "key": "",
+      "bars": 4,
+      "duration": 13.064
     }
   },
   "packs": {}

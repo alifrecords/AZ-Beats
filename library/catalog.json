@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T08:00:42Z",
+ "updated": "2026-12-13T08:20:27Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1136,6 +1136,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-alf-lp",
+   "name": "AZ - ALF Lp",
+   "file": "files/Drum loops/AZ - ALF Lp.flac",
+   "category": "Drum loops",
+   "genre": "",
+   "tags": [],
+   "bpm": 70,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 57,
+   "added": "2026-12-13",
+   "size": 842350,
+   "duration": 13.064,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops (no ride) 116 G.flac",
@@ -1153,7 +1173,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 57,
+   "order": 58,
    "added": "2026-10-28",
    "size": 3494523,
    "duration": 16.552,
