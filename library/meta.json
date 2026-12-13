@@ -255,6 +255,19 @@
       "key": "",
       "bars": 0,
       "duration": 0.964
+    },
+    "files/Percussion/AZ - PR TK 6-8.wav": {
+      "name": "AZ - PR TK 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 16,
+      "lufs": -15.9,
+      "tp": -1.2,
+      "bpm": 125
     }
   },
   "packs": {}
