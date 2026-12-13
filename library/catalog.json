@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:01:18Z",
+ "updated": "2026-12-13T01:02:19Z",
  "freeLimit": 10,
  "items": [
   {
@@ -436,6 +436,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-indian-loop",
+   "name": "AZ - Indian Loop",
+   "file": "files/Percussion/AZ - Indian Loop.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 115,
+   "bars": 2,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 22,
+   "added": "2026-12-13",
+   "size": 737831,
+   "duration": 4.174,
+   "lufs": -16.1,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -453,7 +473,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 22,
+   "order": 23,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
