@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:59:42Z",
+ "updated": "2026-12-13T02:00:51Z",
  "freeLimit": 10,
  "items": [
   {
@@ -982,7 +982,7 @@
    "category": "Fx Loop",
    "genre": "",
    "tags": [],
-   "bpm": 130.0,
+   "bpm": 130,
    "bars": 1,
    "key": "",
    "demo": false,
@@ -994,6 +994,26 @@
    "duration": 1.846,
    "lufs": -16,
    "tp": -5.6
+  },
+  {
+   "id": "az-darb-pec",
+   "name": "AZ - Darb Pec",
+   "file": "files/Percussion/AZ - Darb Pec.flac",
+   "category": "Percussion",
+   "genre": "",
+   "tags": [],
+   "bpm": 93,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 50,
+   "added": "2026-12-13",
+   "size": 2165966,
+   "duration": 10.323,
+   "lufs": -16.1,
+   "tp": -1.2
   },
   {
    "id": "az-grv-loops-no-ride-116-g",
@@ -1013,7 +1033,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 50,
+   "order": 51,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,

@@ -816,7 +816,7 @@
       "bars": 1,
       "duration": 1.846
     },
-    "files/Percussion/AZ - Darb Pec.wav": {
+    "files/Percussion/AZ - Darb Pec.flac": {
       "name": "AZ - Darb Pec",
       "category": "Percussion",
       "genre": "",
@@ -827,7 +827,10 @@
       "order": 54,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 93
+      "bpm": 93,
+      "key": "",
+      "bars": 4,
+      "duration": 10.323
     }
   },
   "packs": {}
