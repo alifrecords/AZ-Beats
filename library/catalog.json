@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T00:46:49Z",
+ "updated": "2026-12-13T00:48:43Z",
  "freeLimit": 10,
  "items": [
   {
@@ -256,6 +256,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-pr-3-hat",
+   "name": "AZ - PR 3 (hat)",
+   "file": "files/Kits/AZ - PR 3 (hat).flac",
+   "category": "Kits",
+   "genre": "",
+   "tags": [],
+   "bpm": 98,
+   "bars": 2,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 13,
+   "added": "2026-12-13",
+   "size": 906967,
+   "duration": 4.825,
+   "lufs": -16.2,
+   "tp": -1.2
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -273,7 +293,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 13,
+   "order": 14,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
