@@ -1,26 +1,6 @@
 {
   "freeLimit": 10,
   "items": {
-    "files/Drum loops/Az - GrV Loops no ride 116 G.flac": {
-      "name": "Az - GrV Loops (no ride) 116 G",
-      "genre": "Groove / Shuffle",
-      "tags": [
-        "triplet",
-        "shuffle",
-        "sub",
-        "drums"
-      ],
-      "free": true,
-      "demo": true,
-      "category": "Drum loops",
-      "added": "2026-10-28",
-      "bpm": 116,
-      "key": "G",
-      "bars": 8,
-      "duration": 16.552,
-      "lufs": -14.7,
-      "tp": -1.2
-    },
     "files/Drum loops/Az - Bozor Groove.flac": {
       "name": "Az - Bozor Groove",
       "category": "Drum loops",
@@ -847,6 +827,24 @@
       "key": "C#",
       "bars": 2,
       "duration": 4.898
+    },
+    "files/Drum loops/Az - GrV Loops (no ride) 116 G.wav": {
+      "name": "Az - GrV Loops (no ride) 116 G",
+      "genre": "Groove / Shuffle",
+      "tags": [
+        "triplet",
+        "shuffle",
+        "sub",
+        "drums"
+      ],
+      "free": true,
+      "demo": true,
+      "category": "Drum loops",
+      "added": "2026-10-28",
+      "bpm": 116,
+      "key": "G",
+      "lufs": -16,
+      "tp": -1.9
     }
   },
   "packs": {}
