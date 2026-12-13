@@ -463,6 +463,19 @@
       "key": "",
       "bars": 1,
       "duration": 2.243
+    },
+    "files/Percussion/AZ - LP Cong-Bong.wav": {
+      "name": "AZ - LP Cong-Bong",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 29,
+      "lufs": -26.1,
+      "tp": -5.9,
+      "bpm": 107
     }
   },
   "packs": {}
