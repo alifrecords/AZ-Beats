@@ -958,7 +958,20 @@
       "bpm": 80,
       "key": "G#",
       "bars": 4,
-      "duration": 12.0
+      "duration": 12
+    },
+    "files/Percussion/AZ - GrV-Loops.wav": {
+      "name": "AZ - GrV-Loops",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 64,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 87
     }
   },
   "packs": {}
