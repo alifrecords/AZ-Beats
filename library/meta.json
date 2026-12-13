@@ -1006,7 +1006,7 @@
       "bpm": 120,
       "key": "Am",
       "bars": 0,
-      "duration": 17.0
+      "duration": 17
     },
     "files/Kits/AZ - Shaker Hat.flac": {
       "name": "AZ - Shaker Hat",
@@ -1022,7 +1022,20 @@
       "bpm": 120,
       "key": "Am",
       "bars": 8,
-      "duration": 17.0
+      "duration": 17
+    },
+    "files/Fx Loop/AZ - FT Loop.wav": {
+      "name": "AZ - FT Loop",
+      "category": "Fx Loop",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 68,
+      "lufs": -16,
+      "tp": -1.2,
+      "bpm": 90
     }
   },
   "packs": {}
