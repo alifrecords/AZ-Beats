@@ -831,6 +831,19 @@
       "key": "",
       "bars": 4,
       "duration": 10.323
+    },
+    "files/Percussion/AZ - Indian Lp.wav": {
+      "name": "AZ - Indian Lp",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 55,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
