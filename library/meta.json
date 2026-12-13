@@ -896,7 +896,7 @@
       "bars": 4,
       "duration": 7.354
     },
-    "files/Loops/AZ - Loop 6-8 (M. Jackson).wav": {
+    "files/Loops/AZ - Loop 6-8 (M. Jackson).flac": {
       "name": "AZ - Loop 6-8 (M. Jackson)",
       "category": "Loops",
       "genre": "",
@@ -907,7 +907,10 @@
       "order": 60,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 130
+      "bpm": 130,
+      "key": "",
+      "bars": 0,
+      "duration": 6.991
     }
   },
   "packs": {}
