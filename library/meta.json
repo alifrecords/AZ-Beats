@@ -911,6 +911,19 @@
       "key": "",
       "bars": 0,
       "duration": 6.991
+    },
+    "files/Percussion/AZ - CNG_B 6-8.wav": {
+      "name": "AZ - CNG_B 6-8",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 61,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 130
     }
   },
   "packs": {}
