@@ -175,6 +175,19 @@
       "key": "C#",
       "bars": 2,
       "duration": 4.898
+    },
+    "files/Percussion/AZ - PR 1.wav": {
+      "name": "AZ - PR 1",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 11,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 98
     }
   },
   "packs": {}
