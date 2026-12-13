@@ -943,6 +943,19 @@
       "key": "",
       "bars": 4,
       "duration": 13.064
+    },
+    "files/Fx Loop/AZ - Fx Loop SNT.wav": {
+      "name": "AZ - Fx Loop SNT",
+      "category": "Fx Loop",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 63,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 80
     }
   },
   "packs": {}
