@@ -832,7 +832,7 @@
       "bars": 4,
       "duration": 10.323
     },
-    "files/Percussion/AZ - Indian Lp.wav": {
+    "files/Percussion/AZ - Indian Lp.flac": {
       "name": "AZ - Indian Lp",
       "category": "Percussion",
       "genre": "",
@@ -843,7 +843,10 @@
       "order": 56,
       "lufs": -16,
       "tp": -1.2,
-      "bpm": 120
+      "bpm": 120,
+      "key": "",
+      "bars": 4,
+      "duration": 7.985
     }
   },
   "packs": {}
