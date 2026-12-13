@@ -944,7 +944,7 @@
       "bars": 4,
       "duration": 13.064
     },
-    "files/Fx Loop/AZ - Fx Loop SNT.wav": {
+    "files/Fx Loop/AZ - Fx Loop SNT.flac": {
       "name": "AZ - Fx Loop SNT",
       "category": "Fx Loop",
       "genre": "",
@@ -955,7 +955,10 @@
       "order": 63,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 80
+      "bpm": 80,
+      "key": "G#",
+      "bars": 4,
+      "duration": 12.0
     }
   },
   "packs": {}
