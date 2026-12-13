@@ -656,7 +656,7 @@
       "bars": 2,
       "duration": 5.333
     },
-    "files/Loops/AZ - Hi Loops.wav": {
+    "files/Loops/AZ - Hi Loops.flac": {
       "name": "AZ - Hi Loops",
       "category": "Loops",
       "genre": "",
@@ -667,7 +667,10 @@
       "order": 44,
       "lufs": -22.6,
       "tp": -6,
-      "bpm": 99
+      "bpm": 99,
+      "key": "",
+      "bars": 16,
+      "duration": 27.554
     }
   },
   "packs": {}

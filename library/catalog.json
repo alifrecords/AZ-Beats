@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:43:08Z",
+ "updated": "2026-12-13T01:44:19Z",
  "freeLimit": 10,
  "items": [
   {
@@ -796,6 +796,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-hi-loops",
+   "name": "AZ - Hi Loops",
+   "file": "files/Loops/AZ - Hi Loops.flac",
+   "category": "Loops",
+   "genre": "",
+   "tags": [],
+   "bpm": 99,
+   "bars": 16,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 40,
+   "added": "2026-12-13",
+   "size": 4115700,
+   "duration": 27.554,
+   "lufs": -22.6,
+   "tp": -6
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -813,7 +833,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 40,
+   "order": 41,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
