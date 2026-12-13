@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T01:20:36Z",
+ "updated": "2026-12-13T01:23:19Z",
  "freeLimit": 10,
  "items": [
   {
@@ -616,6 +616,26 @@
    "tp": -1.2
   },
   {
+   "id": "az-indian-fx-loop",
+   "name": "AZ - Indian Fx Loop",
+   "file": "files/Fx Loop/AZ - Indian Fx Loop.flac",
+   "category": "Fx Loop",
+   "genre": "",
+   "tags": [],
+   "bpm": 120,
+   "bars": 2,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 31,
+   "added": "2026-12-13",
+   "size": 642046,
+   "duration": 4.0,
+   "lufs": -16,
+   "tp": -2.3
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops no ride 116 G.flac",
@@ -633,7 +653,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 31,
+   "order": 32,
    "added": "2026-10-28",
    "size": 3533056,
    "duration": 16.552,
