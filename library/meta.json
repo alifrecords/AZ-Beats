@@ -671,6 +671,19 @@
       "key": "",
       "bars": 16,
       "duration": 27.554
+    },
+    "files/Loops/AZ - Percuss.wav": {
+      "name": "AZ - Percuss",
+      "category": "Loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 45,
+      "lufs": -15.9,
+      "tp": -1.2,
+      "bpm": 99
     }
   },
   "packs": {}
