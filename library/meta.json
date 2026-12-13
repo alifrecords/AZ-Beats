@@ -111,6 +111,19 @@
       "key": "",
       "bars": 0,
       "duration": 36.337
+    },
+    "files/Loops/AZ - Gro Snare.wav": {
+      "name": "AZ - Gro Snare",
+      "category": "Loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 7,
+      "lufs": -12.4,
+      "tp": -1.1,
+      "bpm": 98
     }
   },
   "packs": {}
