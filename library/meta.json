@@ -256,7 +256,7 @@
       "bars": 0,
       "duration": 0.964
     },
-    "files/Percussion/AZ - PR TK 6-8.wav": {
+    "files/Percussion/AZ - PR TK 6-8.flac": {
       "name": "AZ - PR TK 6-8",
       "category": "Percussion",
       "genre": "",
@@ -267,7 +267,10 @@
       "order": 16,
       "lufs": -15.9,
       "tp": -1.2,
-      "bpm": 125
+      "bpm": 125,
+      "key": "",
+      "bars": 1,
+      "duration": 1.889
     }
   },
   "packs": {}
