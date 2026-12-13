@@ -160,7 +160,7 @@
       "bars": 2,
       "duration": 4.898
     },
-    "files/Percussion/AZ - Perc-Shak.wav": {
+    "files/Percussion/AZ - Perc-Shak.flac": {
       "name": "AZ - Perc-Shak",
       "category": "Percussion",
       "genre": "",
@@ -171,7 +171,10 @@
       "order": 10,
       "lufs": -16.3,
       "tp": -1.2,
-      "bpm": 98
+      "bpm": 98,
+      "key": "C#",
+      "bars": 2,
+      "duration": 4.898
     }
   },
   "packs": {}
