@@ -1112,6 +1112,18 @@
       "order": 73,
       "lufs": -16.1,
       "tp": -1.2
+    },
+    "files/Percussion/AZ - Full Loops.wav": {
+      "name": "AZ - Full Loops",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 74,
+      "lufs": -16,
+      "tp": -1.2
     }
   },
   "packs": {}
