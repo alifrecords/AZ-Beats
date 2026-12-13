@@ -416,7 +416,7 @@
       "bars": 4,
       "duration": 12
     },
-    "files/Kits/AZ HI LP (hats).wav": {
+    "files/Kits/AZ HI LP (hats).flac": {
       "name": "AZ HI LP (hats)",
       "category": "Kits",
       "genre": "",
@@ -427,7 +427,10 @@
       "order": 26,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 80
+      "bpm": 80,
+      "key": "",
+      "bars": 4,
+      "duration": 12.0
     }
   },
   "packs": {}
