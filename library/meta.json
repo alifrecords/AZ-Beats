@@ -511,6 +511,19 @@
       "key": "",
       "bars": 1,
       "duration": 2.243
+    },
+    "files/Fx Loop/AZ - Indian Fx Loop.wav": {
+      "name": "AZ - Indian Fx Loop",
+      "category": "Fx Loop",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 32,
+      "lufs": -16,
+      "tp": -2.3,
+      "bpm": 120
     }
   },
   "packs": {}
