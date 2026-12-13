@@ -1087,6 +1087,19 @@
       "bpm": 120.02,
       "bars": 4,
       "duration": 7.999
+    },
+    "files/Percussion/AZ - Arab Perc.wav": {
+      "name": "AZ - Arab Perc",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 72,
+      "lufs": -16,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
