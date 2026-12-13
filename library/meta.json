@@ -767,6 +767,19 @@
       "key": "",
       "bars": 8,
       "duration": 15.777
+    },
+    "files/Kits/AZ - VSP HT.wav": {
+      "name": "AZ - VSP HT",
+      "category": "Kits",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 51,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 120
     }
   },
   "packs": {}
