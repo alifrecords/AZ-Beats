@@ -655,6 +655,19 @@
       "key": "",
       "bars": 2,
       "duration": 5.333
+    },
+    "files/Loops/AZ - Hi Loops.wav": {
+      "name": "AZ - Hi Loops",
+      "category": "Loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 44,
+      "lufs": -22.6,
+      "tp": -6,
+      "bpm": 99
     }
   },
   "packs": {}
