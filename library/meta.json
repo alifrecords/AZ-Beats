@@ -479,6 +479,19 @@
       "key": "",
       "bars": 1,
       "duration": 2.243
+    },
+    "files/Loops/AZ - LP 6-8.wav": {
+      "name": "AZ - LP 6-8",
+      "category": "Loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 30,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 107
     }
   },
   "packs": {}
