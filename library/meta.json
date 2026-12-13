@@ -559,6 +559,19 @@
       "key": "",
       "bars": 4,
       "duration": 9.6
+    },
+    "files/Loops/AZ - Loop Perc.wav": {
+      "name": "AZ - Loop Perc",
+      "category": "Loops",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 35,
+      "lufs": -16.1,
+      "tp": -1.2,
+      "bpm": 100
     }
   },
   "packs": {}
