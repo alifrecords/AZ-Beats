@@ -331,10 +331,23 @@
       "order": 20,
       "lufs": -16.1,
       "tp": -1.2,
-      "bpm": 131.0,
+      "bpm": 131,
       "key": "D#",
       "bars": 4,
       "duration": 7.328
+    },
+    "files/Percussion/AZ - Dovul (BRK).wav": {
+      "name": "AZ - Dovul (BRK)",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 21,
+      "lufs": -16,
+      "tp": -1.2,
+      "bpm": 115
     }
   },
   "packs": {}
