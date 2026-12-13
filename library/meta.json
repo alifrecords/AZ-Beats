@@ -1051,7 +1051,7 @@
       "order": 70,
       "lufs": -16,
       "tp": -1.2,
-      "bpm": 75.0,
+      "bpm": 75,
       "key": "",
       "bars": 4,
       "duration": 12.8
@@ -1071,6 +1071,19 @@
       "key": "",
       "bars": 4,
       "duration": 10.667
+    },
+    "files/Percussion/AZ - AF LP 2-4.wav": {
+      "name": "AZ - AF LP 2-4",
+      "category": "Percussion",
+      "genre": "",
+      "tags": [],
+      "free": true,
+      "demo": false,
+      "added": "2026-12-13",
+      "order": 71,
+      "lufs": -16,
+      "tp": -1.2,
+      "key": "Ab"
     }
   },
   "packs": {}
