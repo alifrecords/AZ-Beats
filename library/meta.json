@@ -880,7 +880,7 @@
       "bars": 4,
       "duration": 7.385
     },
-    "files/Kits/AZ - Closed LO.wav": {
+    "files/Kits/AZ - Closed LO.flac": {
       "name": "AZ - Closed LO 6-8",
       "category": "Kits",
       "genre": "",
@@ -891,7 +891,10 @@
       "order": 59,
       "lufs": -18.4,
       "tp": -6,
-      "bpm": 130
+      "bpm": 130,
+      "key": "",
+      "bars": 4,
+      "duration": 7.354
     }
   },
   "packs": {}

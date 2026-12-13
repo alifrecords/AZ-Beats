@@ -1,7 +1,7 @@
 {
  "version": 2,
  "packs": [],
- "updated": "2026-12-13T07:52:47Z",
+ "updated": "2026-12-13T07:54:52Z",
  "freeLimit": 10,
  "items": [
   {
@@ -1076,6 +1076,26 @@
    "tp": -6
   },
   {
+   "id": "az-closed-lo-6-8",
+   "name": "AZ - Closed LO 6-8",
+   "file": "files/Kits/AZ - Closed LO.flac",
+   "category": "Kits",
+   "genre": "",
+   "tags": [],
+   "bpm": 130,
+   "bars": 4,
+   "key": "",
+   "demo": false,
+   "free": true,
+   "pack": "",
+   "order": 54,
+   "added": "2026-12-13",
+   "size": 1041153,
+   "duration": 7.354,
+   "lufs": -18.4,
+   "tp": -6
+  },
+  {
    "id": "az-grv-loops-no-ride-116-g",
    "name": "Az - GrV Loops (no ride) 116 G",
    "file": "files/Drum loops/Az - GrV Loops (no ride) 116 G.flac",
@@ -1093,7 +1113,7 @@
    "demo": true,
    "free": true,
    "pack": "",
-   "order": 54,
+   "order": 55,
    "added": "2026-10-28",
    "size": 3494523,
    "duration": 16.552,
