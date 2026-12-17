@@ -22,6 +22,10 @@
       undo: "Undo / Redo", rename: "Nom berish", account_open: "Akkaunt oynasi", buy_click: "PRO olish tugmasi",
       feedback: "Fikr yuborish",
       pads_9_20: "Pad 9-20", slots: "Pattern sloti 3-12",
+      synth_open: "AZ SYNTH ochildi", synth_gen: "Synth generatsiya", synth_variant: "Synth variant ◀ ▶", synth_genre: "Synth janr tanlash",
+      synth_mood: "Synth kayfiyat", synth_chord: "Akkord almashtirish", synth_section: "Bo'lim (kuplet/naqorat) tanlash",
+      synth_song_mode: "Butun qo'shiq rejimi", synth_note_edit: "Synth nota tahriri", synth_knob: "Synth knoblari", synth_preset: "Synth preset",
+      synth_toggle: "Synth beat'ga bog'lash", synth_midi: "Synth MIDI → DAW", synth_layers: "Synth Lead/Pluck/Arp/Keys", synth_variants: "Synth cheksiz variant",
     },
     azbeats: {},
   };
@@ -345,7 +349,7 @@
     bars($("featList"), o.features.slice(0, 15).map((f) => ({ label: fname(prod, f.feature), v: f.uses, text: f.uses, extra: trendHtml(f), title: `${f.users} ta foydalanuvchi (${Math.round(f.users / users * 100)}%)` })));
     bars($("lockList"), o.locks.map((f) => ({ label: fname(prod, f.feature), v: f.uses, text: f.uses, extra: `${f.users} kishi` })), { cls: "lock", empty: "DEMO foydalanuvchilar hali qulfga urilmagan" });
 
-    const known = Object.keys(FEATURES[prod] || {}).filter((f) => !["pads_9_20", "slots", "account_open", "buy_click", "feedback"].includes(f));
+    const known = Object.keys(FEATURES[prod] || {}).filter((f) => !["pads_9_20", "slots", "account_open", "buy_click", "feedback", "synth_layers", "synth_variants"].includes(f));
     const usedMap = Object.fromEntries(o.features.map((f) => [f.feature, f]));
     const cold = known.map((f) => ({ f, users: usedMap[f] ? usedMap[f].users : 0, uses: usedMap[f] ? usedMap[f].uses : 0 }))
       .filter((x) => x.users / users < 0.15).sort((a, b) => a.users - b.users).slice(0, 12);

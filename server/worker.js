@@ -38,7 +38,8 @@ const DEFAULT_CONFIG = {
         { id: "year", tier: "pro", name: "PRO · 1 yil", days: 365, price: 350000 },
       ],
       perks: ["20 ta pad (DEMO: 8 ta)", "Slice loop va Pattern → MIDI", "Humanize, M.A.R.I.O., barcha uslublar",
-              "O'z sample'laringiz va kitlarni saqlash", "12 ta pattern sloti (DEMO: 2 ta)"],
+              "O'z sample'laringiz va kitlarni saqlash", "12 ta pattern sloti (DEMO: 2 ta)",
+              "AZ SYNTH: Lead, Pluck, Arp, Keys, cheksiz variant, MIDI → DAW"],
     },
     azbeats: {
       title: "AZ BEATS",
