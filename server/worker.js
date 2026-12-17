@@ -39,7 +39,8 @@ const DEFAULT_CONFIG = {
       ],
       perks: ["20 ta pad (DEMO: 8 ta)", "Slice loop va Pattern → MIDI", "Humanize, M.A.R.I.O., barcha uslublar",
               "O'z sample'laringiz va kitlarni saqlash", "12 ta pattern sloti (DEMO: 2 ta)",
-              "AZ SYNTH: Lead, Pluck, Arp, Keys, cheksiz variant, MIDI → DAW"],
+              "AZ SYNTH: Lead, Pluck, Arp, Keys, cheksiz variant, MIDI → DAW",
+              "AZ SYNTH: 16 tagacha trek, o'z audio sample'laringiz, Nexus / Spire / Serum kabi VST instrumentlar"],
     },
     azbeats: {
       title: "AZ BEATS",

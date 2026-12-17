@@ -26,6 +26,9 @@
       synth_mood: "Synth kayfiyat", synth_chord: "Akkord almashtirish", synth_section: "Bo'lim (kuplet/naqorat) tanlash",
       synth_song_mode: "Butun qo'shiq rejimi", synth_note_edit: "Synth nota tahriri", synth_knob: "Synth knoblari", synth_preset: "Synth preset",
       synth_toggle: "Synth beat'ga bog'lash", synth_midi: "Synth MIDI → DAW", synth_layers: "Synth Lead/Pluck/Arp/Keys", synth_variants: "Synth cheksiz variant",
+      synth_tracks: "Synth yangi trek", synth_track_add: "Synth trek qo'shildi", synth_track_remove: "Synth trek o'chirildi", synth_track_regen: "Trek notalarini qayta yaratish",
+      synth_sample: "Synth: audio sample yuklash", synth_sample_tracks: "Bir nechta sample'dan treklar", synth_src_synth: "Trek manbai: Synth",
+      synth_vst: "Synth: VST instrument (Nexus, Spire...)", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
     },
     azbeats: {},
   };
