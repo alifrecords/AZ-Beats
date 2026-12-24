@@ -28,7 +28,8 @@
       synth_toggle: "Synth beat'ga bog'lash", synth_midi: "Synth MIDI → DAW", synth_layers: "Synth Lead/Pluck/Arp/Keys", synth_variants: "Synth cheksiz variant",
       synth_tracks: "Synth yangi trek", synth_track_add: "Synth trek qo'shildi", synth_track_remove: "Synth trek o'chirildi", synth_track_regen: "Trek notalarini qayta yaratish",
       synth_sample: "Synth: audio sample yuklash", synth_sample_tracks: "Bir nechta sample'dan treklar", synth_src_synth: "Trek manbai: Synth",
-      synth_vst: "Synth: VST instrument (Nexus, Spire...)", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
+      synth_vst: "Synth: VST instrument (Nexus, Spire...)", synth_arp: "Synth: ARP banki", synth_quantize: "Synth: quantize (Q)", synth_autoq: "Synth: Avto-Q",
+      synth_sample_browse: "Sample: oldingi / keyingi fayl", synth_sample_region: "Sample: S/E markerlari va fade", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
     },
     azbeats: {},
   };
