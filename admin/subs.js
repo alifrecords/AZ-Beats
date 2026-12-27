@@ -29,7 +29,8 @@
       synth_tracks: "Synth yangi trek", synth_track_add: "Synth trek qo'shildi", synth_track_remove: "Synth trek o'chirildi", synth_track_regen: "Trek notalarini qayta yaratish",
       synth_sample: "Synth: audio sample yuklash", synth_sample_tracks: "Bir nechta sample'dan treklar", synth_src_synth: "Trek manbai: Synth",
       synth_vst: "Synth: VST instrument (Nexus, Spire...)", synth_arp: "Synth: ARP banki", synth_quantize: "Synth: quantize (Q)", synth_autoq: "Synth: Avto-Q",
-      synth_sample_browse: "Sample: oldingi / keyingi fayl", synth_sample_region: "Sample: S/E markerlari va fade", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
+      synth_sample_browse: "Sample: oldingi / keyingi fayl", synth_sample_region: "Sample: S/E markerlari va fade", synth_fx: "Synth: Effect (PRO)", synth_fx_open: "Effect oynasi ochildi", synth_fx_preset: "Effect: tayyor sozlama", synth_fx_edit: "Effect: sozlash",
+      synth_bars: "Notalar: takt soni", dj_adapt: "DJ: vokalga moslash (BPM, tonallik)", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
     },
     azbeats: {},
   };
