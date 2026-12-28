@@ -30,7 +30,7 @@
       synth_sample: "Synth: audio sample yuklash", synth_sample_tracks: "Bir nechta sample'dan treklar", synth_src_synth: "Trek manbai: Synth",
       synth_vst: "Synth: VST instrument (Nexus, Spire...)", synth_arp: "Synth: ARP banki", synth_quantize: "Synth: quantize (Q)", synth_autoq: "Synth: Avto-Q",
       synth_sample_browse: "Sample: oldingi / keyingi fayl", synth_sample_region: "Sample: S/E markerlari va fade", synth_fx: "Synth: Effect (PRO)", synth_fx_open: "Effect oynasi ochildi", synth_fx_preset: "Effect: tayyor sozlama", synth_fx_edit: "Effect: sozlash",
-      synth_bars: "Notalar: takt soni", dj_adapt: "DJ: vokalga moslash (BPM, tonallik)", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
+      synth_bars: "Notalar: takt soni", dj_adapt: "DJ: vokalga moslash (BPM, tonallik)", loops_open: "AZ-LOOPS: ochildi", loops_select: "AZ-LOOPS: loop tanlash", loops_play: "AZ-LOOPS: tinglash", loops_lane: "AZ-LOOPS: trekka qo'shish", loops_use: "AZ-LOOPS: loop ishlatildi", loops_use_free: "AZ-LOOPS: bepul loop ishlatildi", loops_drag: "AZ-LOOPS: DAW'ga sudrash", loops_key: "AZ-LOOPS: tonallik → SYNTH", "lock:loops_all": "AZ-LOOPS: limit tugadi (to'lovga tayyor)", "lock:loops_early": "AZ-LOOPS: yangilik (PRO)", az4000_open: "AZ-4000: ochildi", az4000_preset: "AZ-4000: tayyor sozlama", az4000_edit: "AZ-4000: sozlash", synth_snap: "Notalar grid (snap)", synth_zoom: "Notalar zoom", synth_big_roll: "Katta notalar maydoni",
     },
     azbeats: {},
   };
